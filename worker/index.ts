@@ -46,6 +46,7 @@ const MODEL_NAME = '@cf/google/gemma-4-26b-a4b-it' as const;
 
 const MAX_HISTORY_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 4000;
+const MAX_ASSISTANT_HISTORY_CHARS = 4000;
 const MAX_TOTAL_CHARS = 24000;
 const MAX_NOTES_CHARS = 1000;
 const MAX_ARRAY_ITEMS = 20;
@@ -407,6 +408,19 @@ async function runWorkersAiResponse(
   }) as unknown as CfResponse;
 }
 
+function compactHistoryMessage(content: string, maxChars: number): string {
+  if (content.length <= maxChars) return content;
+  if (maxChars <= 160) return content.slice(0, maxChars);
+
+  const marker = '\n\n[...contenido previo resumido por límite de contexto...]\n\n';
+  const available = maxChars - marker.length;
+  if (available <= 80) return content.slice(0, maxChars);
+
+  const headLen = Math.ceil(available * 0.6);
+  const tailLen = available - headLen;
+  return `${content.slice(0, headLen)}${marker}${content.slice(content.length - tailLen)}`;
+}
+
 async function handleChat(request: CfRequest, env: Env): Promise<CfResponse> {
   const parsed = await parseJsonBody<{
     messages?: IncomingChatMessage[];
@@ -437,17 +451,18 @@ async function handleChat(request: CfRequest, env: Env): Promise<CfResponse> {
     const trimmed = rawContent.trim();
     if (!trimmed) continue;
 
-    if (trimmed.length > MAX_MESSAGE_CHARS) {
-      return jsonResponse(
-        {
-          error: `Cada mensaje no puede superar los ${MAX_MESSAGE_CHARS} caracteres.`,
-        },
-        400
-      );
-    }
-
-    // Never trust client-supplied 'system' roles
+    // Never trust client-supplied 'system' roles.
+    // Enforce the 4,000-character limit strictly on individual user messages,
+    // never on prior assistant/model scientific responses.
     if (rawRole === 'user') {
+      if (trimmed.length > MAX_MESSAGE_CHARS) {
+        return jsonResponse(
+          {
+            error: `Cada mensaje del usuario no puede superar los ${MAX_MESSAGE_CHARS} caracteres.`,
+          },
+          400
+        );
+      }
       normalized.push({ role: 'user', content: trimmed });
     } else if (rawRole === 'model' || rawRole === 'assistant') {
       normalized.push({ role: 'assistant', content: trimmed });
@@ -462,16 +477,30 @@ async function handleChat(request: CfRequest, env: Env): Promise<CfResponse> {
     );
   }
 
-  // Enforce total context character budget while preserving most recent messages
+  // Enforce total context character budget while preserving the latest user query
+  // completely intact and compacting oversized past assistant responses if needed.
   const boundedMessages: WorkerAiMessage[] = [];
   let totalChars = 0;
   for (let i = recentMessages.length - 1; i >= 0; i--) {
     const msg = recentMessages[i];
-    if (boundedMessages.length > 0 && totalChars + msg.content.length > MAX_TOTAL_CHARS) {
+    const isLatestTurn = i === recentMessages.length - 1;
+    const candidateContent =
+      msg.role === 'assistant' && !isLatestTurn
+        ? compactHistoryMessage(msg.content, MAX_ASSISTANT_HISTORY_CHARS)
+        : msg.content;
+
+    const remainingBudget = MAX_TOTAL_CHARS - totalChars;
+    if (boundedMessages.length > 0 && candidateContent.length > remainingBudget) {
+      if (msg.role === 'assistant' && remainingBudget >= 500) {
+        const compacted = compactHistoryMessage(candidateContent, remainingBudget);
+        boundedMessages.unshift({ role: msg.role, content: compacted });
+        totalChars += compacted.length;
+      }
       break;
     }
-    boundedMessages.unshift(msg);
-    totalChars += msg.content.length;
+
+    boundedMessages.unshift({ role: msg.role, content: candidateContent });
+    totalChars += candidateContent.length;
   }
 
   // 1. Detect topic & enrich short follow-up queries with prior user turn for better retrieval

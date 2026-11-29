@@ -98,6 +98,53 @@ const UPCOMING_NAV_ITEMS: Array<{
   },
 ];
 
+const MAX_USER_MESSAGE_CHARS = 4000;
+const MAX_CLIENT_HISTORY_MESSAGES = 20;
+const MAX_CLIENT_MODEL_HISTORY_CHARS = 4500;
+const MAX_CLIENT_PAYLOAD_CHARS = 75_000;
+
+function compactClientModelMessage(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  const marker = '\n\n[...contenido previo resumido por límite de contexto...]\n\n';
+  const available = maxChars - marker.length;
+  if (available <= 80) return text.slice(0, maxChars);
+  const headLen = Math.ceil(available * 0.6);
+  const tailLen = available - headLen;
+  return `${text.slice(0, headLen)}${marker}${text.slice(text.length - tailLen)}`;
+}
+
+function buildApiConversationHistory(
+  conversationHistory: ChatMessage[]
+): Array<{ role: 'user' | 'model'; text: string }> {
+  const nonEmpty = conversationHistory
+    .filter((m) => m.text.trim().length > 0)
+    .slice(-MAX_CLIENT_HISTORY_MESSAGES);
+
+  const result: Array<{ role: 'user' | 'model'; text: string }> = [];
+  let totalChars = 0;
+
+  for (let i = nonEmpty.length - 1; i >= 0; i--) {
+    const msg = nonEmpty[i];
+    const isLatestTurn = i === nonEmpty.length - 1;
+    const candidateText =
+      msg.role === 'model' && !isLatestTurn
+        ? compactClientModelMessage(msg.text, MAX_CLIENT_MODEL_HISTORY_CHARS)
+        : msg.text;
+
+    if (result.length > 0 && totalChars + candidateText.length > MAX_CLIENT_PAYLOAD_CHARS) {
+      break;
+    }
+
+    result.unshift({
+      role: msg.role,
+      text: candidateText,
+    });
+    totalChars += candidateText.length;
+  }
+
+  return result;
+}
+
 function createId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -112,6 +159,7 @@ export default function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const lastSubmittedMessagesRef = useRef<ChatMessage[]>([]);
 
@@ -123,13 +171,9 @@ export default function App() {
 
       setIsStreaming(true);
       setChatError(null);
+      setCanRetry(false);
 
-      const apiMessages = conversationHistory
-        .filter((m) => m.text.trim().length > 0)
-        .map((m) => ({
-          role: m.role,
-          text: m.text,
-        }));
+      const apiMessages = buildApiConversationHistory(conversationHistory);
 
       await consumeSseStream(
         '/api/chat',
@@ -151,10 +195,12 @@ export default function App() {
           },
           onDone: () => {
             setIsStreaming(false);
+            setCanRetry(false);
           },
           onError: (errMsg) => {
             setChatError(errMsg);
             setIsStreaming(false);
+            setCanRetry(true);
             setMessages((prev) =>
               prev.filter(
                 (m) => !(m.id === assistantMessageId && m.text.trim().length === 0)
@@ -172,6 +218,16 @@ export default function App() {
     (text: string, contextTag?: string) => {
       const trimmed = text.trim();
       if (!trimmed || isStreaming) return;
+
+      if (trimmed.length > MAX_USER_MESSAGE_CHARS) {
+        setChatError(
+          `Cada mensaje del usuario no puede superar los ${MAX_USER_MESSAGE_CHARS} caracteres (tu consulta tiene ${trimmed.length}).`
+        );
+        setCanRetry(false);
+        setActiveSection('chat');
+        setMobileMenuOpen(false);
+        return;
+      }
 
       const userMsg: ChatMessage = {
         id: createId(),
@@ -221,6 +277,7 @@ export default function App() {
     abortControllerRef.current?.abort();
     setIsStreaming(false);
     setChatError(null);
+    setCanRetry(false);
     setMessages([]);
     lastSubmittedMessagesRef.current = [];
     setActiveSection('chat');
@@ -236,6 +293,7 @@ export default function App() {
       abortControllerRef.current?.abort();
       setIsStreaming(false);
       setChatError(null);
+      setCanRetry(false);
 
       const userMsg: ChatMessage = {
         id: createId(),
@@ -518,6 +576,7 @@ export default function App() {
               messages={messages}
               isStreaming={isStreaming}
               errorMessage={chatError}
+              canRetry={canRetry}
               onSendMessage={(txt) => handleSendMessage(txt)}
               onStopStreaming={handleStopStreaming}
               onRetryLast={handleRetryLast}

@@ -78,46 +78,62 @@ export async function consumeSseStream(
   let buffer = '';
   let finished = false;
 
+  const processSseBlock = (block: string): 'continue' | 'stop' => {
+    const dataLine = block
+      .split(/\r?\n/)
+      .find((line) => line.startsWith('data:'));
+    if (!dataLine) return 'continue';
+
+    const rawJson = dataLine.slice(5).trim();
+    if (!rawJson) return 'continue';
+
+    try {
+      const event = JSON.parse(rawJson) as
+        | { type: 'chunk'; text: string }
+        | { type: 'sources'; sources: GroundingSource[] }
+        | { type: 'done' }
+        | { type: 'error'; message: string };
+
+      if (event.type === 'chunk' && event.text) {
+        handlers.onChunk(event.text);
+      } else if (event.type === 'sources' && Array.isArray(event.sources)) {
+        handlers.onSources?.(event.sources);
+      } else if (event.type === 'error') {
+        finished = true;
+        handlers.onError(event.message || 'Ocurrió un error al generar la respuesta.');
+        return 'stop';
+      } else if (event.type === 'done') {
+        finished = true;
+        handlers.onDone?.();
+        return 'stop';
+      }
+    } catch {
+      // Ignore malformed partial JSON frames
+    }
+    return 'continue';
+  };
+
   try {
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
 
       buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n\n');
-      buffer = lines.pop() ?? '';
+      const blocks = buffer.split(/\r?\n\r?\n/);
+      buffer = blocks.pop() ?? '';
 
-      for (const block of lines) {
-        const dataLine = block
-          .split('\n')
-          .find((line) => line.startsWith('data: '));
-        if (!dataLine) continue;
+      for (const block of blocks) {
+        if (processSseBlock(block) === 'stop') {
+          return;
+        }
+      }
+    }
 
-        const rawJson = dataLine.slice(6).trim();
-        if (!rawJson) continue;
-
-        try {
-          const event = JSON.parse(rawJson) as
-            | { type: 'chunk'; text: string }
-            | { type: 'sources'; sources: GroundingSource[] }
-            | { type: 'done' }
-            | { type: 'error'; message: string };
-
-          if (event.type === 'chunk' && event.text) {
-            handlers.onChunk(event.text);
-          } else if (event.type === 'sources' && Array.isArray(event.sources)) {
-            handlers.onSources?.(event.sources);
-          } else if (event.type === 'error') {
-            finished = true;
-            handlers.onError(event.message || 'Ocurrió un error al generar la respuesta.');
-            return;
-          } else if (event.type === 'done') {
-            finished = true;
-            handlers.onDone?.();
-            return;
-          }
-        } catch {
-          // Ignore malformed partial JSON frames
+    buffer += decoder.decode();
+    if (buffer.trim().length > 0) {
+      for (const block of buffer.split(/\r?\n\r?\n/)) {
+        if (processSseBlock(block) === 'stop') {
+          return;
         }
       }
     }

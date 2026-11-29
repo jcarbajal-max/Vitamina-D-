@@ -11,10 +11,13 @@ import {
 import type { ChatMessage } from '../types/vitaminD';
 import { ScientificMarkdown } from './ScientificMarkdown';
 
+const MAX_USER_MESSAGE_CHARS = 4000;
+
 interface ChatViewProps {
   messages: ChatMessage[];
   isStreaming: boolean;
   errorMessage: string | null;
+  canRetry?: boolean;
   onSendMessage: (text: string) => void;
   onStopStreaming: () => void;
   onRetryLast: () => void;
@@ -58,6 +61,7 @@ export function ChatView({
   messages,
   isStreaming,
   errorMessage,
+  canRetry = true,
   onSendMessage,
   onStopStreaming,
   onRetryLast,
@@ -67,6 +71,9 @@ export function ChatView({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const trimmedLength = input.trim().length;
+  const isOverLimit = trimmedLength > MAX_USER_MESSAGE_CHARS;
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -82,7 +89,7 @@ export function ChatView({
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
     const trimmed = input.trim();
-    if (!trimmed || isStreaming) return;
+    if (!trimmed || isStreaming || trimmed.length > MAX_USER_MESSAGE_CHARS) return;
     setInput('');
     onSendMessage(trimmed);
   };
@@ -272,14 +279,16 @@ export function ChatView({
                     <AlertCircle className="w-4 h-4 text-rose-700 mt-0.5 shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={onRetryLast}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-800 bg-white border border-rose-200 rounded-lg hover:bg-rose-100/60 transition-colors shrink-0 self-start sm:self-auto"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reintentar</span>
-                  </button>
+                  {canRetry && (
+                    <button
+                      type="button"
+                      onClick={onRetryLast}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-800 bg-white border border-rose-200 rounded-lg hover:bg-rose-100/60 transition-colors shrink-0 self-start sm:self-auto"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reintentar</span>
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -294,7 +303,11 @@ export function ChatView({
         <div className="max-w-3xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className="flex items-end gap-2.5 rounded-xl border border-slate-300 bg-white p-2 focus-within:border-sky-600 focus-within:ring-2 focus-within:ring-sky-600/20 transition-all"
+            className={`flex items-end gap-2.5 rounded-xl border bg-white p-2 transition-all ${
+              isOverLimit
+                ? 'border-rose-400 focus-within:border-rose-500 focus-within:ring-2 focus-within:ring-rose-500/20'
+                : 'border-slate-300 focus-within:border-sky-600 focus-within:ring-2 focus-within:ring-sky-600/20'
+            }`}
           >
             <textarea
               ref={textareaRef}
@@ -333,7 +346,7 @@ export function ChatView({
               ) : (
                 <button
                   type="submit"
-                  disabled={!input.trim()}
+                  disabled={!trimmedLength || isOverLimit}
                   aria-label="Enviar consulta"
                   className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-lg bg-blue-700 text-white text-xs sm:text-sm font-medium hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-400 transition-colors whitespace-nowrap"
                 >
@@ -343,6 +356,23 @@ export function ChatView({
               )}
             </div>
           </form>
+
+          {(isOverLimit || trimmedLength >= 3200) && (
+            <div
+              className={`mt-1.5 flex items-center justify-between gap-3 text-[11px] px-1 ${
+                isOverLimit ? 'text-rose-700 font-medium' : 'text-slate-500'
+              }`}
+            >
+              <span>
+                {isOverLimit
+                  ? `Tu mensaje supera el límite de ${MAX_USER_MESSAGE_CHARS} caracteres por consulta.`
+                  : 'Límite máximo por consulta individual.'}
+              </span>
+              <span className="font-mono tabular-nums shrink-0">
+                {trimmedLength} / {MAX_USER_MESSAGE_CHARS}
+              </span>
+            </div>
+          )}
 
           <p className="mt-2 text-[11px] text-slate-500 text-center">
             Herramienta educativa basada en evidencia científica. No sustituye la
