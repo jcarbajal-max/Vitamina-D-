@@ -1,4 +1,13 @@
-export type AppSection = 'chat' | 'lab' | 'risk' | 'library' | 'admin';
+export type AppSection =
+  | 'home'
+  | 'chat'
+  | 'lab'
+  | 'risk'
+  | 'library'
+  | 'admin'
+  | 'metabolism'
+  | 'academy'
+  | 'rheumatology';
 
 export interface GroundingSource {
   title: string;

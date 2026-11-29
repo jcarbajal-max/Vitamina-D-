@@ -5,9 +5,13 @@
 
 import { useCallback, useRef, useState } from 'react';
 import {
+  Activity,
   BookOpen,
   Database,
   FlaskConical,
+  GraduationCap,
+  HeartHandshake,
+  Home,
   Menu,
   MessageSquare,
   Plus,
@@ -17,11 +21,13 @@ import {
 } from 'lucide-react';
 import type { AppSection, ChatMessage, GroundingSource } from './types/vitaminD';
 import { consumeSseStream } from './utils/streamClient';
+import { HomeDashboardView } from './components/HomeDashboardView';
 import { ChatView } from './components/ChatView';
 import { LabAnalyzerView } from './components/LabAnalyzerView';
 import { RiskAssessmentView } from './components/RiskAssessmentView';
 import { LibraryView } from './components/LibraryView';
 import { AdminKnowledgeView } from './components/AdminKnowledgeView';
+import { ModuleUnderDevelopmentView } from './components/ModuleUnderDevelopmentView';
 
 const NAV_ITEMS: Array<{
   id: AppSection;
@@ -29,6 +35,12 @@ const NAV_ITEMS: Array<{
   shortLabel: string;
   icon: typeof MessageSquare;
 }> = [
+  {
+    id: 'home',
+    label: 'Inicio',
+    shortLabel: 'Inicio',
+    icon: Home,
+  },
   {
     id: 'chat',
     label: 'Chat científico',
@@ -61,6 +73,28 @@ const NAV_ITEMS: Array<{
   },
 ];
 
+const UPCOMING_NAV_ITEMS: Array<{
+  id: 'metabolism' | 'academy' | 'rheumatology';
+  label: string;
+  icon: typeof Activity;
+}> = [
+  {
+    id: 'metabolism',
+    label: 'Metabolismo de vitamina D',
+    icon: Activity,
+  },
+  {
+    id: 'academy',
+    label: 'Academia científica',
+    icon: GraduationCap,
+  },
+  {
+    id: 'rheumatology',
+    label: 'Reumatología e inmunología',
+    icon: HeartHandshake,
+  },
+];
+
 function createId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -69,7 +103,7 @@ function createId(): string {
 }
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<AppSection>('chat');
+  const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -230,7 +264,9 @@ export default function App() {
   );
 
   const activeNav =
-    NAV_ITEMS.find((item) => item.id === activeSection) ?? NAV_ITEMS[0];
+    NAV_ITEMS.find((item) => item.id === activeSection) ??
+    UPCOMING_NAV_ITEMS.find((item) => item.id === activeSection) ??
+    NAV_ITEMS[0];
 
   return (
     <div className="h-screen w-full flex flex-col lg:flex-row bg-slate-50 text-slate-900 overflow-hidden">
@@ -246,10 +282,10 @@ export default function App() {
             <Menu className="w-5 h-5" />
           </button>
           <a
-            href="#chat"
+            href="#home"
             onClick={(e) => {
               e.preventDefault();
-              setActiveSection('chat');
+              setActiveSection('home');
             }}
             className="inline-flex items-center gap-2 font-bold text-base tracking-tight text-blue-800 whitespace-nowrap shrink-0"
           >
@@ -287,10 +323,10 @@ export default function App() {
         {/* Sidebar Header with VITAMIN D AI wordmark */}
         <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
           <a
-            href="#chat"
+            href="#home"
             onClick={(e) => {
               e.preventDefault();
-              setActiveSection('chat');
+              setActiveSection('home');
               setMobileMenuOpen(false);
             }}
             className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-blue-800 whitespace-nowrap shrink-0"
@@ -353,6 +389,45 @@ export default function App() {
               </button>
             );
           })}
+
+          <div className="pt-3 mt-3 border-t border-slate-100">
+            <p className="px-3.5 pb-1.5 text-[11px] font-semibold text-slate-500">
+              Módulos en desarrollo
+            </p>
+            <div className="space-y-1">
+              {UPCOMING_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveSection(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                      isActive
+                        ? 'bg-sky-50 text-blue-800 border border-sky-200/80'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive ? 'text-blue-700' : 'text-slate-400'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <span className="text-[10px] text-amber-700 shrink-0">Pronto</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </nav>
 
         {/* Sidebar Educational Disclaimer */}
@@ -370,27 +445,29 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        {/* Desktop Header */}
-        <header className="hidden lg:flex h-16 px-8 bg-white border-b border-slate-200 items-center justify-between gap-8 shrink-0">
-          <h1 className="text-base font-semibold text-slate-900 whitespace-nowrap shrink-0">
-            {activeNav.label}
-          </h1>
+        {/* Desktop Header (shown on inner modules; HomeDashboardView provides its own academic header) */}
+        {activeSection !== 'home' && (
+          <header className="hidden lg:flex h-16 px-8 bg-white border-b border-slate-200 items-center justify-between gap-8 shrink-0">
+            <h1 className="text-base font-semibold text-slate-900 whitespace-nowrap shrink-0">
+              {activeNav.label}
+            </h1>
 
-          <p className="text-xs text-slate-500 truncate">
-            Herramienta educativa científica · No sustituye la evaluación médica
-          </p>
+            <p className="text-xs text-slate-500 truncate">
+              Herramienta educativa científica · No sustituye la evaluación médica
+            </p>
 
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={handleNewConversation}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Nueva conversación</span>
-            </button>
-          </div>
-        </header>
+            <div className="shrink-0">
+              <button
+                type="button"
+                onClick={handleNewConversation}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Nueva conversación</span>
+              </button>
+            </div>
+          </header>
+        )}
 
         {/* Mobile/Tablet Educational Notice Strip */}
         <div className="lg:hidden px-4 py-2 bg-sky-50/80 border-b border-sky-200/70 text-[11px] text-sky-950 text-center shrink-0">
@@ -399,6 +476,18 @@ export default function App() {
 
         {/* Active Section Viewport */}
         <main className="flex-1 min-h-0 overflow-hidden">
+          {activeSection === 'home' && (
+            <HomeDashboardView
+              onNavigate={(section) => {
+                setActiveSection(section);
+                setMobileMenuOpen(false);
+              }}
+              onAskInChat={(prompt, contextTag) =>
+                handleSendMessage(prompt, contextTag)
+              }
+            />
+          )}
+
           {activeSection === 'chat' && (
             <ChatView
               messages={messages}
@@ -424,6 +513,21 @@ export default function App() {
           )}
 
           {activeSection === 'admin' && <AdminKnowledgeView />}
+
+          {(activeSection === 'metabolism' ||
+            activeSection === 'academy' ||
+            activeSection === 'rheumatology') && (
+            <ModuleUnderDevelopmentView
+              moduleId={activeSection}
+              onNavigate={(section) => {
+                setActiveSection(section);
+                setMobileMenuOpen(false);
+              }}
+              onAskInChat={(prompt) =>
+                handleSendMessage(prompt, 'Consulta desde módulo académico')
+              }
+            />
+          )}
         </main>
       </div>
     </div>
