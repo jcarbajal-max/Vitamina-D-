@@ -152,3 +152,19 @@
   font-weight: 600;
   color: #0f172a;
 }
+
+.scientific-prose .katex {
+  font-size: 1.02em;
+}
+
+.scientific-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.9em 0;
+  max-width: 100%;
+}
+
+.scientific-prose .katex-display > .katex {
+  white-space: nowrap;
+}

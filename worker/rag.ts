@@ -964,5 +964,6 @@ Instrucciones obligatorias para el uso de estas fuentes:
 1. Prioriza la evidencia de guías clínicas vigentes (Nivel 1), revisiones sistemáticas/metaanálisis (Nivel 2) y ensayos clínicos controlados (Nivel 3) por encima de estudios observacionales o narrativos.
 2. Si aparece un documento marcado como HISTÓRICO, explícalo únicamente como contexto histórico comparativo y nunca como guía vigente.
 3. Si las fuentes recuperadas solo cubren una parte de la pregunta, complementa con conocimiento científico general del modelo aclarando explícitamente qué parte proviene de los documentos recuperados y qué parte del conocimiento general.
-4. En la sección "Bibliografía consultada" al final, cita únicamente las fuentes que realmente utilizaste, mostrando título, autores/institución, año, página/sección (si existe), DOI o PMID y enlace verificable.`;
+4. En la sección "Bibliografía consultada" al final, cita únicamente las fuentes que realmente utilizaste, mostrando título, autores/institución, año, página/sección (si existe), DOI o PMID y enlace verificable.
+5. Redacta fórmulas químicas, enzimas y ecuaciones con nomenclatura científica legible (usa $ ... $ o $$ ... $$ para expresiones LaTeX y evita comandos sueltos como \\alpha o \\$ sin delimitadores).`;
 }
