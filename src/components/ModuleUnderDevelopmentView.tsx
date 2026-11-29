@@ -1,5 +1,4 @@
 import {
-  Activity,
   ArrowLeft,
   BookOpen,
   Clock,
@@ -10,7 +9,7 @@ import {
 import { motion, useReducedMotion } from 'motion/react';
 import type { AppSection } from '../types/vitaminD';
 
-export type UpcomingModuleId = 'metabolism' | 'academy' | 'rheumatology';
+export type UpcomingModuleId = 'academy' | 'rheumatology';
 
 interface ModuleUnderDevelopmentViewProps {
   moduleId: UpcomingModuleId;
@@ -21,7 +20,7 @@ interface ModuleUnderDevelopmentViewProps {
 interface UpcomingModuleSpec {
   title: string;
   subtitle: string;
-  icon: typeof Activity;
+  icon: typeof GraduationCap;
   description: string;
   plannedTopics: string[];
   suggestedChatPrompt: string;
@@ -29,22 +28,6 @@ interface UpcomingModuleSpec {
 }
 
 const UPCOMING_MODULE_SPECS: Record<UpcomingModuleId, UpcomingModuleSpec> = {
-  metabolism: {
-    title: 'Metabolismo de vitamina D',
-    subtitle: 'Ruta fotobiológica, hidroxilación hepática/renal y regulación endocrina',
-    icon: Activity,
-    description:
-      'Este módulo académico se encuentra actualmente en desarrollo. En las próximas etapas integrará un recorrido visual interactivo sobre la síntesis cutánea, el transporte plasmático y la activación enzimática de la vitamina D.',
-    plannedTopics: [
-      'Fotoconversión epidérmica de 7-dehidrocolesterol por radiación UVB (290–315 nm) a previtamina D3 y colecalciferol.',
-      'Transporte sistémico mediante la proteína fijadora de vitamina D (VDBP) y albúmina.',
-      '25-hidroxilación hepática (CYP2R1) hacia 25(OH)D [calcidiol] y 1α-hidroxilación renal/extrarrenal (CYP27B1) hacia 1,25(OH)₂D₃ [calcitriol].',
-      'Regulación por paratohormona (PTH), FGF23, calcio sérico, fósforo y catabolismo por CYP24A1.',
-    ],
-    suggestedChatPrompt:
-      'Explica paso a paso la ruta metabólica de la vitamina D desde la síntesis cutánea por UVB hasta la activación por CYP2R1 y CYP27B1 y su regulación por PTH, FGF23 y CYP24A1.',
-    suggestedChatLabel: 'Consultar metabolismo en el Chat científico',
-  },
   academy: {
     title: 'Academia científica',
     subtitle: 'Rutas formativas estructuradas y lectura crítica de evidencia',

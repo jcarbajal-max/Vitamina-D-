@@ -20,6 +20,7 @@ import {
 import { motion, useReducedMotion } from 'motion/react';
 import type { AppSection, LibraryResource } from '../types/vitaminD';
 import { LIBRARY_RESOURCES } from '../utils/vitaminDCalculations';
+import { StaticMetabolismOverviewSvg } from './MetabolismIllustrations';
 
 interface HomeDashboardViewProps {
   onNavigate: (section: AppSection) => void;
@@ -58,48 +59,50 @@ interface FeaturedConceptItem {
   targetLabel: string;
 }
 
+type HighlightFilter = 'todas' | 'guias' | 'agencias' | 'ensayos';
+
 const MODULE_CARDS: DashboardModuleCard[] = [
   {
     id: 'chat',
     title: 'Chat científico',
     description:
-      'Asistente especializado en vitamina D con recuperación documental RAG, citas verificables y nomenclatura bioquímica.',
+      'Consulta conceptos, mecanismos fisiológicos, investigaciones y evidencia científica mediante inteligencia artificial.',
     status: 'active',
     statusLabel: 'Disponible',
-    actionLabel: 'Abrir módulo',
-    categoryLabel: 'IA & Evidencia',
+    actionLabel: 'Ingresar al módulo',
+    categoryLabel: 'IA & Evidencia RAG',
     icon: MessageSquare,
   },
   {
     id: 'metabolism',
     title: 'Metabolismo de vitamina D',
     description:
-      'Recorrido visual por la síntesis cutánea UVB, transporte por VDBP, hidroxilaciones CYP2R1/CYP27B1 y regulación endocrina.',
-    status: 'development',
-    statusLabel: 'En desarrollo',
-    actionLabel: 'Ver módulo',
-    categoryLabel: 'Bioquímica',
+      'Explora la síntesis cutánea, activación hepática y renal, metabolismo y regulación endocrina.',
+    status: 'active',
+    statusLabel: 'Disponible',
+    actionLabel: 'Ingresar al módulo',
+    categoryLabel: 'Bioquímica y fisiología',
     icon: Activity,
   },
   {
     id: 'academy',
     title: 'Academia científica',
     description:
-      'Unidades formativas paso a paso y lectura crítica de guías internacionales, metaanálisis y ensayos aleatorizados.',
+      'Aprende mediante evaluaciones, cuestionarios, simuladores y casos clínicos educativos.',
     status: 'development',
     statusLabel: 'En desarrollo',
-    actionLabel: 'Ver módulo',
-    categoryLabel: 'Formación',
+    actionLabel: 'Ver estado del módulo',
+    categoryLabel: 'Formación académica',
     icon: GraduationCap,
   },
   {
     id: 'library',
     title: 'Biblioteca científica',
     description:
-      'Acceso directo a guías de Endocrine Society (2011 y 2024), NASEM, NIH ODS, OMS y ensayos clínicos en PubMed.',
+      'Accede a documentos, artículos, guías clínicas y publicaciones especializadas.',
     status: 'active',
     statusLabel: 'Disponible',
-    actionLabel: 'Abrir módulo',
+    actionLabel: 'Ingresar al módulo',
     categoryLabel: 'Fuentes primarias',
     icon: BookOpen,
   },
@@ -107,44 +110,44 @@ const MODULE_CARDS: DashboardModuleCard[] = [
     id: 'lab',
     title: 'Analizador de laboratorio',
     description:
-      'Conversión exacta de 25(OH)D (ng/mL ↔ nmol/L), contraste de criterios NASEM/Endocrine Society y síntesis educativa.',
+      'Comprende los resultados de vitamina D y los parámetros relacionados con el metabolismo mineral.',
     status: 'active',
     statusLabel: 'Disponible',
-    actionLabel: 'Abrir módulo',
-    categoryLabel: 'Biomarcadores',
+    actionLabel: 'Ingresar al módulo',
+    categoryLabel: 'Biomarcadores 25(OH)D',
     icon: FlaskConical,
   },
   {
     id: 'rheumatology',
     title: 'Reumatología e inmunología',
     description:
-      'Regulación inmunitaria mediada por el receptor VDR, CYP27B1 extrarrenal y evidencia en patología reumatológica.',
+      'Explora los mecanismos inmunológicos y la relación científica entre vitamina D y enfermedades reumatológicas.',
     status: 'development',
     statusLabel: 'En desarrollo',
-    actionLabel: 'Ver módulo',
-    categoryLabel: 'Inmunología',
+    actionLabel: 'Ver estado del módulo',
+    categoryLabel: 'Inmunología clínica',
     icon: HeartHandshake,
   },
   {
     id: 'risk',
     title: 'Evaluación de factores de riesgo',
     description:
-      'Cuestionario educativo sobre determinantes fotobiológicos, absorción intestinal, composición corporal e interacciones CYP.',
+      'Identifica factores fisiológicos, ambientales y farmacológicos relacionados con el estado de vitamina D.',
     status: 'active',
     statusLabel: 'Disponible',
-    actionLabel: 'Abrir módulo',
-    categoryLabel: 'Determinantes',
+    actionLabel: 'Ingresar al módulo',
+    categoryLabel: 'Determinantes clínicos',
     icon: ShieldCheck,
   },
   {
     id: 'admin',
     title: 'Administrar conocimientos',
     description:
-      'Gestión protegida de PDFs, TXT y Markdown con indexación semántica en Vectorize (@cf/baai/bge-m3) y D1.',
+      'Gestiona documentos científicos e incorpora nuevas fuentes a la biblioteca RAG.',
     status: 'active',
     statusLabel: 'Disponible',
-    actionLabel: 'Abrir módulo',
-    categoryLabel: 'Repositorio RAG',
+    actionLabel: 'Ingresar al módulo',
+    categoryLabel: 'Repositorio documental',
     icon: Database,
   },
 ];
@@ -155,51 +158,54 @@ const LEARNING_PATHS: LearningPathItem[] = [
     stepNumber: '01',
     title: 'Fundamentos de vitamina D',
     description:
-      'Comprende la naturaleza secosteroidea de las vitaminas D2 y D3, sus fuentes dietéticas y la interpretación básica del biomarcador 25(OH)D.',
+      'Bases conceptuales sobre la naturaleza química, origen dietético y funciones fisiológicas de las vitaminas D₂ y D₃.',
     topics: [
-      'Ergocalciferol (D2) frente a colecalciferol (D3)',
-      'Ingestas Dietéticas de Referencia (600–800 UI/día) y límite UL (4,000 UI/día)',
-      'Equivalencia molecular 1 ng/mL = 2.496 nmol/L en laboratorio',
+      'Introducción',
+      'Fuentes de vitamina D',
+      'Funciones biológicas',
+      'Formas químicas',
     ],
     targetSection: 'lab',
     targetLabel: 'Explorar en Analizador de laboratorio',
     isDevelopment: false,
     chatPrompt:
-      'Explícame los fundamentos científicos de la vitamina D: diferencias entre D2 y D3, fuentes alimentarias, Ingestas Dietéticas de Referencia de NASEM y qué mide 25(OH)D.',
+      'Explícame paso a paso los fundamentos de la vitamina D: introducción, fuentes alimentarias y síntesis, funciones biológicas principales y formas químicas (D2, D3, 25(OH)D y 1,25(OH)2D).',
   },
   {
     id: 'metabolismo-ruta',
     stepNumber: '02',
     title: 'Metabolismo y regulación endocrina',
     description:
-      'Analiza el eje piel-hígado-riñón que transforma el 7-dehidrocolesterol en calcitriol activo y su retroalimentación mineral.',
+      'Secuencia bioquímica de activación enzimática desde la piel hasta el riñón y su control hormonal sistémico.',
     topics: [
-      'Síntesis epidérmica por UVB (290–315 nm) y transporte por VDBP',
-      'Hidroxilaciones secuenciales: CYP2R1 (hepática) y CYP27B1 (renal)',
-      'Regulación por PTH, FGF23, calcio, fósforo y degradación vía CYP24A1',
+      'Síntesis cutánea',
+      'Hidroxilación hepática',
+      'Activación renal',
+      'Regulación por PTH y FGF23',
     ],
     targetSection: 'metabolism',
-    targetLabel: 'Ver módulo Metabolismo (en desarrollo)',
-    isDevelopment: true,
+    targetLabel: 'Explorar en Metabolismo de vitamina D',
+    isDevelopment: false,
     chatPrompt:
-      'Describe en detalle las enzimas CYP2R1, CYP27B1 y CYP24A1 en el metabolismo de la vitamina D y cómo interactúan PTH y FGF23.',
+      'Describe detalladamente el metabolismo y la regulación endocrina de la vitamina D: síntesis cutánea por UVB, hidroxilación hepática (CYP2R1), activación renal (CYP27B1) y regulación por PTH y FGF23.',
   },
   {
     id: 'inmunologia-ruta',
     stepNumber: '03',
     title: 'Vitamina D e inmunología',
     description:
-      'Estudia la señalización autocrina/paracrina del receptor VDR en células inmunitarias y los límites de la evidencia en reumatología.',
+      'Mecanismos celulares mediados por el receptor nuclear VDR en la respuesta inmunitaria y contexto autoinmune.',
     topics: [
-      'Expresión extrarrenal de CYP27B1 en macrófagos y células dendríticas',
-      'Receptor nuclear VDR y regulación transcripcional de respuesta inmune',
-      'Diferencia entre asociación observacional y eficacia clínica en ECA',
+      'Receptor VDR',
+      'Inmunidad innata',
+      'Inmunidad adaptativa',
+      'Relación con enfermedades autoinmunes',
     ],
     targetSection: 'rheumatology',
-    targetLabel: 'Ver módulo Reumatología e inmunología (en desarrollo)',
+    targetLabel: 'Ver módulo Reumatología e inmunología (En desarrollo)',
     isDevelopment: true,
     chatPrompt:
-      '¿Cómo actúa el calcitriol mediante el receptor VDR en el sistema inmunológico y qué evidencia clínica existe en enfermedades reumatológicas?',
+      'Explica los mecanismos de la vitamina D en inmunología: señalización del receptor VDR, inmunidad innata, inmunidad adaptativa y qué evidencia científica existe en enfermedades autoinmunes y reumatológicas.',
   },
 ];
 
@@ -208,32 +214,37 @@ const FEATURED_CONCEPTS: FeaturedConceptItem[] = [
     id: 'concept-25ohd',
     title: 'Biomarcador 25(OH)D y conversión exacta de unidades',
     summary:
-      'El calcidiol [25(OH)D] refleja las reservas sistémicas por su vida media prolongada; su conversión molecular exacta es 1 ng/mL = 2.496 nmol/L.',
+      'El calcidiol [25(OH)D] es el indicador estándar del estado de vitamina D. Su conversión molecular exacta es 1 ng/mL = 2.496 nmol/L.',
     referenceNote: 'NASEM / IOM 2011 · NIH ODS',
     targetSection: 'lab',
     targetLabel: 'Abrir analizador',
   },
   {
     id: 'concept-endocrine-shift',
-    title: 'Cambio metodológico: Endocrine Society 2011 vs. 2024',
+    title: 'Evolución de guías: Endocrine Society 2011 vs. 2024',
     summary:
-      'La guía de 2024 abandonó los umbrales universales de 30 ng/mL y el tamizaje rutinario en adultos sanos de 19–74 años, priorizando subgrupos con evidencia de ECA.',
+      'La actualización de 2024 dejó de respaldar umbrales universales de 30 ng/mL y el tamizaje rutinario en adultos sanos de 19–74 años.',
     referenceNote: 'JCEM 2024 · Demay MB et al.',
     targetSection: 'library',
     targetLabel: 'Ver en biblioteca',
   },
   {
     id: 'concept-rct-evidence',
-    title: 'Estudios observacionales frente a grandes ensayos (VITAL y D2d)',
+    title: 'Evidencia de ensayos clínicos (VITAL y D2d)',
     summary:
-      'Los ECA doble ciego evaluaron causalidad clínica directa en cáncer, riesgo cardiovascular y progresión a diabetes tipo 2 frente a asociaciones observacionales.',
+      'Los grandes ensayos aleatorizados controlados evalúan eficacia causal real frente a las asociaciones descritas en estudios observacionales.',
     referenceNote: 'NEJM 2019 · PMID: 30415629 / 31173679',
     targetSection: 'chat',
     targetLabel: 'Consultar al asistente',
   },
 ];
 
-const FEATURED_LIBRARY_IDS = ['endocrine-2024', 'nasem-2011', 'nih-ods', 'vital-trial'] as const;
+const HIGHLIGHT_TABS: Array<{ id: HighlightFilter; label: string }> = [
+  { id: 'todas', label: 'Todos' },
+  { id: 'guias', label: 'Guías Clínicas' },
+  { id: 'agencias', label: 'Agencias' },
+  { id: 'ensayos', label: 'Ensayos y PubMed' },
+];
 
 export function HomeDashboardView({
   onNavigate,
@@ -241,15 +252,17 @@ export function HomeDashboardView({
 }: HomeDashboardViewProps) {
   const prefersReducedMotion = useReducedMotion();
   const [searchQuery, setSearchQuery] = useState('');
+  const [highlightFilter, setHighlightFilter] = useState<HighlightFilter>('todas');
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const featuredResources: LibraryResource[] = useMemo(() => {
-    const selected = FEATURED_LIBRARY_IDS.map((id) =>
-      LIBRARY_RESOURCES.find((item) => item.id === id)
-    ).filter((item): item is LibraryResource => Boolean(item));
-    return selected.length > 0 ? selected : LIBRARY_RESOURCES.slice(0, 4);
-  }, []);
+  const filteredHighlights: LibraryResource[] = useMemo(() => {
+    const items =
+      highlightFilter === 'todas'
+        ? LIBRARY_RESOURCES
+        : LIBRARY_RESOURCES.filter((item) => item.category === highlightFilter);
+    return items.slice(0, 4);
+  }, [highlightFilter]);
 
   const searchResults = useMemo(() => {
     if (!normalizedQuery) return null;
@@ -303,10 +316,10 @@ export function HomeDashboardView({
 
   return (
     <div className="h-full overflow-y-auto bg-slate-50">
-      {/* Academic Dashboard Header */}
+      {/* A. Encabezado principal */}
       <header className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-4">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-blue-800 shrink-0">
               <Sun className="w-5 h-5 text-sky-600" aria-hidden="true" />
             </div>
@@ -330,9 +343,9 @@ export function HomeDashboardView({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar módulos, guías, rutas o temas..."
-                aria-label="Buscar contenidos científicos en el dashboard"
-                className="w-full min-h-[42px] rounded-lg border border-slate-300 bg-slate-50/70 pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                placeholder="Buscar contenidos, módulos o guías..."
+                aria-label="Buscador de contenidos científicos"
+                className="w-full min-h-[42px] rounded-lg border border-slate-300 bg-slate-50/80 pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
               />
               {searchQuery && (
                 <button
@@ -359,10 +372,10 @@ export function HomeDashboardView({
       </header>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-10">
-        {/* Live Filtered Search Results Panel (when query active) */}
+        {/* Resultados en tiempo real cuando el buscador tiene texto */}
         {searchResults && (
           <section
-            aria-label="Resultados de búsqueda en el dashboard"
+            aria-label="Resultados de búsqueda"
             className="bg-white rounded-xl border border-sky-200 p-5 sm:p-6 space-y-4 shadow-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -372,13 +385,18 @@ export function HomeDashboardView({
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
                   {searchResults.total}{' '}
-                  {searchResults.total === 1 ? 'coincidencia encontrada' : 'coincidencias encontradas'}
+                  {searchResults.total === 1
+                    ? 'coincidencia encontrada'
+                    : 'coincidencias encontradas'}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() =>
-                  onAskInChat(searchQuery.trim(), 'Consulta directa desde buscador del Dashboard')
+                  onAskInChat(
+                    searchQuery.trim(),
+                    'Consulta directa desde buscador del Dashboard'
+                  )
                 }
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors whitespace-nowrap"
               >
@@ -389,11 +407,15 @@ export function HomeDashboardView({
 
             {searchResults.total === 0 ? (
               <p className="text-sm text-slate-600">
-                No hay coincidencias directas en los módulos o guías indexadas localmente. Puedes enviar la consulta directamente al{' '}
+                No se encontraron coincidencias directas en los módulos o documentos
+                destacados. Puedes enviar esta consulta directamente al{' '}
                 <button
                   type="button"
                   onClick={() =>
-                    onAskInChat(searchQuery.trim(), 'Consulta directa desde buscador del Dashboard')
+                    onAskInChat(
+                      searchQuery.trim(),
+                      'Consulta directa desde buscador del Dashboard'
+                    )
                   }
                   className="text-blue-700 font-medium underline underline-offset-2 hover:text-blue-800"
                 >
@@ -413,8 +435,12 @@ export function HomeDashboardView({
                     <div className="text-[11px] font-medium text-sky-700 mb-1">
                       Módulo · {mod.statusLabel}
                     </div>
-                    <div className="text-sm font-semibold text-slate-900">{mod.title}</div>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{mod.description}</p>
+                    <div className="text-sm font-semibold text-slate-900">
+                      {mod.title}
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                      {mod.description}
+                    </p>
                   </button>
                 ))}
 
@@ -428,8 +454,12 @@ export function HomeDashboardView({
                     <div className="text-[11px] font-medium text-sky-700 mb-1">
                       Ruta {path.stepNumber} · Aprende paso a paso
                     </div>
-                    <div className="text-sm font-semibold text-slate-900">{path.title}</div>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{path.description}</p>
+                    <div className="text-sm font-semibold text-slate-900">
+                      {path.title}
+                    </div>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                      {path.description}
+                    </p>
                   </button>
                 ))}
 
@@ -437,7 +467,9 @@ export function HomeDashboardView({
                   <button
                     key={res.id}
                     type="button"
-                    onClick={() => onAskInChat(res.chatPrompt, 'Consulta desde Biblioteca científica')}
+                    onClick={() =>
+                      onAskInChat(res.chatPrompt, 'Consulta desde Biblioteca científica')
+                    }
                     className="text-left rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-sky-50/70 hover:border-sky-300 p-3.5 transition-colors"
                   >
                     <div className="text-[11px] font-medium text-sky-700 mb-1">
@@ -446,7 +478,9 @@ export function HomeDashboardView({
                     <div className="text-sm font-semibold text-slate-900 line-clamp-1">
                       {res.title}
                     </div>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{res.summary}</p>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">
+                      {res.summary}
+                    </p>
                   </button>
                 ))}
               </div>
@@ -454,18 +488,18 @@ export function HomeDashboardView({
           </section>
         )}
 
-        {/* Hero Section */}
+        {/* B. Sección de bienvenida */}
         <motion.section
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-xs"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-xs font-medium text-sky-700 tracking-wide mb-2.5">
-                  Investigación Científica · Endocrinología · Inmunología · Metabolismo
+                  Vitamina D · Metabolismo · Inmunología · Reumatología
                 </p>
                 <h1
                   className="text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-950 tracking-tight leading-tight"
@@ -474,8 +508,9 @@ export function HomeDashboardView({
                   Explora la ciencia de la vitamina D
                 </h1>
                 <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                  Aprende, investiga y comprende los mecanismos fisiológicos, bioquímicos e
-                  inmunológicos de la vitamina D mediante herramientas científicas interactivas.
+                  Aprende, investiga y comprende los mecanismos fisiológicos,
+                  bioquímicos e inmunológicos de la vitamina D mediante herramientas
+                  científicas interactivas.
                 </p>
               </div>
 
@@ -500,75 +535,30 @@ export function HomeDashboardView({
               </div>
             </div>
 
-            {/* Scientific Pathway Schematic Card */}
-            <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/80 p-5 flex flex-col justify-between">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
-                <span className="text-xs font-semibold text-blue-950">
-                  Eje bioquímico de la vitamina D
-                </span>
-                <span className="text-[11px] font-mono text-slate-500">
-                  Síntesis y activación
-                </span>
-              </div>
-
-              <div className="my-4 space-y-2.5">
-                <div className="flex items-center justify-between gap-3 rounded-lg bg-white border border-slate-200 px-3.5 py-2.5">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-900">
-                      1. Piel · Fotólisis UVB (290–315 nm)
-                    </div>
-                    <div className="text-[11px] text-slate-600">
-                      7-Dehidrocolesterol → Colecalciferol (D₃)
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono text-sky-700 shrink-0">UVB</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 rounded-lg bg-white border border-slate-200 px-3.5 py-2.5">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-900">
-                      2. Hígado · 25-hidroxilación
-                    </div>
-                    <div className="text-[11px] text-slate-600">
-                      Enzima <span className="font-mono">CYP2R1</span> → 25(OH)D (Calcidiol)
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono text-blue-700 shrink-0">Biomarcador</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 rounded-lg bg-white border border-slate-200 px-3.5 py-2.5">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-900">
-                      3. Riñón y tejido inmune · 1α-hidroxilación
-                    </div>
-                    <div className="text-[11px] text-slate-600">
-                      Enzima <span className="font-mono">CYP27B1</span> → 1,25(OH)₂D₃ → Receptor VDR
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono text-blue-900 shrink-0">Calcitriol</span>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                Equivalencia analítica estándar: <span className="font-mono">1 ng/mL = 2.496 nmol/L</span> · Catabolismo regulado por <span className="font-mono">CYP24A1</span>.
+            {/* Static Introductory Visual Illustration */}
+            <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/80 p-4 flex flex-col justify-between gap-3">
+              <StaticMetabolismOverviewSvg />
+              <p className="text-xs text-slate-600 leading-relaxed px-1">
+                Explora el atlas anatómico completo con reacciones bioquímicas, regulación endocrina y evaluación interactiva en el módulo{' '}
+                <strong className="text-blue-950">Metabolismo de vitamina D</strong>.
               </p>
             </div>
           </div>
         </motion.section>
 
-        {/* Modules Grid (8 Cards) */}
+        {/* C. Módulos principales (8 tarjetas) */}
         <section id="dashboard-modules" className="space-y-4 scroll-mt-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <p className="text-xs font-medium text-sky-700 mb-1">
-                Arquitectura modular de la plataforma
+                Herramientas especializadas
               </p>
               <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
-                Módulos científicos y herramientas interactivas
+                Módulos principales
               </h2>
             </div>
             <p className="text-xs text-slate-500">
-              5 módulos operativos · 3 módulos académicos en desarrollo
+              6 módulos operativos · 2 módulos académicos en desarrollo
             </p>
           </div>
 
@@ -586,7 +576,7 @@ export function HomeDashboardView({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.2,
-                    delay: prefersReducedMotion ? 0 : idx * 0.03,
+                    delay: prefersReducedMotion ? 0 : idx * 0.025,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
@@ -612,7 +602,10 @@ export function HomeDashboardView({
                         {isDev ? (
                           <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         ) : (
-                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
                         )}
                         <span>{mod.statusLabel}</span>
                       </span>
@@ -644,18 +637,19 @@ export function HomeDashboardView({
           </div>
         </section>
 
-        {/* Learning Paths Section: "Aprende paso a paso" */}
+        {/* D. Rutas de aprendizaje: "Aprende paso a paso" */}
         <section className="space-y-4">
           <div>
             <p className="text-xs font-medium text-sky-700 mb-1">
-              Secuencia formativa sugerida
+              Itinerarios académicos estructurados
             </p>
             <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
               Aprende paso a paso
             </h2>
             <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-              Itinerarios estructurados para avanzar desde los principios bioquímicos hasta la
-              regulación endocrina y la inmunología basada en evidencia.
+              Rutas formativas diseñadas para comprender progresivamente los
+              fundamentos químicos, el metabolismo endocrino y la inmunología de la
+              vitamina D.
             </p>
           </div>
 
@@ -667,7 +661,7 @@ export function HomeDashboardView({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.2,
-                  delay: prefersReducedMotion ? 0 : idx * 0.04,
+                  delay: prefersReducedMotion ? 0 : idx * 0.035,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5"
@@ -685,10 +679,13 @@ export function HomeDashboardView({
                       {path.isDevelopment ? (
                         <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       ) : (
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <CheckCircle2
+                          className="w-3.5 h-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
                       )}
                       <span>
-                        {path.isDevelopment ? 'Módulo en desarrollo' : 'Contenido activo'}
+                        {path.isDevelopment ? 'En desarrollo' : 'Disponible'}
                       </span>
                     </span>
                   </div>
@@ -703,7 +700,7 @@ export function HomeDashboardView({
 
                   <div className="pt-1">
                     <p className="text-xs font-semibold text-slate-800 mb-2">
-                      Temas principales
+                      Temas de la ruta
                     </p>
                     <ul className="space-y-1.5">
                       {path.topics.map((topic) => (
@@ -735,12 +732,12 @@ export function HomeDashboardView({
                   <button
                     type="button"
                     onClick={() =>
-                      onAskInChat(path.chatPrompt, `Ruta de aprendizaje: ${path.title}`)
+                      onAskInChat(path.chatPrompt, `Ruta académica: ${path.title}`)
                     }
                     className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                    <span>Estudiar ruta con el Chat científico</span>
+                    <span>Consultar esta ruta al asistente</span>
                   </button>
                 </div>
               </motion.article>
@@ -748,29 +745,57 @@ export function HomeDashboardView({
           </div>
         </section>
 
-        {/* Featured Scientific Content (Strictly from LIBRARY_RESOURCES & Real Guidelines) */}
+        {/* E. Contenido científico destacado (solo fuentes reales de LIBRARY_RESOURCES) */}
         <section className="space-y-6 pb-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
               <p className="text-xs font-medium text-sky-700 mb-1">
-                Base documental verificada
+                Fuentes verificadas de LIBRARY_RESOURCES
               </p>
               <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
                 Contenido científico destacado
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('library')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap self-start sm:self-auto"
-            >
-              <span>Ver los {LIBRARY_RESOURCES.length} documentos de la biblioteca</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200"
+                role="tablist"
+                aria-label="Filtrar contenido científico destacado"
+              >
+                {HIGHLIGHT_TABS.map((tab) => {
+                  const active = highlightFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setHighlightFilter(tab.id)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-white text-blue-700 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('library')}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap"
+              >
+                <span>Ver biblioteca completa ({LIBRARY_RESOURCES.length})</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
-          {/* Highlighted Scientific Concepts */}
+          {/* Conceptos científicos destacados */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {FEATURED_CONCEPTS.map((concept) => (
               <div
@@ -803,9 +828,9 @@ export function HomeDashboardView({
             ))}
           </div>
 
-          {/* Featured Documents, Clinical Guidelines & Trials from LIBRARY_RESOURCES */}
+          {/* Guías clínicas, publicaciones e investigaciones de LIBRARY_RESOURCES */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {featuredResources.map((res) => (
+            {filteredHighlights.map((res) => (
               <article
                 key={res.id}
                 className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between gap-4 shadow-xs hover:border-sky-300 transition-colors"
@@ -816,7 +841,9 @@ export function HomeDashboardView({
                     <span aria-hidden="true">·</span>
                     <span className="font-mono">{res.year}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono text-slate-600">{res.identifierLabel}</span>
+                    <span className="font-mono text-slate-600">
+                      {res.identifierLabel}
+                    </span>
                   </div>
 
                   <h3 className="text-base font-semibold text-blue-950 leading-snug">
@@ -828,7 +855,8 @@ export function HomeDashboardView({
                   </p>
 
                   <div className="mt-3 rounded-lg bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-700 leading-relaxed">
-                    <strong className="text-slate-900">Punto clave:</strong> {res.keyTakeaway}
+                    <strong className="text-slate-900">Punto clave:</strong>{' '}
+                    {res.keyTakeaway}
                   </div>
                 </div>
 

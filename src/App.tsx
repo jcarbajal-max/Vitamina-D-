@@ -6,6 +6,7 @@
 import { useCallback, useRef, useState } from 'react';
 import {
   Activity,
+  ArrowLeft,
   BookOpen,
   Database,
   FlaskConical,
@@ -27,6 +28,7 @@ import { LabAnalyzerView } from './components/LabAnalyzerView';
 import { RiskAssessmentView } from './components/RiskAssessmentView';
 import { LibraryView } from './components/LibraryView';
 import { AdminKnowledgeView } from './components/AdminKnowledgeView';
+import { MetabolismView } from './components/MetabolismView';
 import { ModuleUnderDevelopmentView } from './components/ModuleUnderDevelopmentView';
 
 const NAV_ITEMS: Array<{
@@ -46,6 +48,12 @@ const NAV_ITEMS: Array<{
     label: 'Chat científico',
     shortLabel: 'Chat científico',
     icon: MessageSquare,
+  },
+  {
+    id: 'metabolism',
+    label: 'Metabolismo de vitamina D',
+    shortLabel: 'Metabolismo',
+    icon: Activity,
   },
   {
     id: 'lab',
@@ -74,15 +82,10 @@ const NAV_ITEMS: Array<{
 ];
 
 const UPCOMING_NAV_ITEMS: Array<{
-  id: 'metabolism' | 'academy' | 'rheumatology';
+  id: 'academy' | 'rheumatology';
   label: string;
-  icon: typeof Activity;
+  icon: typeof GraduationCap;
 }> = [
-  {
-    id: 'metabolism',
-    label: 'Metabolismo de vitamina D',
-    icon: Activity,
-  },
   {
     id: 'academy',
     label: 'Academia científica',
@@ -294,14 +297,26 @@ export default function App() {
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={handleNewConversation}
-          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Nueva consulta</span>
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {activeSection !== 'home' && (
+            <button
+              type="button"
+              onClick={() => setActiveSection('home')}
+              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Inicio</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleNewConversation}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Nueva</span>
+          </button>
+        </div>
       </header>
 
       {/* Mobile Drawer Backdrop */}
@@ -422,7 +437,7 @@ export default function App() {
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    <span className="text-[10px] text-amber-700 shrink-0">Pronto</span>
+                    <span className="text-[10px] text-amber-700 shrink-0">En desarrollo</span>
                   </button>
                 );
               })}
@@ -448,9 +463,19 @@ export default function App() {
         {/* Desktop Header (shown on inner modules; HomeDashboardView provides its own academic header) */}
         {activeSection !== 'home' && (
           <header className="hidden lg:flex h-16 px-8 bg-white border-b border-slate-200 items-center justify-between gap-8 shrink-0">
-            <h1 className="text-base font-semibold text-slate-900 whitespace-nowrap shrink-0">
-              {activeNav.label}
-            </h1>
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <button
+                type="button"
+                onClick={() => setActiveSection('home')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Inicio</span>
+              </button>
+              <h1 className="text-base font-semibold text-slate-900 whitespace-nowrap shrink-0">
+                {activeNav.label}
+              </h1>
+            </div>
 
             <p className="text-xs text-slate-500 truncate">
               Herramienta educativa científica · No sustituye la evaluación médica
@@ -514,9 +539,19 @@ export default function App() {
 
           {activeSection === 'admin' && <AdminKnowledgeView />}
 
-          {(activeSection === 'metabolism' ||
-            activeSection === 'academy' ||
-            activeSection === 'rheumatology') && (
+          {activeSection === 'metabolism' && (
+            <MetabolismView
+              onNavigate={(section) => {
+                setActiveSection(section);
+                setMobileMenuOpen(false);
+              }}
+              onAskInChat={(prompt, contextTag) =>
+                handleSendMessage(prompt, contextTag)
+              }
+            />
+          )}
+
+          {(activeSection === 'academy' || activeSection === 'rheumatology') && (
             <ModuleUnderDevelopmentView
               moduleId={activeSection}
               onNavigate={(section) => {
