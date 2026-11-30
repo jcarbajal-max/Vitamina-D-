@@ -73,24 +73,24 @@ function getVariantAccent(variant: AnatomicalMetabolismStage['chemicalFormVarian
   switch (variant) {
     case 'precursor':
       return {
-        labelText: 'text-amber-800',
-        border: 'border-amber-200',
-        softBg: 'bg-amber-50/70',
-        iconColor: 'text-amber-700',
+        labelText: 'text-solar-gold-text',
+        border: 'border-solar-gold/50',
+        softBg: 'bg-solar-gold-soft',
+        iconColor: 'text-solar-gold-text',
       };
     case 'circulating':
       return {
-        labelText: 'text-sky-800',
-        border: 'border-sky-200',
-        softBg: 'bg-sky-50/70',
-        iconColor: 'text-sky-700',
+        labelText: 'text-solar-cyan-text',
+        border: 'border-solar-cyan/45',
+        softBg: 'bg-solar-cyan-soft',
+        iconColor: 'text-solar-cyan-text',
       };
     case 'extrarenal':
       return {
-        labelText: 'text-teal-800',
-        border: 'border-teal-200',
-        softBg: 'bg-teal-50/70',
-        iconColor: 'text-teal-700',
+        labelText: 'text-solar-teal-text',
+        border: 'border-solar-teal/45',
+        softBg: 'bg-solar-teal-soft',
+        iconColor: 'text-solar-teal-text',
       };
     case 'hormone':
       return {
@@ -126,8 +126,8 @@ function DirectionIndicator({
     );
   }
   return (
-    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800">
-      <Minus className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
+    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-solar-cyan-text">
+      <Minus className="w-3.5 h-3.5 text-solar-cyan-text shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </div>
   );
@@ -249,27 +249,27 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
   const activeAccent = getVariantAccent(activeStage.chemicalFormVariant);
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50">
+    <div className="h-full overflow-y-auto bg-solar-canvas">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-10">
         {/* A. Encabezado académico */}
         <motion.section
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6"
+          className="bg-solar-surface rounded-2xl border border-solar-border p-6 sm:p-8 shadow-xs space-y-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-solar-ink bg-solar-canvas hover:bg-solar-divider rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Volver a Inicio</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-700">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-solar-teal-text">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Atlas anatómico y bioquímico · 6 etapas</span>
               </span>
@@ -281,7 +281,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                     'Consulta desde Módulo Metabolismo de la vitamina D'
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-solar-navy bg-solar-teal rounded-lg hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Consultar en Chat científico</span>
@@ -290,23 +290,23 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-blue-700 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-solar-navy flex items-center justify-center text-solar-gold shrink-0">
               <Activity className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-2 min-w-0">
-              <p className="text-xs font-medium text-sky-700">
+              <p className="text-xs font-medium text-solar-teal-text">
                 Atlas médico interactivo · Bioquímica · Fisiología endocrina
               </p>
               <h1
-                className="text-2xl sm:text-3xl font-bold text-blue-950 tracking-tight"
+                className="text-2xl sm:text-3xl font-bold text-solar-navy tracking-tight"
                 style={{ textWrap: 'balance' }}
               >
                 Metabolismo de la vitamina D
               </h1>
-              <p className="text-sm sm:text-base font-medium text-slate-700">
+              <p className="text-sm sm:text-base font-medium text-solar-ink">
                 Síntesis, transporte, activación enzimática, regulación endocrina y acción biológica
               </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-solar-ink-muted leading-relaxed max-w-3xl">
                 Explora paso a paso el recorrido anatómico de la vitamina D desde la epidermis y el
                 torrente sanguíneo hasta el hígado, los riñones, las células inmunitarias y el
                 núcleo de la célula diana. Selecciona cualquier órgano en el atlas para inspeccionar
@@ -316,12 +316,12 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
           </div>
 
           {/* Barra visual de progreso de las 6 etapas anatómicas */}
-          <div className="pt-4 border-t border-slate-100 space-y-2.5">
+          <div className="pt-4 border-t border-solar-divider space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-blue-950">
+              <span className="font-semibold text-solar-navy">
                 Secuencia anatómica del metabolismo
               </span>
-              <span className="font-mono text-slate-500 tabular-nums">
+              <span className="font-mono text-solar-ink-muted tabular-nums">
                 Etapa activa: {activeStage.number} / {ANATOMICAL_METABOLISM_STAGES.length}
               </span>
             </div>
@@ -341,21 +341,25 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                     key={stage.id}
                     type="button"
                     onClick={() => handleSelectStageAndScroll(stage.id)}
-                    className={`text-left rounded-lg border px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                    className={`text-left rounded-lg border px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
                       isSelected
-                        ? 'bg-sky-50 border-blue-600 text-blue-950 shadow-xs'
+                        ? 'bg-solar-teal-soft border-solar-teal text-solar-navy shadow-xs'
                         : isCompleted
-                        ? 'bg-white border-sky-200 text-slate-800 hover:bg-sky-50/50'
-                        : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:bg-white hover:border-slate-300'
+                        ? 'bg-solar-surface border-solar-cyan/45 text-solar-navy hover:bg-solar-cyan-soft/45'
+                        : 'bg-solar-canvas/70 border-solar-border text-solar-ink-muted hover:bg-solar-surface hover:border-solar-cyan/50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 text-[11px] font-mono tabular-nums mb-0.5">
-                      <span className={isSelected ? 'text-blue-700 font-semibold' : 'text-slate-500'}>
+                      <span
+                        className={
+                          isSelected ? 'text-solar-teal-text font-semibold' : 'text-solar-ink-muted'
+                        }
+                      >
                         Etapa {stage.number}
                       </span>
                       <Icon
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected ? 'text-blue-700' : 'text-slate-400'
+                          isSelected ? 'text-solar-teal-text' : 'text-solar-ink-muted/70'
                         }`}
                         aria-hidden="true"
                       />
@@ -363,7 +367,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                     <div className="text-xs font-semibold leading-snug truncate">
                       {stage.organLabel}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-solar-ink-muted truncate">
                       {stage.pathwayTypeLabel}
                     </div>
                   </button>
@@ -377,35 +381,41 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         <section id="anatomical-journey" className="space-y-4 scroll-mt-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-medium text-solar-teal-text mb-1">
                 Atlas anatómico y bioquímico interactivo
               </p>
-              <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
+              <h2 className="text-xl font-semibold text-solar-navy tracking-tight">
                 Recorrido anatómico del metabolismo de la vitamina D
               </h2>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-solar-ink-muted">
               Haz clic sobre cualquier órgano en la figura humana o en la barra de etapas
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+          <div className="bg-solar-surface rounded-2xl border border-solar-border p-5 sm:p-6 shadow-xs space-y-6">
             {/* Leyenda de diferenciación química y fisiológica */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-4 border-b border-slate-100 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-amber-800 font-medium">
-                <Sun className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-4 border-b border-solar-divider text-xs">
+              <span className="inline-flex items-center gap-1.5 text-solar-gold-text font-medium">
+                <Sun className="w-3.5 h-3.5 text-solar-gold-text shrink-0" aria-hidden="true" />
                 <span>Síntesis cutánea y transporte · D₃ / DBP</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-sky-800 font-medium">
-                <FlaskConical className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-solar-cyan-text font-medium">
+                <FlaskConical
+                  className="w-3.5 h-3.5 text-solar-cyan-text shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Hidroxilación hepática · 25(OH)D (biomarcador)</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-emerald-800 font-medium">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
                 <span>Activación renal y acción VDR · 1,25(OH)₂D (hormona activa)</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-teal-800 font-medium">
-                <Activity className="w-3.5 h-3.5 text-teal-700 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-solar-teal-text font-medium">
+                <Activity
+                  className="w-3.5 h-3.5 text-solar-teal-text shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Activación extrarrenal local · Inmunidad</span>
               </span>
             </div>
@@ -414,7 +424,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Columna Izquierda: Figura anatómica interactiva + selector rápido */}
               <div className="lg:col-span-6 space-y-4">
-                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
+                <div className="rounded-xl border border-solar-border bg-solar-canvas/75 p-3 sm:p-4">
                   <HumanMetabolismAtlasSvg
                     selectedStageId={activeStage.id}
                     onSelectStage={setSelectedStageId}
@@ -422,12 +432,12 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                 </div>
 
                 {/* Ilustración médica detallada del órgano/tejido seleccionado */}
-                <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+                <div className="rounded-xl border border-solar-border bg-solar-surface p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-blue-950">
+                    <span className="text-xs font-semibold text-solar-navy">
                       Ilustración anatómica y celular · {activeStage.organLabel}
                     </span>
-                    <span className="text-[11px] font-mono text-sky-700 tabular-nums">
+                    <span className="text-[11px] font-mono text-solar-teal-text tabular-nums">
                       Etapa {activeStage.stepNumber}
                     </span>
                   </div>
@@ -441,16 +451,16 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 space-y-5"
+                className="lg:col-span-6 rounded-xl border border-solar-border bg-solar-canvas/75 p-5 sm:p-6 space-y-5"
               >
                 {/* Encabezado del panel + Botones Etapa anterior / Siguiente etapa */}
-                <div className="space-y-3 pb-4 border-b border-slate-200">
+                <div className="space-y-3 pb-4 border-b border-solar-border">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono font-semibold text-blue-700 tabular-nums">
+                      <span className="font-mono font-semibold text-solar-navy tabular-nums">
                         Etapa {activeStage.stepNumber} de 0{ANATOMICAL_METABOLISM_STAGES.length}
                       </span>
-                      <span className="text-slate-400" aria-hidden="true">
+                      <span className="text-solar-ink-muted/60" aria-hidden="true">
                         ·
                       </span>
                       <span className={`font-semibold ${activeAccent.labelText}`}>
@@ -463,7 +473,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         type="button"
                         disabled={selectedStageIndex === 0}
                         onClick={handlePrevStage}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-solar-ink hover:bg-solar-canvas disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                         <span>Etapa anterior</span>
@@ -474,7 +484,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                           selectedStageIndex === ANATOMICAL_METABOLISM_STAGES.length - 1
                         }
                         onClick={handleNextStage}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-700 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-solar-teal text-xs font-semibold text-solar-navy hover:bg-solar-teal-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                       >
                         <span>Siguiente etapa</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -483,18 +493,18 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-blue-950">
+                    <h3 className="text-xl font-bold text-solar-navy">
                       {activeStage.organLabel} — {activeStage.shortTitle}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-solar-ink-muted mt-1 leading-relaxed">
                       {activeStage.metabolicFunction}
                     </p>
                   </div>
                 </div>
 
                 {/* Diagrama visual vertical de reacción bioquímica */}
-                <div className="rounded-xl bg-white border border-sky-200 p-4 space-y-2">
-                  <div className="text-[11px] font-semibold text-sky-700">
+                <div className="rounded-xl bg-solar-surface border border-solar-cyan/40 p-4 space-y-2">
+                  <div className="text-[11px] font-semibold text-solar-teal-text">
                     Diagrama de reacción bioquímica
                   </div>
 
@@ -504,32 +514,30 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         <div
                           className={`w-full rounded-lg border px-3.5 py-2.5 text-center ${
                             step.role === 'substrate'
-                              ? 'bg-slate-50 border-slate-200'
+                              ? 'bg-solar-canvas border-solar-border'
                               : step.role === 'enzyme'
-                              ? 'bg-sky-50 border-sky-200'
-                              : 'bg-blue-50/70 border-blue-300'
+                              ? 'bg-solar-cyan-soft border-solar-cyan/45'
+                              : 'bg-solar-teal-soft border-solar-teal/45'
                           }`}
                         >
                           <div
                             className={`text-xs font-bold tracking-wide ${
                               step.role === 'enzyme'
-                                ? 'text-blue-800 font-mono'
-                                : step.role === 'product'
-                                ? 'text-blue-950'
-                                : 'text-slate-900'
+                                ? 'text-solar-cyan-text font-mono'
+                                : 'text-solar-navy'
                             }`}
                           >
                             {step.label}
                           </div>
                           {step.sublabel && (
-                            <div className="text-[11px] text-slate-600 mt-0.5">
+                            <div className="text-[11px] text-solar-ink-muted mt-0.5">
                               {step.sublabel}
                             </div>
                           )}
                         </div>
                         {idx < activeStage.reactionDiagram.length - 1 && (
                           <ArrowDown
-                            className="w-4 h-4 text-sky-600 my-0.5"
+                            className="w-4 h-4 text-solar-teal-text my-0.5"
                             aria-hidden="true"
                           />
                         )}
@@ -540,66 +548,66 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
 
                 {/* Ficha bioquímica y anatómica completa (todos los campos solicitados) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                    <div className="text-[11px] font-semibold text-solar-ink-muted">
                       Localización anatómica
                     </div>
-                    <p className="text-xs text-slate-800 leading-relaxed">
+                    <p className="text-xs text-solar-ink leading-relaxed">
                       {activeStage.anatomicalLocation}
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                    <div className="text-[11px] font-semibold text-solar-ink-muted">
                       Sustrato inicial
                     </div>
-                    <p className="text-xs text-slate-800 leading-relaxed">
+                    <p className="text-xs text-solar-ink leading-relaxed">
                       {activeStage.substrate}
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                    <div className="text-[11px] font-semibold text-solar-ink-muted">
                       Enzima o mecanismo responsable
                     </div>
-                    <p className="text-xs font-medium text-blue-950 leading-relaxed">
+                    <p className="text-xs font-medium text-solar-navy leading-relaxed">
                       {activeStage.enzyme}
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                    <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                    <div className="text-[11px] font-semibold text-solar-ink-muted">
                       Producto formado
                     </div>
-                    <p className="text-xs font-medium text-blue-950 leading-relaxed">
+                    <p className="text-xs font-medium text-solar-navy leading-relaxed">
                       {activeStage.product}
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-[11px] font-semibold text-slate-500">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-[11px] font-semibold text-solar-ink-muted">
                     Fórmula bioquímica
                   </div>
-                  <p className="text-xs font-mono text-blue-950 leading-relaxed">
+                  <p className="text-xs font-mono text-solar-navy leading-relaxed">
                     {activeStage.biochemicalFormula}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-xs font-semibold text-slate-900">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-xs font-semibold text-solar-navy">
                     Mecanismo de regulación
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-solar-ink leading-relaxed">
                     {activeStage.regulationMechanism}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-sky-50/70 border border-sky-200 p-3.5 space-y-1">
-                  <div className="text-xs font-semibold text-blue-950">
+                <div className="rounded-lg bg-solar-cyan-soft/80 border border-solar-cyan/40 p-3.5 space-y-1">
+                  <div className="text-xs font-semibold text-solar-navy">
                     Importancia fisiológica y clínica
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-solar-ink leading-relaxed">
                     {activeStage.clinicalImportance}
                   </p>
                 </div>
@@ -613,9 +621,9 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         `Atlas anatómico · ${activeStage.organLabel}`
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-blue-800 hover:bg-sky-50 hover:border-sky-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-solar-surface border border-solar-border text-xs font-medium text-solar-navy hover:bg-solar-teal-soft hover:border-solar-teal/50 transition-colors"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <MessageSquare className="w-3.5 h-3.5 text-solar-teal-text" />
                     <span>Consultar esta etapa en Chat científico</span>
                   </button>
 
@@ -624,7 +632,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                       type="button"
                       disabled={selectedStageIndex === 0}
                       onClick={handlePrevStage}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-solar-ink hover:bg-solar-canvas disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                       <span>Anterior</span>
@@ -635,7 +643,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         selectedStageIndex === ANATOMICAL_METABOLISM_STAGES.length - 1
                       }
                       onClick={handleNextStage}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-700 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-solar-teal text-xs font-semibold text-solar-navy hover:bg-solar-teal-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       <span>Siguiente</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -667,10 +675,10 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         <section id="metabolism-stages" className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-medium text-solar-teal-text mb-1">
                 Contenidos detallados de la etapa seleccionada y vista completa
               </p>
-              <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
+              <h2 className="text-xl font-semibold text-solar-navy tracking-tight">
                 Fundamentos bioquímicos de las 6 etapas
               </h2>
             </div>
@@ -678,9 +686,9 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             <button
               type="button"
               onClick={() => setShowAllDeepStages((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-solar-surface border border-solar-border text-xs font-medium text-solar-ink hover:bg-solar-canvas transition-colors whitespace-nowrap self-start sm:self-auto"
             >
-              <BookOpen className="w-3.5 h-3.5 text-blue-700" />
+              <BookOpen className="w-3.5 h-3.5 text-solar-teal-text" />
               <span>
                 {showAllDeepStages
                   ? 'Mostrar solo etapa seleccionada'
@@ -690,23 +698,23 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
           </div>
 
           {!showAllDeepStages ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div className="bg-solar-surface rounded-2xl border border-solar-border p-6 sm:p-8 shadow-xs space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-solar-divider">
                 <div>
-                  <span className="text-xs font-mono font-semibold text-blue-700 tabular-nums">
+                  <span className="text-xs font-mono font-semibold text-solar-teal-text tabular-nums">
                     Etapa {activeStage.number} de {ANATOMICAL_METABOLISM_STAGES.length} ·{' '}
                     {activeStage.organLabel}
                   </span>
-                  <h3 className="text-lg font-semibold text-blue-950 mt-0.5">
+                  <h3 className="text-lg font-semibold text-solar-navy mt-0.5">
                     {activeStage.shortTitle}
                   </h3>
                 </div>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-solar-ink-muted">
                   Sincronizado con el órgano seleccionado en el atlas
                 </span>
               </div>
 
-              <div className="rounded-lg bg-sky-50/70 border border-sky-200 p-4 text-xs sm:text-sm text-blue-950 leading-relaxed">
+              <div className="rounded-lg bg-solar-cyan-soft/80 border border-solar-cyan/40 p-4 text-xs sm:text-sm text-solar-navy leading-relaxed">
                 <strong className="font-semibold">Idea central:</strong>{' '}
                 {activeStage.keyTakeaway}
               </div>
@@ -715,19 +723,19 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                 {activeStage.deepBlocks.map((block) => (
                   <div
                     key={block.heading}
-                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-2.5"
+                    className="rounded-xl border border-solar-border bg-solar-canvas/65 p-4 sm:p-5 space-y-2.5"
                   >
-                    <h4 className="text-sm font-semibold text-blue-950">
+                    <h4 className="text-sm font-semibold text-solar-navy">
                       {block.heading}
                     </h4>
                     <ul className="space-y-2">
                       {block.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-solar-ink leading-relaxed"
                         >
                           <span
-                            className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"
+                            className="mt-2 w-1.5 h-1.5 rounded-full bg-solar-teal shrink-0"
                             aria-hidden="true"
                           />
                           <span>{point}</span>
@@ -743,28 +751,28 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
               {ANATOMICAL_METABOLISM_STAGES.map((stage) => (
                 <article
                   key={stage.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4"
+                  className="bg-solar-surface rounded-2xl border border-solar-border p-5 sm:p-6 shadow-xs space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-solar-divider">
                     <div>
-                      <span className="text-xs font-mono font-semibold text-blue-700 tabular-nums">
+                      <span className="text-xs font-mono font-semibold text-solar-teal-text tabular-nums">
                         Etapa {stage.number} de {ANATOMICAL_METABOLISM_STAGES.length} ·{' '}
                         {stage.organLabel}
                       </span>
-                      <h3 className="text-lg font-semibold text-blue-950 mt-0.5">
+                      <h3 className="text-lg font-semibold text-solar-navy mt-0.5">
                         {stage.shortTitle}
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleSelectStageAndScroll(stage.id)}
-                      className="text-xs font-medium text-blue-700 hover:text-blue-900"
+                      className="text-xs font-medium text-solar-teal-text hover:text-solar-navy"
                     >
                       Inspeccionar en el atlas
                     </button>
                   </div>
 
-                  <div className="rounded-lg bg-sky-50/70 border border-sky-200 p-3.5 text-xs sm:text-sm text-blue-950 leading-relaxed">
+                  <div className="rounded-lg bg-solar-cyan-soft/80 border border-solar-cyan/40 p-3.5 text-xs sm:text-sm text-solar-navy leading-relaxed">
                     <strong className="font-semibold">Idea central:</strong>{' '}
                     {stage.keyTakeaway}
                   </div>
@@ -773,19 +781,19 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                     {stage.deepBlocks.map((block) => (
                       <div
                         key={block.heading}
-                        className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2"
+                        className="rounded-xl border border-solar-border bg-solar-canvas/65 p-4 space-y-2"
                       >
-                        <h4 className="text-sm font-semibold text-blue-950">
+                        <h4 className="text-sm font-semibold text-solar-navy">
                           {block.heading}
                         </h4>
                         <ul className="space-y-1.5">
                           {block.points.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed"
+                              className="flex items-start gap-2 text-xs sm:text-sm text-solar-ink leading-relaxed"
                             >
                               <span
-                                className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"
+                                className="mt-2 w-1.5 h-1.5 rounded-full bg-solar-teal shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{point}</span>
@@ -805,22 +813,22 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         <section id="hormone-regulation" className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-medium text-solar-teal-text mb-1">
                 Control endocrino renal · Flechas estimuladoras (+) e inhibidoras (−)
               </p>
-              <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
+              <h2 className="text-xl font-semibold text-solar-navy tracking-tight">
                 Panel de regulación endocrina
               </h2>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-solar-ink-muted">
               Selecciona un escenario fisiológico o haz clic sobre cualquier regulador en el diagrama
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
+          <div className="bg-solar-surface rounded-2xl border border-solar-border p-5 sm:p-6 shadow-xs space-y-6">
             {/* Selector de escenario fisiológico */}
             <div className="space-y-3">
-              <div className="text-xs font-semibold text-slate-800">
+              <div className="text-xs font-semibold text-solar-navy">
                 1. Selecciona un escenario fisiológico interactivo
               </div>
               <div
@@ -837,16 +845,16 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedScenarioId(scenario.id)}
-                      className={`text-left rounded-xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                      className={`text-left rounded-xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
                         isActive
-                          ? 'bg-sky-50 border-blue-600 text-blue-950 shadow-xs'
-                          : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:bg-white hover:border-sky-300'
+                          ? 'bg-solar-teal-soft border-solar-teal text-solar-navy shadow-xs'
+                          : 'bg-solar-canvas/75 border-solar-border text-solar-ink hover:bg-solar-surface hover:border-solar-cyan/50'
                       }`}
                     >
                       <div className="text-xs font-semibold leading-snug">
                         {scenario.label}
                       </div>
-                      <p className="text-[11px] text-slate-600 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-solar-ink-muted mt-1 line-clamp-2 leading-relaxed">
                         {scenario.triggerSummary}
                       </p>
                     </button>
@@ -856,7 +864,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             </div>
 
             {/* Esquema gráfico interactivo de regulación endocrina */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:p-4">
+            <div className="rounded-xl border border-solar-border bg-solar-canvas/65 p-3 sm:p-4">
               <EndocrineNetworkSvg
                 scenario={activeScenario}
                 selectedRegulatorId={selectedRegulatorId}
@@ -865,28 +873,28 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             </div>
 
             {/* Indicadores direccionales del escenario seleccionado */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+            <div className="rounded-xl border border-solar-border bg-solar-canvas/75 p-4 sm:p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-[11px] font-medium text-slate-500">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-[11px] font-medium text-solar-ink-muted">
                     Hormona paratiroidea (PTH)
                   </div>
-                  <div className="text-xs font-semibold text-blue-950">
+                  <div className="text-xs font-semibold text-solar-navy">
                     {activeScenario.pthEffect}
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-[11px] font-medium text-slate-500">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-[11px] font-medium text-solar-ink-muted">
                     Factor FGF23
                   </div>
-                  <div className="text-xs font-semibold text-blue-950">
+                  <div className="text-xs font-semibold text-solar-navy">
                     {activeScenario.fgf23Effect}
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-[11px] font-medium text-slate-500">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-[11px] font-medium text-solar-ink-muted">
                     Activación renal (CYP27B1)
                   </div>
                   <DirectionIndicator
@@ -895,8 +903,8 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                   />
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-3.5 space-y-1">
-                  <div className="text-[11px] font-medium text-slate-500">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5 space-y-1">
+                  <div className="text-[11px] font-medium text-solar-ink-muted">
                     Catabolismo (CYP24A1)
                   </div>
                   <DirectionIndicator
@@ -907,20 +915,20 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="rounded-lg bg-white border border-sky-200 p-4 space-y-1">
-                  <div className="text-xs font-semibold text-blue-950">
+                <div className="rounded-lg bg-solar-surface border border-solar-cyan/40 p-4 space-y-1">
+                  <div className="text-xs font-semibold text-solar-navy">
                     Efecto neto sobre 1,25(OH)₂D (calcitriol)
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                     {activeScenario.calcitriolNetEffect}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-white border border-slate-200 p-4 space-y-1">
-                  <div className="text-xs font-semibold text-slate-900">
+                <div className="rounded-lg bg-solar-surface border border-solar-border p-4 space-y-1">
+                  <div className="text-xs font-semibold text-solar-navy">
                     Mecanismo de retroalimentación negativa
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                     {activeScenario.feedbackMechanism}
                   </p>
                 </div>
@@ -929,7 +937,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
 
             {/* Desglose de los 7 reguladores clave */}
             <div className="pt-2 space-y-3">
-              <div className="text-xs font-semibold text-slate-800">
+              <div className="text-xs font-semibold text-solar-navy">
                 2. Detalle de cada regulador del eje endocrino (7 factores)
               </div>
 
@@ -942,23 +950,23 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         key={factor.id}
                         type="button"
                         onClick={() => setSelectedRegulatorId(factor.id)}
-                        className={`w-full text-left rounded-lg border px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                        className={`w-full text-left rounded-lg border px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
                           isSelected
-                            ? 'bg-sky-50 border-blue-600 text-blue-950'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            ? 'bg-solar-teal-soft border-solar-teal text-solar-navy'
+                            : 'bg-solar-surface border-solar-border text-solar-ink hover:bg-solar-canvas'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="text-xs font-semibold truncate">
                             {factor.name}
                           </div>
-                          <div className="text-[11px] text-slate-500 truncate">
+                          <div className="text-[11px] text-solar-ink-muted truncate">
                             {factor.roleType}
                           </div>
                         </div>
                         <ChevronRight
                           className={`w-4 h-4 shrink-0 ${
-                            isSelected ? 'text-blue-700' : 'text-slate-400'
+                            isSelected ? 'text-solar-teal-text' : 'text-solar-ink-muted/60'
                           }`}
                           aria-hidden="true"
                         />
@@ -967,42 +975,42 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                   })}
                 </div>
 
-                <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+                <div className="lg:col-span-7 rounded-xl border border-solar-border bg-solar-canvas/75 p-5 flex flex-col justify-between gap-4">
                   <div className="space-y-3">
                     <div>
-                      <div className="text-xs font-medium text-sky-700">
+                      <div className="text-xs font-medium text-solar-teal-text">
                         {activeRegulator.roleType}
                       </div>
-                      <h3 className="text-base font-semibold text-blue-950 mt-0.5">
+                      <h3 className="text-base font-semibold text-solar-navy mt-0.5">
                         {activeRegulator.name}
                       </h3>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="rounded-lg bg-white border border-slate-200 p-3.5">
-                        <div className="text-[11px] font-semibold text-slate-500 mb-1">
+                      <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5">
+                        <div className="text-[11px] font-semibold text-solar-ink-muted mb-1">
                           Acción sobre CYP27B1
                         </div>
-                        <p className="text-xs font-medium text-slate-900 leading-relaxed">
+                        <p className="text-xs font-medium text-solar-navy leading-relaxed">
                           {activeRegulator.effectOnCyp27b1}
                         </p>
                       </div>
 
-                      <div className="rounded-lg bg-white border border-slate-200 p-3.5">
-                        <div className="text-[11px] font-semibold text-slate-500 mb-1">
+                      <div className="rounded-lg bg-solar-surface border border-solar-border p-3.5">
+                        <div className="text-[11px] font-semibold text-solar-ink-muted mb-1">
                           Acción sobre CYP24A1
                         </div>
-                        <p className="text-xs font-medium text-slate-900 leading-relaxed">
+                        <p className="text-xs font-medium text-solar-navy leading-relaxed">
                           {activeRegulator.effectOnCyp24a1}
                         </p>
                       </div>
                     </div>
 
-                    <div className="rounded-lg bg-white border border-slate-200 p-4">
-                      <div className="text-xs font-semibold text-slate-900 mb-1">
+                    <div className="rounded-lg bg-solar-surface border border-solar-border p-4">
+                      <div className="text-xs font-semibold text-solar-navy mb-1">
                         Mecanismo fisiológico
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                         {activeRegulator.mechanism}
                       </p>
                     </div>
@@ -1016,13 +1024,13 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         {/* E. Comparación de metabolitos */}
         <section id="metabolite-comparison" className="space-y-4">
           <div>
-            <p className="text-xs font-medium text-sky-700 mb-1">
+            <p className="text-xs font-medium text-solar-teal-text mb-1">
               Diferenciación bioquímica y diagnóstica
             </p>
-            <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
+            <h2 className="text-xl font-semibold text-solar-navy tracking-tight">
               Comparación de metabolitos de la vitamina D
             </h2>
-            <p className="mt-1 text-sm text-slate-600 max-w-3xl">
+            <p className="mt-1 text-sm text-solar-ink-muted max-w-3xl">
               Contrasta el precursor inicial, el biomarcador circulante de laboratorio y la
               hormona biológicamente activa para evitar errores frecuentes de interpretación.
             </p>
@@ -1034,41 +1042,41 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
               return (
                 <article
                   key={card.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5"
+                  className="bg-solar-surface rounded-2xl border border-solar-border p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
-                    <div className="pb-3 border-b border-slate-100">
+                    <div className="pb-3 border-b border-solar-divider">
                       <div className={`text-xs font-semibold ${accent.labelText} mb-1`}>
                         {card.classification}
                       </div>
-                      <h3 className="text-lg font-bold text-blue-950">{card.name}</h3>
-                      <div className="text-xs font-mono text-slate-600 mt-0.5">
+                      <h3 className="text-lg font-bold text-solar-navy">{card.name}</h3>
+                      <div className="text-xs font-mono text-solar-ink-muted mt-0.5">
                         {card.chemicalSymbol}
                       </div>
                     </div>
 
                     <dl className="space-y-3 text-xs sm:text-[13px]">
                       <div>
-                        <dt className="font-semibold text-slate-900">Origen</dt>
-                        <dd className="text-slate-600 mt-0.5 leading-relaxed">
+                        <dt className="font-semibold text-solar-navy">Origen</dt>
+                        <dd className="text-solar-ink-muted mt-0.5 leading-relaxed">
                           {card.origin}
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-900">Lugar de formación</dt>
-                        <dd className="text-slate-600 mt-0.5 leading-relaxed">
+                        <dt className="font-semibold text-solar-navy">Lugar de formación</dt>
+                        <dd className="text-solar-ink-muted mt-0.5 leading-relaxed">
                           {card.formationSite}
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-900">Función biológica</dt>
-                        <dd className="text-slate-600 mt-0.5 leading-relaxed">
+                        <dt className="font-semibold text-solar-navy">Función biológica</dt>
+                        <dd className="text-solar-ink-muted mt-0.5 leading-relaxed">
                           {card.biologicalFunction}
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-900">Relevancia clínica</dt>
-                        <dd className="text-slate-600 mt-0.5 leading-relaxed">
+                        <dt className="font-semibold text-solar-navy">Relevancia clínica</dt>
+                        <dd className="text-solar-ink-muted mt-0.5 leading-relaxed">
                           {card.clinicalRelevance}
                         </dd>
                       </div>
@@ -1090,10 +1098,10 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         <section id="scientific-glossary" className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-medium text-solar-teal-text mb-1">
                 Terminología esencial ({SCIENTIFIC_GLOSSARY.length} términos)
               </p>
-              <h2 className="text-xl font-semibold text-blue-950 tracking-tight">
+              <h2 className="text-xl font-semibold text-solar-navy tracking-tight">
                 Glosario científico del metabolismo
               </h2>
             </div>
@@ -1101,7 +1109,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             <button
               type="button"
               onClick={handleToggleAllGlossary}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-solar-surface border border-solar-border text-xs font-medium text-solar-ink hover:bg-solar-canvas transition-colors whitespace-nowrap self-start sm:self-auto"
             >
               <span>{allGlossaryExpanded ? 'Contraer todos' : 'Expandir todos'}</span>
             </button>
@@ -1113,32 +1121,32 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
               return (
                 <div
                   key={entry.term}
-                  className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs"
+                  className="bg-solar-surface rounded-xl border border-solar-border overflow-hidden shadow-xs"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleGlossaryTerm(entry.term)}
-                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                    className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-solar-canvas/65 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-blue-950 font-mono">
+                        <span className="text-sm font-bold text-solar-navy font-mono">
                           {entry.term}
                         </span>
-                        <span className="text-slate-300" aria-hidden="true">
+                        <span className="text-solar-border" aria-hidden="true">
                           ·
                         </span>
-                        <span className="text-xs font-medium text-sky-700">
+                        <span className="text-xs font-medium text-solar-teal-text">
                           {entry.category}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-600 truncate mt-0.5">
+                      <div className="text-xs text-solar-ink-muted truncate mt-0.5">
                         {entry.fullName}
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-solar-ink-muted shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -1146,7 +1154,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/50">
+                    <div className="px-4 pb-4 pt-2 border-t border-solar-divider text-xs sm:text-sm text-solar-ink leading-relaxed bg-solar-canvas/55">
                       {entry.definition}
                     </div>
                   )}
@@ -1158,39 +1166,42 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
 
         {/* G. Evaluación del aprendizaje (Quiz interactivo de 10 preguntas) */}
         <section id="metabolism-quiz" className="space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="bg-solar-surface rounded-2xl border border-solar-border p-5 sm:p-6 shadow-xs space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-solar-divider">
               <div>
-                <p className="text-xs font-medium text-sky-700 mb-1">
+                <p className="text-xs font-medium text-solar-teal-text mb-1">
                   Autoevaluación formativa
                 </p>
-                <h2 className="text-xl font-semibold text-blue-950 tracking-tight flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+                <h2 className="text-xl font-semibold text-solar-navy tracking-tight flex items-center gap-2">
+                  <HelpCircle
+                    className="w-5 h-5 text-solar-teal-text shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>Evaluación del aprendizaje</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm text-solar-ink-muted mt-1">
                   Responde las {quizStats.total} preguntas de opción múltiple para verificar tu
                   comprensión de las enzimas, los metabolitos y la regulación endocrina.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <div className="rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2 text-xs tabular-nums">
-                  <span className="text-slate-600">Respondidas: </span>
-                  <strong className="text-blue-950">
+                <div className="rounded-lg bg-solar-canvas border border-solar-border px-3.5 py-2 text-xs tabular-nums">
+                  <span className="text-solar-ink-muted">Respondidas: </span>
+                  <strong className="text-solar-navy">
                     {quizStats.answered} / {quizStats.total}
                   </strong>
-                  <span className="mx-2 text-slate-300" aria-hidden="true">
+                  <span className="mx-2 text-solar-border" aria-hidden="true">
                     ·
                   </span>
-                  <span className="text-slate-600">Aciertos: </span>
+                  <span className="text-solar-ink-muted">Aciertos: </span>
                   <strong className="text-emerald-700">{quizStats.correct}</strong>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleResetQuiz}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-solar-ink hover:bg-solar-canvas transition-colors whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reiniciar evaluación</span>
@@ -1200,16 +1211,16 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
 
             {/* Resultado final cuando todas las preguntas fueron respondidas */}
             {quizStats.completed && (
-              <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-xl border border-solar-teal/40 bg-solar-teal-soft p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-sky-800">
+                  <div className="text-xs font-semibold text-solar-teal-text">
                     Resultado de la autoevaluación
                   </div>
-                  <div className="text-lg font-bold text-blue-950 tabular-nums">
+                  <div className="text-lg font-bold text-solar-navy tabular-nums">
                     Puntuación final: {quizStats.correct} de {quizStats.total} (
                     {quizStats.percentage}%)
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700">
+                  <p className="text-xs sm:text-sm text-solar-ink">
                     {quizStats.percentage >= 80
                       ? 'Dominio sólido del metabolismo de la vitamina D, sus enzimas clave y su control hormonal.'
                       : 'Revisa las explicaciones retroalimentadas de las preguntas marcadas y vuelve a repasar las etapas en el atlas anatómico.'}
@@ -1219,7 +1230,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                 <button
                   type="button"
                   onClick={handleResetQuiz}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-700 text-white text-xs font-medium hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-xs font-semibold hover:bg-solar-teal-hover transition-colors whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Volver a realizar el cuestionario</span>
@@ -1237,11 +1248,11 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                 return (
                   <article
                     key={q.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-3"
+                    className="rounded-xl border border-solar-border bg-solar-canvas/55 p-4 sm:p-5 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm font-semibold text-blue-950 leading-snug">
-                        <span className="font-mono text-blue-700 mr-1.5 tabular-nums">
+                      <h3 className="text-sm font-semibold text-solar-navy leading-snug">
+                        <span className="font-mono text-solar-teal-text mr-1.5 tabular-nums">
                           {q.id}.
                         </span>
                         {q.question}
@@ -1268,7 +1279,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         const isOptionCorrect = optionIdx === q.correctIndex;
 
                         let optionClasses =
-                          'bg-white border-slate-200 text-slate-800 hover:border-sky-300 hover:bg-sky-50/40';
+                          'bg-solar-surface border-solar-border text-solar-ink hover:border-solar-cyan/50 hover:bg-solar-cyan-soft/45';
                         if (isAnswered) {
                           if (isOptionCorrect) {
                             optionClasses =
@@ -1277,7 +1288,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                             optionClasses = 'bg-rose-50 border-rose-400 text-rose-950';
                           } else {
                             optionClasses =
-                              'bg-white/70 border-slate-200 text-slate-500';
+                              'bg-solar-surface/70 border-solar-border text-solar-ink-muted';
                           }
                         }
 
@@ -1286,7 +1297,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                             key={option}
                             type="button"
                             onClick={() => handleSelectQuizOption(q.id, optionIdx)}
-                            className={`text-left rounded-lg border px-3.5 py-2.5 text-xs sm:text-[13px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 flex items-start gap-2 ${optionClasses}`}
+                            className={`text-left rounded-lg border px-3.5 py-2.5 text-xs sm:text-[13px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan flex items-start gap-2 ${optionClasses}`}
                           >
                             <span className="font-mono font-semibold shrink-0">
                               {String.fromCharCode(65 + optionIdx)}.
@@ -1302,7 +1313,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                         className={`rounded-lg border p-3 text-xs leading-relaxed ${
                           isCorrect
                             ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
-                            : 'bg-sky-50/70 border-sky-200 text-blue-950'
+                            : 'bg-solar-cyan-soft border-solar-cyan/45 text-solar-navy'
                         }`}
                       >
                         <strong>Explicación científica:</strong> {q.explanation}
@@ -1319,10 +1330,10 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
         <section className="space-y-4 pb-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-medium text-solar-teal-text mb-1">
                 Referencias verificadas de LIBRARY_RESOURCES
               </p>
-              <h2 className="text-lg font-semibold text-blue-950 tracking-tight">
+              <h2 className="text-lg font-semibold text-solar-navy tracking-tight">
                 Fuentes científicas de respaldo
               </h2>
             </div>
@@ -1330,7 +1341,7 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             <button
               type="button"
               onClick={() => onNavigate('library')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-solar-teal-text hover:text-solar-navy whitespace-nowrap"
             >
               <span>Explorar Biblioteca científica</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -1341,27 +1352,27 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             {metabolismReferences.map((res) => (
               <div
                 key={res.id}
-                className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 shadow-xs"
+                className="bg-solar-surface rounded-xl border border-solar-border p-4 flex flex-col justify-between gap-3 shadow-xs"
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 mb-1">
-                    <span className="font-semibold text-sky-700">{res.institution}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-solar-ink-muted mb-1">
+                    <span className="font-semibold text-solar-teal-text">{res.institution}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono">{res.year}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono">{res.identifierLabel}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-blue-950 leading-snug">
+                  <h3 className="text-sm font-semibold text-solar-navy leading-snug">
                     {res.title}
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-solar-divider">
                   <a
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-solar-teal-text hover:text-solar-navy"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Consultar documento</span>
@@ -1372,9 +1383,9 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
                     onClick={() =>
                       onAskInChat(res.chatPrompt, 'Consulta desde Metabolismo de vitamina D')
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-blue-800"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-solar-ink hover:text-solar-navy"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <MessageSquare className="w-3.5 h-3.5 text-solar-teal-text" />
                     <span>Preguntar al asistente</span>
                   </button>
                 </div>
@@ -1382,10 +1393,13 @@ export function MetabolismView({ onNavigate, onAskInChat }: MetabolismViewProps)
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white px-4 py-3.5 flex items-start gap-3 text-xs text-slate-600 leading-relaxed">
-            <ShieldAlert className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="rounded-xl border border-solar-border bg-solar-surface px-4 py-3.5 flex items-start gap-3 text-xs text-solar-ink-muted leading-relaxed">
+            <ShieldAlert
+              className="w-4 h-4 text-solar-cyan-text shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
             <p>
-              <strong className="text-slate-800">Uso educativo y rigor clínico:</strong> este
+              <strong className="text-solar-navy">Uso educativo y rigor clínico:</strong> este
               módulo presenta fisiología y bioquímica establecidas en literatura médica revisada
               por pares. No interpreta casos clínicos individuales ni sustituye la valoración
               médica presencial.

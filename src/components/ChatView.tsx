@@ -114,23 +114,23 @@ export function ChatView({
   const isEmpty = messages.length === 0;
 
   return (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full bg-solar-canvas/45">
       {/* Message scroll area */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="max-w-3xl mx-auto">
           {isEmpty ? (
             <div className="py-4 sm:py-8">
               <div className="mb-8">
-                <p className="text-xs font-medium text-sky-700 tracking-wide mb-2">
+                <p className="text-xs font-semibold text-solar-teal-text tracking-wide mb-2">
                   Asistente Científico Especializado
                 </p>
                 <h2
-                  className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight mb-3"
+                  className="text-2xl sm:text-3xl font-bold text-solar-navy tracking-tight mb-3"
                   style={{ textWrap: 'balance' }}
                 >
                   Consulta evidencia verificable sobre vitamina D
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-solar-ink leading-relaxed max-w-2xl">
                   Explora rutas metabólicas, cinética de colecalciferol (D3) y
                   ergocalciferol (D2), síntesis solar por UVB, interpretación de
                   biomarcadores 25(OH)D y diferencias metodológicas entre
@@ -139,10 +139,10 @@ export function ChatView({
               </div>
 
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-800">
+                <h3 className="text-sm font-semibold text-solar-navy">
                   Ejemplos de consulta científica
                 </h3>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-solar-ink-muted">
                   Selecciona una pregunta para iniciar
                 </span>
               </div>
@@ -153,12 +153,12 @@ export function ChatView({
                     key={item.topic}
                     type="button"
                     onClick={() => onSendMessage(item.question)}
-                    className="group text-left p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50/60 hover:border-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                    className="group text-left p-4 rounded-xl border border-solar-border bg-solar-surface shadow-xs hover:bg-solar-teal-soft/50 hover:border-solar-teal/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
                   >
-                    <div className="text-xs font-medium text-sky-700 mb-1.5">
+                    <div className="text-xs font-semibold text-solar-teal-text mb-1.5">
                       {item.topic}
                     </div>
-                    <div className="text-sm text-slate-800 leading-snug group-hover:text-slate-950">
+                    <div className="text-sm text-solar-ink leading-snug group-hover:text-solar-navy">
                       {item.question}
                     </div>
                   </button>
@@ -176,9 +176,9 @@ export function ChatView({
                 if (msg.role === 'user') {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[88%] sm:max-w-[80%] rounded-2xl bg-sky-50 border border-sky-200/80 px-4 py-3 text-slate-900">
+                      <div className="max-w-[88%] sm:max-w-[80%] rounded-2xl bg-solar-cyan-soft border border-solar-cyan/40 px-4 py-3 text-solar-navy">
                         {msg.contextTag && (
-                          <div className="text-xs font-medium text-sky-800 mb-1.5">
+                          <div className="text-xs font-semibold text-solar-cyan-text mb-1.5">
                             {msg.contextTag}
                           </div>
                         )}
@@ -193,11 +193,11 @@ export function ChatView({
                 return (
                   <article
                     key={msg.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"
+                    className="rounded-2xl border border-solar-border bg-solar-surface shadow-xs p-4 sm:p-6"
                   >
-                    <div className="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-slate-100">
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
-                        <span className="font-semibold text-blue-700">
+                    <div className="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-solar-divider">
+                      <div className="flex items-center gap-2 text-xs text-solar-ink-muted">
+                        <span className="font-bold text-solar-navy">
                           VITAMIN D AI
                         </span>
                         <span aria-hidden="true">·</span>
@@ -208,12 +208,12 @@ export function ChatView({
                         <button
                           type="button"
                           onClick={() => handleCopy(msg.id, msg.text)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-md hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-solar-ink-muted hover:text-solar-navy rounded-md hover:bg-solar-canvas transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
                           aria-label="Copiar respuesta"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3.5 h-3.5 text-sky-700" />
+                              <Check className="w-3.5 h-3.5 text-solar-teal-text" />
                               <span>Copiado</span>
                             </>
                           ) : (
@@ -227,8 +227,8 @@ export function ChatView({
                     </div>
 
                     {showLoadingInBubble ? (
-                      <div className="flex items-center gap-3 py-2 text-sm text-slate-600">
-                        <div className="w-4 h-4 border-2 border-sky-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                      <div className="flex items-center gap-3 py-2 text-sm text-solar-ink">
+                        <div className="w-4 h-4 border-2 border-solar-teal border-t-transparent rounded-full animate-spin shrink-0" />
                         <span>Consultando evidencia científica...</span>
                       </div>
                     ) : (
@@ -236,8 +236,8 @@ export function ChatView({
                     )}
 
                     {msg.sources && msg.sources.length > 0 && (
-                      <div className="mt-5 pt-4 border-t border-slate-100">
-                        <p className="text-xs font-semibold text-slate-700 mb-2">
+                      <div className="mt-5 pt-4 border-t border-solar-divider">
+                        <p className="text-xs font-semibold text-solar-navy mb-2">
                           Fuentes consultadas y verificadas en línea
                         </p>
                         <ul className="space-y-1.5">
@@ -247,7 +247,7 @@ export function ChatView({
                                 href={src.uri}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-xs text-sky-700 hover:text-blue-800 hover:underline break-all"
+                                className="inline-flex items-center gap-1.5 text-xs text-solar-teal-text hover:text-solar-navy hover:underline break-all"
                               >
                                 <ExternalLink className="w-3 h-3 shrink-0" />
                                 <span>{src.title}</span>
@@ -264,8 +264,8 @@ export function ChatView({
               {isStreaming &&
                 messages[messages.length - 1]?.role === 'model' &&
                 messages[messages.length - 1]?.text.trim().length > 0 && (
-                  <div className="flex items-center gap-2.5 text-xs text-slate-500 px-1">
-                    <div className="w-3.5 h-3.5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <div className="flex items-center gap-2.5 text-xs text-solar-ink-muted px-1">
+                    <div className="w-3.5 h-3.5 border-2 border-solar-teal border-t-transparent rounded-full animate-spin shrink-0" />
                     <span>Redactando análisis científico...</span>
                   </div>
                 )}
@@ -283,7 +283,7 @@ export function ChatView({
                     <button
                       type="button"
                       onClick={onRetryLast}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-800 bg-white border border-rose-200 rounded-lg hover:bg-rose-100/60 transition-colors shrink-0 self-start sm:self-auto"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-800 bg-solar-surface border border-rose-200 rounded-lg hover:bg-rose-100/60 transition-colors shrink-0 self-start sm:self-auto"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reintentar</span>
@@ -299,14 +299,14 @@ export function ChatView({
       </div>
 
       {/* Composer */}
-      <div className="border-t border-slate-200 bg-slate-50/80 px-4 sm:px-6 lg:px-8 py-3.5">
+      <div className="border-t border-solar-border bg-solar-surface px-4 sm:px-6 lg:px-8 py-3.5">
         <div className="max-w-3xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className={`flex items-end gap-2.5 rounded-xl border bg-white p-2 transition-all ${
+            className={`flex items-end gap-2.5 rounded-xl border bg-solar-surface p-2 transition-all ${
               isOverLimit
                 ? 'border-rose-400 focus-within:border-rose-500 focus-within:ring-2 focus-within:ring-rose-500/20'
-                : 'border-slate-300 focus-within:border-sky-600 focus-within:ring-2 focus-within:ring-sky-600/20'
+                : 'border-solar-border focus-within:border-solar-teal focus-within:ring-2 focus-within:ring-solar-cyan/25'
             }`}
           >
             <textarea
@@ -317,7 +317,7 @@ export function ChatView({
               onKeyDown={handleKeyDown}
               placeholder="Escribe tu consulta científica sobre vitamina D..."
               aria-label="Consulta científica sobre vitamina D"
-              className="flex-1 resize-none bg-transparent px-2.5 py-2 text-sm sm:text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none max-h-[168px]"
+              className="flex-1 resize-none bg-transparent px-2.5 py-2 text-sm sm:text-[15px] text-solar-navy placeholder:text-solar-ink-muted focus:outline-none max-h-[168px]"
             />
 
             <div className="flex items-center gap-1.5 shrink-0">
@@ -327,7 +327,7 @@ export function ChatView({
                   onClick={onNewConversation}
                   title="Nueva conversación"
                   aria-label="Iniciar nueva conversación"
-                  className="inline-flex items-center justify-center min-h-[40px] px-3 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center min-h-[40px] px-3 text-xs font-medium text-solar-ink-muted hover:text-solar-navy hover:bg-solar-canvas rounded-lg transition-colors whitespace-nowrap"
                 >
                   Nueva
                 </button>
@@ -338,7 +338,7 @@ export function ChatView({
                   type="button"
                   onClick={onStopStreaming}
                   aria-label="Detener respuesta"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 rounded-lg bg-solar-navy text-white text-xs font-medium hover:bg-solar-navy-mid transition-colors whitespace-nowrap"
                 >
                   <Square className="w-3.5 h-3.5 fill-current" />
                   <span>Detener</span>
@@ -348,7 +348,7 @@ export function ChatView({
                   type="submit"
                   disabled={!trimmedLength || isOverLimit}
                   aria-label="Enviar consulta"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-lg bg-blue-700 text-white text-xs sm:text-sm font-medium hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-400 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-lg bg-solar-teal text-solar-navy text-xs sm:text-sm font-semibold hover:bg-solar-teal-hover disabled:bg-solar-divider disabled:text-solar-ink-muted transition-colors whitespace-nowrap"
                 >
                   <span>Enviar</span>
                   <ArrowUp className="w-4 h-4" />
@@ -360,7 +360,7 @@ export function ChatView({
           {(isOverLimit || trimmedLength >= 3200) && (
             <div
               className={`mt-1.5 flex items-center justify-between gap-3 text-[11px] px-1 ${
-                isOverLimit ? 'text-rose-700 font-medium' : 'text-slate-500'
+                isOverLimit ? 'text-rose-700 font-medium' : 'text-solar-ink-muted'
               }`}
             >
               <span>
@@ -374,7 +374,7 @@ export function ChatView({
             </div>
           )}
 
-          <p className="mt-2 text-[11px] text-slate-500 text-center">
+          <p className="mt-2 text-[11px] text-solar-ink-muted text-center">
             Herramienta educativa basada en evidencia científica. No sustituye la
             evaluación médica ni emite diagnósticos o prescripciones.
           </p>

@@ -72,7 +72,7 @@ export function ModuleUnderDevelopmentView({
   const Icon = spec.icon;
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ export function ModuleUnderDevelopmentView({
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-solar-navy bg-solar-surface border border-solar-border rounded-lg hover:bg-solar-divider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Volver a Inicio</span>
@@ -97,22 +97,22 @@ export function ModuleUnderDevelopmentView({
         </div>
 
         {/* Main informative notice card */}
-        <section className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6">
+        <section className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-6 sm:p-8 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-blue-800 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-solar-cyan-soft border border-solar-cyan/35 flex items-center justify-center text-solar-cyan-text shrink-0">
               <Icon className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-semibold text-solar-teal-text mb-1">
                 Estado del módulo · Próxima etapa académica
               </p>
               <h2
-                className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight"
+                className="text-xl sm:text-2xl font-bold text-solar-navy tracking-tight"
                 style={{ textWrap: 'balance' }}
               >
                 {spec.title}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">{spec.subtitle}</p>
+              <p className="mt-1 text-sm text-solar-ink-muted">{spec.subtitle}</p>
             </div>
           </div>
 
@@ -122,17 +122,17 @@ export function ModuleUnderDevelopmentView({
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-3">
+            <h3 className="text-sm font-semibold text-solar-navy mb-3">
               Contenidos científicos planificados para este módulo
             </h3>
             <ul className="space-y-2.5">
               {spec.plannedTopics.map((topic) => (
                 <li
                   key={topic}
-                  className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
+                  className="flex items-start gap-2.5 text-sm text-solar-ink leading-relaxed"
                 >
                   <span
-                    className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0"
+                    className="mt-2 w-1.5 h-1.5 rounded-full bg-solar-cyan shrink-0"
                     aria-hidden="true"
                   />
                   <span>{topic}</span>
@@ -141,11 +141,11 @@ export function ModuleUnderDevelopmentView({
             </ul>
           </div>
 
-          <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+          <div className="pt-5 border-t border-solar-divider flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onAskInChat(spec.suggestedChatPrompt)}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
             >
               <MessageSquare className="w-4 h-4 shrink-0" />
               <span>{spec.suggestedChatLabel}</span>
@@ -154,9 +154,9 @@ export function ModuleUnderDevelopmentView({
             <button
               type="button"
               onClick={() => onNavigate('library')}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-solar-surface border border-solar-border text-solar-navy text-sm font-medium hover:bg-solar-canvas transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
             >
-              <BookOpen className="w-4 h-4 shrink-0" />
+              <BookOpen className="w-4 h-4 shrink-0 text-solar-teal-text" />
               <span>Ir a Biblioteca científica</span>
             </button>
           </div>

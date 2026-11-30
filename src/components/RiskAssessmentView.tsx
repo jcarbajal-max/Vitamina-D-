@@ -92,22 +92,22 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 sm:px-6 lg:px-8 py-6">
+    <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+        <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-semibold text-solar-teal-text mb-1">
                 Cuestionario Educativo · Determinantes Fisiológicos y Ambientales
               </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-solar-navy tracking-tight">
                 Evaluación de factores relacionados con deficiencia de vitamina D
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600 max-w-2xl leading-relaxed">
+              <p className="mt-1.5 text-sm text-solar-ink max-w-2xl leading-relaxed">
                 Identifica factores biológicos, dietéticos, ambientales o farmacológicos
                 descritos en la literatura médica. Este cuestionario{' '}
-                <strong>no calcula puntuaciones clínicas no validadas</strong> ni
+                <strong className="text-solar-navy">no calcula puntuaciones clínicas no validadas</strong> ni
                 predice concentraciones séricas exactas; su finalidad es exclusivamente
                 educativa.
               </p>
@@ -115,7 +115,7 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors shrink-0 self-start"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-solar-navy bg-solar-canvas border border-solar-border hover:bg-solar-divider rounded-lg transition-colors shrink-0 self-start"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reiniciar selección</span>
@@ -125,12 +125,12 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Checklist */}
-          <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-semibold text-slate-900">
+          <div className="lg:col-span-7 bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-solar-divider pb-3">
+              <h3 className="text-base font-semibold text-solar-navy">
                 Marca los factores presentes
               </h3>
-              <span className="text-xs font-mono tabular-nums text-slate-500">
+              <span className="text-xs font-mono tabular-nums text-solar-ink-muted">
                 {selectedFactors.length} de {RISK_FACTOR_OPTIONS.length} seleccionados
               </span>
             </div>
@@ -143,8 +143,8 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                     key={factor.id}
                     className={`block rounded-xl border p-4 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'border-sky-500 bg-sky-50/60'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
+                        ? 'border-solar-teal bg-solar-teal-soft/75'
+                        : 'border-solar-border bg-solar-surface hover:bg-solar-canvas'
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -152,16 +152,16 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleFactor(factor.id)}
-                        className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-sky-600 shrink-0"
+                        className="mt-1 h-4 w-4 rounded border-solar-border accent-[#00AFA0] focus:ring-solar-cyan shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-medium text-sky-700 mb-0.5">
+                        <div className="text-xs font-semibold text-solar-teal-text mb-0.5">
                           {factor.category}
                         </div>
-                        <div className="text-sm font-semibold text-slate-900 leading-snug">
+                        <div className="text-sm font-semibold text-solar-navy leading-snug">
                           {factor.label}
                         </div>
-                        <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <p className="mt-1 text-xs sm:text-sm text-solar-ink leading-relaxed">
                           {factor.description}
                         </p>
                       </div>
@@ -174,7 +174,7 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
             <div className="pt-2">
               <label
                 htmlFor="risk-context"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-solar-navy mb-1.5"
               >
                 Contexto adicional (opcional)
               </label>
@@ -184,30 +184,30 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                 value={additionalContext}
                 onChange={(e) => setAdditionalContext(e.target.value)}
                 placeholder="Ej. ciudad o latitud aproximada, estación del año, medicamentos específicos..."
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy placeholder:text-solar-ink-muted focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
               />
             </div>
           </div>
 
           {/* Identified Factors & Scientific Analysis */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-2 text-slate-900">
-                <CheckSquare className="w-4 h-4 text-blue-700" />
+            <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-4">
+              <div className="flex items-center gap-2 text-solar-navy">
+                <CheckSquare className="w-4 h-4 text-solar-teal-text" />
                 <h3 className="text-base font-semibold">
                   Factores identificados ({selectedFactors.length})
                 </h3>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600 leading-relaxed">
-                <strong>Criterio metodológico:</strong> No se asigna ningún puntaje
+              <div className="rounded-lg border border-solar-border bg-solar-canvas p-3.5 text-xs text-solar-ink leading-relaxed">
+                <strong className="text-solar-navy">Criterio metodológico:</strong> No se asigna ningún puntaje
                 numérico ni porcentaje de probabilidad porque la evidencia científica
                 no respalda un índice único validado para estimar la 25(OH)D sérica
                 sin medición directa en laboratorio.
               </div>
 
               {selectedFactors.length === 0 ? (
-                <p className="text-sm text-slate-500 py-4 text-center">
+                <p className="text-sm text-solar-ink-muted py-4 text-center">
                   Selecciona uno o más factores en la lista para consultar su
                   mecanismo bioquímico y respaldo científico.
                 </p>
@@ -217,19 +217,19 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                     {selectedFactors.map((factor) => (
                       <div
                         key={factor.id}
-                        className="rounded-lg border border-slate-200 bg-white p-3.5 space-y-1.5"
+                        className="rounded-lg border border-solar-border bg-solar-surface p-3.5 space-y-1.5"
                       >
-                        <div className="text-xs font-medium text-sky-700">
+                        <div className="text-xs font-semibold text-solar-teal-text">
                           {factor.category}
                         </div>
-                        <div className="text-sm font-semibold text-slate-900">
+                        <div className="text-sm font-semibold text-solar-navy">
                           {factor.label}
                         </div>
-                        <p className="text-xs text-slate-700 leading-relaxed">
-                          <strong>Mecanismo:</strong> {factor.mechanism}
+                        <p className="text-xs text-solar-ink leading-relaxed">
+                          <strong className="text-solar-navy">Mecanismo:</strong> {factor.mechanism}
                         </p>
-                        <p className="text-xs text-slate-500 leading-relaxed">
-                          <strong>Evidencia:</strong> {factor.evidenceNote}
+                        <p className="text-xs text-solar-ink-muted leading-relaxed">
+                          <strong className="text-solar-navy">Evidencia:</strong> {factor.evidenceNote}
                         </p>
                       </div>
                     ))}
@@ -239,7 +239,7 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                     type="button"
                     onClick={handleAnalyzeWithAI}
                     disabled={isAnalyzing}
-                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover disabled:bg-solar-divider disabled:text-solar-ink-muted transition-colors"
                   >
                     <ShieldAlert className="w-4 h-4" />
                     <span>
@@ -253,13 +253,13 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
             </div>
 
             {(isAnalyzing || aiAnalysis || errorMsg) && (
-              <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+              <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-solar-divider">
                   <div>
-                    <p className="text-xs font-medium text-blue-700">
+                    <p className="text-xs font-semibold text-solar-teal-text">
                       VITAMIN D AI · Síntesis Educativa
                     </p>
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-solar-navy">
                       Análisis de los factores seleccionados
                     </h3>
                   </div>
@@ -268,7 +268,7 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                     <button
                       type="button"
                       onClick={handleTransferToChat}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-solar-navy bg-solar-teal-soft border border-solar-teal/35 rounded-lg hover:bg-solar-teal transition-colors"
                     >
                       <MessageSquarePlus className="w-3.5 h-3.5" />
                       <span>Llevar al Chat</span>
@@ -283,8 +283,8 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                 )}
 
                 {isAnalyzing && !aiAnalysis && (
-                  <div className="flex items-center gap-3 py-3 text-sm text-slate-600">
-                    <div className="w-4 h-4 border-2 border-sky-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <div className="flex items-center gap-3 py-3 text-sm text-solar-ink">
+                    <div className="w-4 h-4 border-2 border-solar-teal border-t-transparent rounded-full animate-spin shrink-0" />
                     <span>Evaluando interacción fisiológica y literatura...</span>
                   </div>
                 )}
@@ -292,8 +292,8 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                 {aiAnalysis && <ScientificMarkdown content={aiAnalysis} />}
 
                 {aiSources.length > 0 && (
-                  <div className="mt-4 pt-3 border-t border-slate-100">
-                    <p className="text-xs font-semibold text-slate-700 mb-2">
+                  <div className="mt-4 pt-3 border-t border-solar-divider">
+                    <p className="text-xs font-semibold text-solar-navy mb-2">
                       Fuentes consultadas
                     </p>
                     <ul className="space-y-1.5">
@@ -303,7 +303,7 @@ export function RiskAssessmentView({ onContinueInChat }: RiskAssessmentViewProps
                             href={src.uri}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-sky-700 hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-xs text-solar-teal-text hover:text-solar-navy hover:underline break-all"
                           >
                             <ExternalLink className="w-3 h-3 shrink-0" />
                             <span>{src.title}</span>

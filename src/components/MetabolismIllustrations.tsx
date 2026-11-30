@@ -26,7 +26,7 @@ const ATLAS_HOTSPOTS: Array<{
     step: '01',
     label: 'Piel (Epidermis)',
     sublabel: 'Síntesis cutánea · D₃',
-    processColor: '#b45309',
+    processColor: '#8a5a00',
     nodeX: 98,
     nodeY: 118,
     targetX: 234,
@@ -38,7 +38,7 @@ const ATLAS_HOTSPOTS: Array<{
     step: '02',
     label: 'Sangre y DBP',
     sublabel: 'Transporte circulante',
-    processColor: '#0369a1',
+    processColor: '#0e7490',
     nodeX: 98,
     nodeY: 256,
     targetX: 294,
@@ -50,7 +50,7 @@ const ATLAS_HOTSPOTS: Array<{
     step: '03',
     label: 'Hígado',
     sublabel: 'Hidroxilación · 25(OH)D',
-    processColor: '#1d4ed8',
+    processColor: '#102a43',
     nodeX: 98,
     nodeY: 392,
     targetX: 288,
@@ -74,7 +74,7 @@ const ATLAS_HOTSPOTS: Array<{
     step: '05',
     label: 'Tejidos extrarrenales',
     sublabel: 'Activación local · Inmunidad',
-    processColor: '#0f766e',
+    processColor: '#007a70',
     nodeX: 542,
     nodeY: 276,
     targetX: 392,
@@ -86,7 +86,7 @@ const ATLAS_HOTSPOTS: Array<{
     step: '06',
     label: 'Célula diana (VDR)',
     sublabel: 'Acción celular · CYP24A1',
-    processColor: '#4338ca',
+    processColor: '#1c3d5a',
     nodeX: 542,
     nodeY: 414,
     targetX: 320,
@@ -116,7 +116,7 @@ export function HumanMetabolismAtlasSvg({
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" />
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00afa0" />
         </marker>
         <marker
           id="atlas-arrow-active"
@@ -127,13 +127,13 @@ export function HumanMetabolismAtlasSvg({
           markerHeight="7"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8" />
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#102a43" />
         </marker>
       </defs>
 
       {/* Subtle clinical grid background */}
-      <rect x="0" y="0" width="640" height="500" rx="16" fill="#f8fafc" />
-      <circle cx="320" cy="256" r="196" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.5" />
+      <rect x="0" y="0" width="640" height="500" rx="16" fill="#f1f6f8" />
+      <circle cx="320" cy="256" r="196" fill="#ffffff" stroke="#d9e4ea" strokeWidth="1.5" />
 
       {/* Sun UVB beam top-left toward skin */}
       <g>
@@ -141,9 +141,9 @@ export function HumanMetabolismAtlasSvg({
           cx="206"
           cy="70"
           r="15"
-          fill="#fef3c7"
-          stroke="#d97706"
-          strokeWidth="1.5"
+          fill="#fef8ea"
+          stroke="#f4b942"
+          strokeWidth="1.8"
         />
         <text
           x="206"
@@ -151,7 +151,7 @@ export function HumanMetabolismAtlasSvg({
           textAnchor="middle"
           fontSize="9"
           fontWeight="700"
-          fill="#92400e"
+          fill="#8a5a00"
         >
           UVB
         </text>
@@ -160,8 +160,8 @@ export function HumanMetabolismAtlasSvg({
           y1="88"
           x2="233"
           y2="136"
-          stroke="#d97706"
-          strokeWidth="1.8"
+          stroke="#f4b942"
+          strokeWidth="2"
           strokeDasharray="4 3"
           markerEnd="url(#atlas-arrow)"
         />
@@ -175,21 +175,21 @@ export function HumanMetabolismAtlasSvg({
           cy="78"
           rx="27"
           ry="33"
-          fill="#f1f5f9"
-          stroke="#94a3b8"
+          fill="#f1f6f8"
+          stroke="#829ab1"
           strokeWidth="2"
         />
         <path
           d="M306 109 L306 130 L334 130 L334 109"
-          fill="#f1f5f9"
-          stroke="#94a3b8"
+          fill="#f1f6f8"
+          stroke="#829ab1"
           strokeWidth="2"
         />
         {/* Shoulders, Torso & Arms */}
         <path
           d="M306 128 C275 130 246 144 234 168 L212 246 C209 258 225 264 231 251 L252 192 L258 312 L258 438 C258 448 274 448 274 438 L286 355 L320 355 L354 355 L366 438 C366 448 382 448 382 438 L382 312 L388 192 L409 251 C415 264 431 258 428 246 L406 168 C394 144 365 130 334 128 Z"
-          fill="#f1f5f9"
-          stroke="#94a3b8"
+          fill="#f1f6f8"
+          stroke="#829ab1"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -198,7 +198,7 @@ export function HumanMetabolismAtlasSvg({
         <path
           d="M320 156 L320 342 M320 198 C295 198 282 216 286 240 M320 232 C345 232 365 218 388 206 M320 270 L294 268 M320 298 L296 298 M320 298 L346 298"
           fill="none"
-          stroke={selectedStageId === 'blood' ? '#0284c7' : '#cbd5e1'}
+          stroke={selectedStageId === 'blood' ? '#00afa0' : '#bcccdc'}
           strokeWidth={selectedStageId === 'blood' ? '3.5' : '2.2'}
           strokeLinecap="round"
         />
@@ -206,8 +206,8 @@ export function HumanMetabolismAtlasSvg({
         {/* Heart / Central Circulation marker */}
         <path
           d="M320 176 C313 166 298 168 298 181 C298 192 320 205 320 205 C320 205 342 192 342 181 C342 168 327 166 320 176 Z"
-          fill={selectedStageId === 'blood' ? '#bae6fd' : '#e2e8f0'}
-          stroke={selectedStageId === 'blood' ? '#0284c7' : '#64748b'}
+          fill={selectedStageId === 'blood' ? '#ebf9fb' : '#d9e4ea'}
+          stroke={selectedStageId === 'blood' ? '#36c5d8' : '#627d98'}
           strokeWidth="1.6"
         />
 
@@ -229,12 +229,12 @@ export function HumanMetabolismAtlasSvg({
             cx="236"
             cy="160"
             r="17"
-            fill={selectedStageId === 'skin' ? '#fef3c7' : '#fffbeb'}
-            stroke={selectedStageId === 'skin' ? '#b45309' : '#d97706'}
+            fill={selectedStageId === 'skin' ? '#fef8ea' : '#fffdf5'}
+            stroke={selectedStageId === 'skin' ? '#8a5a00' : '#f4b942'}
             strokeWidth={selectedStageId === 'skin' ? '3' : '1.8'}
           />
-          <path d="M225 156 Q236 151 247 156" stroke="#b45309" strokeWidth="2" fill="none" />
-          <path d="M225 163 Q236 158 247 163" stroke="#d97706" strokeWidth="1.5" fill="none" />
+          <path d="M225 156 Q236 151 247 156" stroke="#8a5a00" strokeWidth="2" fill="none" />
+          <path d="M225 163 Q236 158 247 163" stroke="#f4b942" strokeWidth="1.6" fill="none" />
         </g>
 
         {/* 2. Blood / DBP Node */}
@@ -255,12 +255,12 @@ export function HumanMetabolismAtlasSvg({
             cx="294"
             cy="224"
             r="14"
-            fill={selectedStageId === 'blood' ? '#e0f2fe' : '#f0f9ff'}
-            stroke={selectedStageId === 'blood' ? '#0369a1' : '#38bdf8'}
+            fill={selectedStageId === 'blood' ? '#ebf9fb' : '#f4fcfe'}
+            stroke={selectedStageId === 'blood' ? '#0e7490' : '#36c5d8'}
             strokeWidth={selectedStageId === 'blood' ? '3' : '1.8'}
           />
-          <circle cx="290" cy="222" r="3" fill="#0369a1" />
-          <circle cx="298" cy="227" r="3" fill="#0284c7" />
+          <circle cx="290" cy="222" r="3" fill="#0e7490" />
+          <circle cx="298" cy="227" r="3" fill="#36c5d8" />
         </g>
 
         {/* 3. Liver Organ (Anatomical right-upper quadrant -> viewer left) */}
@@ -279,8 +279,8 @@ export function HumanMetabolismAtlasSvg({
         >
           <path
             d="M266 254 C266 244 295 243 314 252 C320 255 316 265 304 268 C292 272 282 284 270 282 C264 281 264 264 266 254 Z"
-            fill={selectedStageId === 'liver' ? '#bfdbfe' : '#dbeafe'}
-            stroke={selectedStageId === 'liver' ? '#1d4ed8' : '#3b82f6'}
+            fill={selectedStageId === 'liver' ? '#d9e4ea' : '#e7eff3'}
+            stroke={selectedStageId === 'liver' ? '#102a43' : '#1c3d5a'}
             strokeWidth={selectedStageId === 'liver' ? '3' : '1.8'}
           />
           <line
@@ -288,7 +288,7 @@ export function HumanMetabolismAtlasSvg({
             y1="248"
             x2="288"
             y2="271"
-            stroke="#1e40af"
+            stroke="#102a43"
             strokeWidth="1.2"
             opacity="0.7"
           />
@@ -342,13 +342,13 @@ export function HumanMetabolismAtlasSvg({
             cx="392"
             cy="206"
             r="16"
-            fill={selectedStageId === 'extrarenal' ? '#ccfbf1' : '#f0fdfa'}
-            stroke={selectedStageId === 'extrarenal' ? '#0f766e' : '#14b8a6'}
+            fill={selectedStageId === 'extrarenal' ? '#e6f7f5' : '#f2fbfa'}
+            stroke={selectedStageId === 'extrarenal' ? '#007a70' : '#00afa0'}
             strokeWidth={selectedStageId === 'extrarenal' ? '3' : '1.8'}
           />
-          <circle cx="392" cy="206" r="6" fill="#0f766e" opacity="0.28" />
-          <circle cx="387" cy="202" r="2.2" fill="#0f766e" />
-          <circle cx="397" cy="210" r="2.2" fill="#0f766e" />
+          <circle cx="392" cy="206" r="6" fill="#00afa0" opacity="0.28" />
+          <circle cx="387" cy="202" r="2.2" fill="#007a70" />
+          <circle cx="397" cy="210" r="2.2" fill="#007a70" />
         </g>
 
         {/* 6. Target Cell / Intestine & Bone Effector Station */}
@@ -371,8 +371,8 @@ export function HumanMetabolismAtlasSvg({
             width="56"
             height="34"
             rx="10"
-            fill={selectedStageId === 'target' ? '#e0e7ff' : '#eef2ff'}
-            stroke={selectedStageId === 'target' ? '#4338ca' : '#6366f1'}
+            fill={selectedStageId === 'target' ? '#ebf9fb' : '#f1f6f8'}
+            stroke={selectedStageId === 'target' ? '#102a43' : '#36c5d8'}
             strokeWidth={selectedStageId === 'target' ? '2.8' : '1.8'}
           />
           <circle
@@ -380,7 +380,7 @@ export function HumanMetabolismAtlasSvg({
             cy="357"
             r="9"
             fill="#ffffff"
-            stroke="#4338ca"
+            stroke="#102a43"
             strokeWidth="1.5"
           />
           <text
@@ -389,7 +389,7 @@ export function HumanMetabolismAtlasSvg({
             textAnchor="middle"
             fontSize="7.5"
             fontWeight="700"
-            fill="#3730a3"
+            fill="#102a43"
           >
             VDR
           </text>
@@ -399,28 +399,28 @@ export function HumanMetabolismAtlasSvg({
         <path
           d="M249 175 L281 212"
           fill="none"
-          stroke="#0284c7"
+          stroke="#00afa0"
           strokeWidth="1.8"
           markerEnd="url(#atlas-arrow)"
         />
         <path
           d="M292 238 L288 248"
           fill="none"
-          stroke="#1d4ed8"
+          stroke="#102a43"
           strokeWidth="1.8"
           markerEnd="url(#atlas-arrow-active)"
         />
         <path
           d="M312 269 L339 294"
           fill="none"
-          stroke="#0284c7"
+          stroke="#00afa0"
           strokeWidth="1.8"
           markerEnd="url(#atlas-arrow)"
         />
         <path
           d="M352 284 L385 223"
           fill="none"
-          stroke="#0f766e"
+          stroke="#007a70"
           strokeWidth="1.5"
           strokeDasharray="3 3"
           markerEnd="url(#atlas-arrow)"
@@ -428,7 +428,7 @@ export function HumanMetabolismAtlasSvg({
         <path
           d="M342 316 L326 338"
           fill="none"
-          stroke="#1d4ed8"
+          stroke="#102a43"
           strokeWidth="1.8"
           markerEnd="url(#atlas-arrow-active)"
         />
@@ -463,7 +463,7 @@ export function HumanMetabolismAtlasSvg({
               y1={item.nodeY}
               x2={item.targetX}
               y2={item.targetY}
-              stroke={isSelected ? item.processColor : '#cbd5e1'}
+              stroke={isSelected ? item.processColor : '#bcccdc'}
               strokeWidth={isSelected ? '2.2' : '1.4'}
               strokeDasharray={isSelected ? undefined : '4 3'}
             />
@@ -474,8 +474,8 @@ export function HumanMetabolismAtlasSvg({
               width={boxW}
               height={68}
               rx="10"
-              fill={isSelected ? '#eff6ff' : '#ffffff'}
-              stroke={isSelected ? item.processColor : '#cbd5e1'}
+              fill={isSelected ? '#e6f7f5' : '#ffffff'}
+              stroke={isSelected ? item.processColor : '#d9e4ea'}
               strokeWidth={isSelected ? '2.2' : '1.2'}
             />
 
@@ -486,7 +486,7 @@ export function HumanMetabolismAtlasSvg({
               width="24"
               height="16"
               rx="4"
-              fill={isSelected ? item.processColor : '#e2e8f0'}
+              fill={isSelected ? item.processColor : '#e7eff3'}
             />
             <text
               x={boxX + 22}
@@ -494,7 +494,7 @@ export function HumanMetabolismAtlasSvg({
               textAnchor="middle"
               fontSize="9"
               fontWeight="700"
-              fill={isSelected ? '#ffffff' : '#334155'}
+              fill={isSelected ? '#ffffff' : '#102a43'}
             >
               {item.step}
             </text>
@@ -504,7 +504,7 @@ export function HumanMetabolismAtlasSvg({
               y={boxY + 22}
               fontSize="12"
               fontWeight="700"
-              fill="#0f172a"
+              fill="#102a43"
             >
               {item.label}
             </text>
@@ -519,7 +519,7 @@ export function HumanMetabolismAtlasSvg({
               {item.sublabel}
             </text>
 
-            <text x={boxX + 10} y={boxY + 57} fontSize="9.5" fill="#64748b">
+            <text x={boxX + 10} y={boxY + 57} fontSize="9.5" fill="#486581">
               {isSelected ? 'Etapa seleccionada' : 'Clic para inspeccionar'}
             </text>
           </g>
@@ -533,7 +533,7 @@ export function HumanMetabolismAtlasSvg({
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="600"
-        fill="#475569"
+        fill="#334e68"
       >
         Recorrido metabólico: 01 Piel → 02 Sangre/DBP → 03 Hígado → 04 Riñones → 05 Extrarrenal → 06 Célula diana (VDR)
       </text>
@@ -555,35 +555,35 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Corte transversal anatómico de la piel y síntesis cutánea de vitamina D3"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
           {/* UVB Rays */}
-          <circle cx="48" cy="34" r="14" fill="#fef3c7" stroke="#d97706" strokeWidth="1.5" />
-          <text x="48" y="37" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#92400e">
+          <circle cx="48" cy="34" r="14" fill="#fef8ea" stroke="#f4b942" strokeWidth="1.8" />
+          <text x="48" y="37" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#8a5a00">
             UVB
           </text>
-          <text x="80" y="28" fontSize="10" fontWeight="700" fill="#92400e">
+          <text x="80" y="28" fontSize="10" fontWeight="700" fill="#102a43">
             Radiación UVB (290–315 nm)
           </text>
-          <line x1="65" y1="45" x2="108" y2="76" stroke="#d97706" strokeWidth="2" />
-          <line x1="88" y1="45" x2="132" y2="76" stroke="#d97706" strokeWidth="2" />
+          <line x1="65" y1="45" x2="108" y2="76" stroke="#f4b942" strokeWidth="2.2" />
+          <line x1="88" y1="45" x2="132" y2="76" stroke="#f4b942" strokeWidth="2.2" />
 
           {/* Epidermis */}
-          <rect x="20" y="76" width="380" height="52" rx="6" fill="#fde68a" stroke="#d97706" strokeWidth="1.4" />
-          <text x="30" y="93" fontSize="10" fontWeight="700" fill="#78350f">
+          <rect x="20" y="76" width="380" height="52" rx="6" fill="#fef8ea" stroke="#f4b942" strokeWidth="1.6" />
+          <text x="30" y="93" fontSize="10" fontWeight="700" fill="#8a5a00">
             EPIDERMIS (Estratos basal y espinoso)
           </text>
-          <rect x="30" y="101" width="112" height="20" rx="4" fill="#ffffff" stroke="#d97706" />
-          <text x="86" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1e293b">
+          <rect x="30" y="101" width="112" height="20" rx="4" fill="#ffffff" stroke="#f4b942" />
+          <text x="86" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#102a43">
             7-dehidrocolesterol
           </text>
-          <path d="M145 111 L167 111" stroke="#b45309" strokeWidth="1.8" />
-          <rect x="170" y="101" width="96" height="20" rx="4" fill="#ffffff" stroke="#d97706" />
-          <text x="218" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1e293b">
+          <path d="M145 111 L167 111" stroke="#8a5a00" strokeWidth="1.8" />
+          <rect x="170" y="101" width="96" height="20" rx="4" fill="#ffffff" stroke="#f4b942" />
+          <text x="218" y="114" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#102a43">
             Previtamina D₃
           </text>
-          <path d="M269 111 L291 111" stroke="#b45309" strokeWidth="1.8" />
-          <rect x="294" y="101" width="96" height="20" rx="4" fill="#fffbeb" stroke="#b45309" strokeWidth="1.4" />
-          <text x="342" y="114" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400e">
+          <path d="M269 111 L291 111" stroke="#8a5a00" strokeWidth="1.8" />
+          <rect x="294" y="101" width="96" height="20" rx="4" fill="#fffdf5" stroke="#8a5a00" strokeWidth="1.4" />
+          <text x="342" y="114" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#8a5a00">
             Colecalciferol D₃
           </text>
 
@@ -599,7 +599,7 @@ export function OrganDetailIllustrationSvg({
             strokeWidth="4"
             opacity="0.7"
           />
-          <path d="M342 123 L342 158" stroke="#0284c7" strokeWidth="2" strokeDasharray="3 2" />
+          <path d="M342 123 L342 158" stroke="#00afa0" strokeWidth="2.2" strokeDasharray="3 2" />
           <text x="210" y="184" textAnchor="middle" fontSize="9" fontWeight="600" fill="#7f1d1d">
             Paso de vitamina D₃ a circulación · Exceso UVB → Lumisterol / Taquisterol (inertes)
           </text>
@@ -614,8 +614,8 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Transporte plasmático de la vitamina D unido a DBP y albúmina"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
-          <text x="24" y="26" fontSize="10.5" fontWeight="700" fill="#0c4a6e">
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
+          <text x="24" y="26" fontSize="10.5" fontWeight="700" fill="#102a43">
             TORRENTE SANGUÍNEO SISTÉMICO (TRANSPORTE PLASMÁTICO)
           </text>
           {/* Vessel walls */}
@@ -627,33 +627,33 @@ export function OrganDetailIllustrationSvg({
           <ellipse cx="355" cy="112" rx="14" ry="8" fill="#ef4444" opacity="0.75" />
 
           {/* DBP complex (~85-90%) */}
-          <rect x="108" y="64" width="136" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.8" />
-          <text x="176" y="83" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0369a1">
+          <rect x="108" y="64" width="136" height="44" rx="8" fill="#ebf9fb" stroke="#36c5d8" strokeWidth="1.8" />
+          <text x="176" y="83" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0e7490">
             Complejo DBP (~85–90%)
           </text>
-          <text x="176" y="98" textAnchor="middle" fontSize="9" fill="#0f172a">
+          <text x="176" y="98" textAnchor="middle" fontSize="9" fill="#102a43">
             D₃ / 25(OH)D unido a DBP
           </text>
 
           {/* Albumin complex */}
-          <rect x="256" y="64" width="118" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" strokeWidth="1.4" />
-          <text x="315" y="80" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1d4ed8">
+          <rect x="256" y="64" width="118" height="36" rx="8" fill="#f1f6f8" stroke="#102a43" strokeWidth="1.4" />
+          <text x="315" y="80" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#102a43">
             Albúmina (~10–15%)
           </text>
-          <text x="315" y="93" textAnchor="middle" fontSize="8.5" fill="#334155">
+          <text x="315" y="93" textAnchor="middle" fontSize="8.5" fill="#334e68">
             Unión de menor afinidad
           </text>
 
           {/* Free fraction */}
-          <rect x="256" y="106" width="118" height="22" rx="6" fill="#ecfdf5" stroke="#059669" strokeWidth="1.2" />
-          <text x="315" y="121" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#065f46">
+          <rect x="256" y="106" width="118" height="22" rx="6" fill="#e6f7f5" stroke="#00afa0" strokeWidth="1.4" />
+          <text x="315" y="121" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#007a70">
             Fracción libre (&lt; 1%)
           </text>
 
-          <text x="210" y="172" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1e293b">
+          <text x="210" y="172" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#102a43">
             Quilomicrones (vía dieta) + D₃ cutánea → Transporte estable hacia Hígado y Riñón
           </text>
-          <text x="210" y="190" textAnchor="middle" fontSize="9" fill="#475569">
+          <text x="210" y="190" textAnchor="middle" fontSize="9" fill="#486581">
             La alta afinidad de DBP prolonga la vida media sérica de 25(OH)D durante semanas
           </text>
         </svg>
@@ -667,8 +667,8 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Ilustración anatómica del hígado y hepatocito con enzima CYP2R1"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
-          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#1e3a8a">
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
+          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#102a43">
             ANATOMÍA HEPÁTICA Y 25-HIDROXILACIÓN EN HEPATOCITO
           </text>
 
@@ -688,38 +688,38 @@ export function OrganDetailIllustrationSvg({
             Lób. izq.
           </text>
           {/* Portal vein */}
-          <path d="M98 166 L98 124" stroke="#1d4ed8" strokeWidth="5" strokeLinecap="round" />
-          <text x="98" y="182" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#1e40af">
+          <path d="M98 166 L98 124" stroke="#0e7490" strokeWidth="5" strokeLinecap="round" />
+          <text x="98" y="182" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#102a43">
             Vena porta (D₂/D₃)
           </text>
 
           {/* Zoom connector to hepatocyte */}
-          <line x1="164" y1="84" x2="205" y2="84" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 3" />
+          <line x1="164" y1="84" x2="205" y2="84" stroke="#627d98" strokeWidth="1.5" strokeDasharray="3 3" />
 
           {/* Hepatocyte RE inset */}
-          <rect x="206" y="44" width="194" height="146" rx="10" fill="#ffffff" stroke="#93c5fd" strokeWidth="1.8" />
-          <text x="303" y="63" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1d4ed8">
+          <rect x="206" y="44" width="194" height="146" rx="10" fill="#ffffff" stroke="#36c5d8" strokeWidth="1.8" />
+          <text x="303" y="63" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#102a43">
             HEPATOCITO (Retículo endoplásmico)
           </text>
 
-          <rect x="224" y="74" width="158" height="24" rx="5" fill="#fffbeb" stroke="#d97706" />
-          <text x="303" y="90" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400e">
+          <rect x="224" y="74" width="158" height="24" rx="5" fill="#fef8ea" stroke="#f4b942" />
+          <text x="303" y="90" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#8a5a00">
             Colecalciferol (D₃)
           </text>
 
-          <text x="303" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4ed8">
+          <text x="303" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#007a70">
             ↓ CYP2R1 (25-hidroxilasa)
           </text>
 
-          <rect x="224" y="124" width="158" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.6" />
-          <text x="303" y="138" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1">
+          <rect x="224" y="124" width="158" height="30" rx="5" fill="#ebf9fb" stroke="#36c5d8" strokeWidth="1.6" />
+          <text x="303" y="138" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0e7490">
             25(OH)D · CALCIDIOL
           </text>
-          <text x="303" y="149" textAnchor="middle" fontSize="8" fill="#0c4a6e">
+          <text x="303" y="149" textAnchor="middle" fontSize="8" fill="#102a43">
             Biomarcador sérico de reservas
           </text>
 
-          <text x="303" y="176" textAnchor="middle" fontSize="8.5" fill="#475569">
+          <text x="303" y="176" textAnchor="middle" fontSize="8.5" fill="#486581">
             1 ng/mL = 2.496 nmol/L
           </text>
         </svg>
@@ -733,8 +733,8 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Ilustración anatómica de ambos riñones y túbulo proximal con CYP27B1"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
-          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#065f46">
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
+          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#102a43">
             RIÑONES Y TÚBULO CONTORNEADO PROXIMAL (CYP27B1)
           </text>
 
@@ -755,23 +755,23 @@ export function OrganDetailIllustrationSvg({
           <line x1="91" y1="54" x2="91" y2="150" stroke="#dc2626" strokeWidth="4" />
           <line x1="62" y1="100" x2="91" y2="100" stroke="#dc2626" strokeWidth="2.5" />
           <line x1="91" y1="96" x2="120" y2="96" stroke="#dc2626" strokeWidth="2.5" />
-          <path d="M58 134 L66 176" stroke="#d97706" strokeWidth="2" />
-          <path d="M124 130 L116 176" stroke="#d97706" strokeWidth="2" />
-          <text x="91" y="190" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#475569">
+          <path d="M58 134 L66 176" stroke="#f4b942" strokeWidth="2.2" />
+          <path d="M124 130 L116 176" stroke="#f4b942" strokeWidth="2.2" />
+          <text x="91" y="190" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#486581">
             Ambos riñones + vasos renales
           </text>
 
           {/* Zoom connector */}
-          <line x1="154" y1="94" x2="196" y2="94" stroke="#047857" strokeWidth="1.5" strokeDasharray="3 3" />
+          <line x1="154" y1="94" x2="196" y2="94" stroke="#007a70" strokeWidth="1.5" strokeDasharray="3 3" />
 
           {/* Proximal Tubule Cell Inset */}
-          <rect x="198" y="42" width="204" height="150" rx="10" fill="#ffffff" stroke="#6ee7b7" strokeWidth="1.8" />
-          <text x="300" y="60" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#047857">
+          <rect x="198" y="42" width="204" height="150" rx="10" fill="#ffffff" stroke="#00afa0" strokeWidth="1.8" />
+          <text x="300" y="60" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#102a43">
             CÉLULA DEL TÚBULO PROXIMAL
           </text>
 
-          <rect x="214" y="69" width="172" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7" />
-          <text x="300" y="85" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0369a1">
+          <rect x="214" y="69" width="172" height="24" rx="5" fill="#ebf9fb" stroke="#36c5d8" />
+          <text x="300" y="85" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0e7490">
             25(OH)D–DBP (Megalina/Cubilina)
           </text>
 
@@ -787,10 +787,10 @@ export function OrganDetailIllustrationSvg({
             Hormona activa endocrina
           </text>
 
-          <text x="300" y="164" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#047857">
+          <text x="300" y="164" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#007a70">
             (+) PTH / ↓Ca²⁺  ·  (−) FGF23 / ↑PO₄³⁻ / Calcitriol
           </text>
-          <text x="300" y="180" textAnchor="middle" fontSize="8" fill="#64748b">
+          <text x="300" y="180" textAnchor="middle" fontSize="8" fill="#486581">
             Equilibrio con CYP24A1 catabólica
           </text>
         </svg>
@@ -804,61 +804,61 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Activación local extrarrenal de CYP27B1 en células inmunitarias"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
-          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#115e59">
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
+          <text x="22" y="26" fontSize="10.5" fontWeight="700" fill="#102a43">
             TEJIDOS EXTRARRENALES Y CÉLULAS INMUNITARIAS
           </text>
 
           {/* Macrophage / Dendritic Cell */}
           <path
             d="M46 105 C32 82 52 54 88 56 C122 58 158 48 186 72 C212 94 208 134 180 156 C150 178 96 176 62 152 C42 138 56 122 46 105 Z"
-            fill="#f0fdfa"
-            stroke="#0f766e"
+            fill="#e6f7f5"
+            stroke="#00afa0"
             strokeWidth="2"
           />
-          <text x="122" y="75" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#115e59">
+          <text x="122" y="75" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#102a43">
             Macrófago / C. dendrítica
           </text>
 
-          <rect x="66" y="84" width="114" height="20" rx="4" fill="#ffffff" stroke="#0284c7" />
-          <text x="123" y="98" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#0369a1">
+          <rect x="66" y="84" width="114" height="20" rx="4" fill="#ffffff" stroke="#36c5d8" />
+          <text x="123" y="98" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#0e7490">
             25(OH)D + TLR / IFN-γ
           </text>
 
-          <text x="123" y="121" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f766e">
+          <text x="123" y="121" textAnchor="middle" fontSize="9" fontWeight="700" fill="#007a70">
             ↓ CYP27B1 local (sin PTH)
           </text>
 
-          <rect x="66" y="128" width="114" height="24" rx="4" fill="#ccfbf1" stroke="#0f766e" />
-          <text x="123" y="144" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#134e4a">
+          <rect x="66" y="128" width="114" height="24" rx="4" fill="#d3f2ee" stroke="#007a70" />
+          <text x="123" y="144" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#102a43">
             1,25(OH)₂D local
           </text>
 
           {/* Autocrine / Paracrine Arrows */}
-          <path d="M185 138 L244 96" stroke="#0f766e" strokeWidth="1.8" strokeDasharray="3 2" />
-          <path d="M185 142 L244 148" stroke="#0f766e" strokeWidth="1.8" />
+          <path d="M185 138 L244 96" stroke="#00afa0" strokeWidth="1.8" strokeDasharray="3 2" />
+          <path d="M185 142 L244 148" stroke="#00afa0" strokeWidth="1.8" />
 
           {/* Autocrine box */}
-          <rect x="246" y="56" width="154" height="58" rx="8" fill="#ffffff" stroke="#14b8a6" strokeWidth="1.5" />
-          <text x="323" y="74" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0f766e">
+          <rect x="246" y="56" width="154" height="58" rx="8" fill="#ffffff" stroke="#00afa0" strokeWidth="1.5" />
+          <text x="323" y="74" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#007a70">
             Acción autocrina (VDR)
           </text>
-          <text x="323" y="90" textAnchor="middle" fontSize="8.5" fill="#334155">
+          <text x="323" y="90" textAnchor="middle" fontSize="8.5" fill="#334e68">
             Inmunidad innata: catelicidina
           </text>
-          <text x="323" y="103" textAnchor="middle" fontSize="8.5" fill="#334155">
+          <text x="323" y="103" textAnchor="middle" fontSize="8.5" fill="#334e68">
             y péptidos antimicrobianos
           </text>
 
           {/* Paracrine T cell box */}
-          <rect x="246" y="124" width="154" height="60" rx="8" fill="#ffffff" stroke="#14b8a6" strokeWidth="1.5" />
-          <text x="323" y="142" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0f766e">
+          <rect x="246" y="124" width="154" height="60" rx="8" fill="#ffffff" stroke="#36c5d8" strokeWidth="1.5" />
+          <text x="323" y="142" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0e7490">
             Acción paracrina (Linfocitos T)
           </text>
-          <text x="323" y="158" textAnchor="middle" fontSize="8.5" fill="#334155">
+          <text x="323" y="158" textAnchor="middle" fontSize="8.5" fill="#334e68">
             Inmunidad adaptativa: ↓ Th1/Th17
           </text>
-          <text x="323" y="171" textAnchor="middle" fontSize="8.5" fill="#334155">
+          <text x="323" y="171" textAnchor="middle" fontSize="8.5" fill="#334e68">
             y modulación hacia Treg
           </text>
         </svg>
@@ -872,14 +872,14 @@ export function OrganDetailIllustrationSvg({
           role="img"
           aria-label="Célula diana con entrada de calcitriol, complejo VDR-RXR sobre VDRE en el ADN y catabolismo por CYP24A1"
         >
-          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f8fafc" />
-          <text x="22" y="24" fontSize="10.5" fontWeight="700" fill="#312e81">
+          <rect x="0" y="0" width="420" height="210" rx="12" fill="#f1f6f8" />
+          <text x="22" y="24" fontSize="10.5" fontWeight="700" fill="#102a43">
             CÉLULA DIANA · SEÑALIZACIÓN NUCLEAR VDR–RXR Y CATABOLISMO
           </text>
 
           {/* Cell Membrane */}
-          <rect x="20" y="38" width="380" height="156" rx="18" fill="#ffffff" stroke="#6366f1" strokeWidth="2" />
-          <text x="34" y="54" fontSize="8.5" fontWeight="600" fill="#475569">
+          <rect x="20" y="38" width="380" height="156" rx="18" fill="#ffffff" stroke="#102a43" strokeWidth="2" />
+          <text x="34" y="54" fontSize="8.5" fontWeight="600" fill="#486581">
             Membrana y citoplasma celular
           </text>
 
@@ -891,34 +891,34 @@ export function OrganDetailIllustrationSvg({
           <line x1="120" y1="81" x2="148" y2="81" stroke="#059669" strokeWidth="1.8" />
 
           {/* Nucleus */}
-          <rect x="148" y="48" width="238" height="106" rx="14" fill="#eef2ff" stroke="#4f46e5" strokeWidth="1.8" />
-          <text x="267" y="64" textAnchor="middle" fontSize="9" fontWeight="700" fill="#3730a3">
+          <rect x="148" y="48" width="238" height="106" rx="14" fill="#ebf9fb" stroke="#36c5d8" strokeWidth="1.8" />
+          <text x="267" y="64" textAnchor="middle" fontSize="9" fontWeight="700" fill="#102a43">
             NÚCLEO CELULAR
           </text>
 
           {/* VDR + RXR Heterodimer */}
-          <rect x="164" y="72" width="98" height="26" rx="6" fill="#ffffff" stroke="#4338ca" strokeWidth="1.5" />
-          <text x="213" y="89" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#3730a3">
+          <rect x="164" y="72" width="98" height="26" rx="6" fill="#ffffff" stroke="#007a70" strokeWidth="1.5" />
+          <text x="213" y="89" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#102a43">
             VDR + RXR
           </text>
 
-          <line x1="262" y1="85" x2="282" y2="85" stroke="#4338ca" strokeWidth="1.8" />
+          <line x1="262" y1="85" x2="282" y2="85" stroke="#007a70" strokeWidth="1.8" />
 
           {/* DNA VDRE */}
-          <rect x="282" y="70" width="92" height="30" rx="6" fill="#e0e7ff" stroke="#4338ca" strokeWidth="1.5" />
-          <text x="328" y="83" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#312e81">
+          <rect x="282" y="70" width="92" height="30" rx="6" fill="#e6f7f5" stroke="#00afa0" strokeWidth="1.5" />
+          <text x="328" y="83" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#102a43">
             VDRE (ADN)
           </text>
-          <text x="328" y="94" textAnchor="middle" fontSize="7.5" fill="#3730a3">
+          <text x="328" y="94" textAnchor="middle" fontSize="7.5" fill="#007a70">
             Transcripción génica
           </text>
 
           {/* Downstream transcription products */}
-          <rect x="164" y="110" width="210" height="32" rx="6" fill="#ffffff" stroke="#818cf8" />
-          <text x="269" y="124" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#1e293b">
+          <rect x="164" y="110" width="210" height="32" rx="6" fill="#ffffff" stroke="#36c5d8" />
+          <text x="269" y="124" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#102a43">
             TRPV6, calbindina (absorción Ca²⁺/PO₄³⁻), remodelado óseo
           </text>
-          <text x="269" y="136" textAnchor="middle" fontSize="8" fill="#4338ca">
+          <text x="269" y="136" textAnchor="middle" fontSize="8" fill="#0e7490">
             Inmunomodulación + inducción transcripcional de CYP24A1
           </text>
 
@@ -952,7 +952,7 @@ export function EndocrineNetworkSvg({
   const getStateColor = (state: 'up' | 'down' | 'balanced' | 'low' | 'normal' | 'high') => {
     if (state === 'up' || state === 'high') return '#047857';
     if (state === 'down' || state === 'low') return '#be123c';
-    return '#0369a1';
+    return '#0e7490';
   };
 
   const nodes: Array<{
@@ -1077,7 +1077,7 @@ export function EndocrineNetworkSvg({
         </marker>
       </defs>
 
-      <rect x="0" y="0" width="726" height="320" rx="14" fill="#f8fafc" />
+      <rect x="0" y="0" width="726" height="320" rx="14" fill="#f1f6f8" />
 
       {/* Inhibitory / Stimulatory Connectors */}
       {/* Ca2+ --(-)-> PTH (Low Ca stimulates PTH; high Ca inhibits PTH) */}
@@ -1239,8 +1239,8 @@ export function EndocrineNetworkSvg({
               width={node.w}
               height={node.h}
               rx="10"
-              fill={isSelected ? '#eff6ff' : '#ffffff'}
-              stroke={isSelected ? '#1d4ed8' : '#cbd5e1'}
+              fill={isSelected ? '#e6f7f5' : '#ffffff'}
+              stroke={isSelected ? '#00afa0' : '#d9e4ea'}
               strokeWidth={isSelected ? '2.2' : '1.3'}
             />
             <text
@@ -1248,11 +1248,11 @@ export function EndocrineNetworkSvg({
               y={node.y + 20}
               fontSize="11"
               fontWeight="700"
-              fill="#0f172a"
+              fill="#102a43"
             >
               {node.title}
             </text>
-            <text x={node.x + 10} y={node.y + 35} fontSize="9" fill="#64748b">
+            <text x={node.x + 10} y={node.y + 35} fontSize="9" fill="#486581">
               {node.subtitle}
             </text>
             <text
@@ -1286,7 +1286,7 @@ export function EndocrineNetworkSvg({
         <text x="154" y="10" fontSize="9.5" fontWeight="600" fill="#9f1239">
           Inhibición (−)
         </text>
-        <text x="256" y="10" fontSize="9.5" fill="#475569">
+        <text x="256" y="10" fontSize="9.5" fill="#486581">
           Haz clic en cualquier nodo para inspeccionar su mecanismo
         </text>
       </g>
@@ -1302,68 +1302,68 @@ export function StaticMetabolismOverviewSvg() {
       role="img"
       aria-label="Ilustración introductoria estática de la ruta general de la vitamina D"
     >
-      <rect x="0" y="0" width="420" height="220" rx="12" fill="#f8fafc" />
-      <text x="210" y="24" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#172554">
+      <rect x="0" y="0" width="420" height="220" rx="12" fill="#f1f6f8" />
+      <text x="210" y="24" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#102a43">
         ESQUEMA GENERAL DEL METABOLISMO DE LA VITAMINA D
       </text>
 
       {/* Step 1: Skin */}
-      <rect x="20" y="44" width="174" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" />
-      <text x="32" y="64" fontSize="10" fontWeight="700" fill="#b45309">
+      <rect x="20" y="44" width="174" height="64" rx="10" fill="#ffffff" stroke="#d9e4ea" />
+      <text x="32" y="64" fontSize="10" fontWeight="700" fill="#8a5a00">
         1. Piel (UVB 290–315 nm)
       </text>
-      <text x="32" y="81" fontSize="9.5" fill="#334155">
+      <text x="32" y="81" fontSize="9.5" fill="#334e68">
         7-dehidrocolesterol → D₃
       </text>
-      <text x="32" y="96" fontSize="8.5" fill="#64748b">
+      <text x="32" y="96" fontSize="8.5" fill="#486581">
         Transporte plasmático en DBP
       </text>
 
       {/* Arrow 1 -> 2 */}
-      <path d="M196 76 L224 76" stroke="#0284c7" strokeWidth="2" />
-      <polygon points="222,71 230,76 222,81" fill="#0284c7" />
+      <path d="M196 76 L224 76" stroke="#00afa0" strokeWidth="2" />
+      <polygon points="222,71 230,76 222,81" fill="#00afa0" />
 
       {/* Step 2: Liver */}
-      <rect x="230" y="44" width="170" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" />
-      <text x="242" y="64" fontSize="10" fontWeight="700" fill="#1d4ed8">
+      <rect x="230" y="44" width="170" height="64" rx="10" fill="#ffffff" stroke="#d9e4ea" />
+      <text x="242" y="64" fontSize="10" fontWeight="700" fill="#0e7490">
         2. Hígado (CYP2R1)
       </text>
-      <text x="242" y="81" fontSize="9.5" fill="#334155">
+      <text x="242" y="81" fontSize="9.5" fill="#334e68">
         25(OH)D · Calcidiol
       </text>
-      <text x="242" y="96" fontSize="8.5" fill="#64748b">
+      <text x="242" y="96" fontSize="8.5" fill="#486581">
         Biomarcador clínico estándar
       </text>
 
       {/* Arrow 2 -> 3 */}
-      <path d="M315 110 L315 130" stroke="#0284c7" strokeWidth="2" />
-      <polygon points="310,128 315,136 320,128" fill="#0284c7" />
+      <path d="M315 110 L315 130" stroke="#00afa0" strokeWidth="2" />
+      <polygon points="310,128 315,136 320,128" fill="#00afa0" />
 
       {/* Step 3: Kidney */}
-      <rect x="230" y="136" width="170" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+      <rect x="230" y="136" width="170" height="64" rx="10" fill="#ffffff" stroke="#d9e4ea" />
       <text x="242" y="156" fontSize="10" fontWeight="700" fill="#047857">
         3. Riñón (CYP27B1)
       </text>
-      <text x="242" y="173" fontSize="9.5" fill="#334155">
+      <text x="242" y="173" fontSize="9.5" fill="#334e68">
         1,25(OH)₂D · Calcitriol
       </text>
-      <text x="242" y="188" fontSize="8.5" fill="#64748b">
+      <text x="242" y="188" fontSize="8.5" fill="#486581">
         Control por PTH y FGF23
       </text>
 
       {/* Arrow 3 -> 4 */}
-      <path d="M228 168 L198 168" stroke="#0284c7" strokeWidth="2" />
-      <polygon points="200,163 192,168 200,173" fill="#0284c7" />
+      <path d="M228 168 L198 168" stroke="#00afa0" strokeWidth="2" />
+      <polygon points="200,163 192,168 200,173" fill="#00afa0" />
 
       {/* Step 4: Target VDR */}
-      <rect x="20" y="136" width="174" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" />
-      <text x="32" y="156" fontSize="10" fontWeight="700" fill="#4338ca">
+      <rect x="20" y="136" width="174" height="64" rx="10" fill="#ffffff" stroke="#d9e4ea" />
+      <text x="32" y="156" fontSize="10" fontWeight="700" fill="#102a43">
         4. Célula diana (VDR–RXR)
       </text>
-      <text x="32" y="173" fontSize="9.5" fill="#334155">
+      <text x="32" y="173" fontSize="9.5" fill="#334e68">
         Homeostasis Ca²⁺/P e inmunidad
       </text>
-      <text x="32" y="188" fontSize="8.5" fill="#64748b">
+      <text x="32" y="188" fontSize="8.5" fill="#486581">
         Catabolismo vía CYP24A1
       </text>
     </svg>

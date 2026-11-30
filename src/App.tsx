@@ -330,15 +330,15 @@ export default function App() {
     NAV_ITEMS[0];
 
   return (
-    <div className="h-screen w-full flex flex-col lg:flex-row bg-slate-50 text-slate-900 overflow-hidden">
+    <div className="h-screen w-full flex flex-col lg:flex-row bg-solar-canvas text-solar-navy overflow-hidden">
       {/* Mobile / Tablet Top Header */}
-      <header className="lg:hidden h-14 px-4 bg-white border-b border-slate-200 flex items-center justify-between gap-3 shrink-0 z-30">
+      <header className="lg:hidden h-14 px-4 bg-solar-surface border-b border-solar-border flex items-center justify-between gap-3 shrink-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menú de navegación"
-            className="inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-solar-ink hover:bg-solar-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -348,9 +348,11 @@ export default function App() {
               e.preventDefault();
               setActiveSection('home');
             }}
-            className="inline-flex items-center gap-2 font-bold text-base tracking-tight text-blue-800 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 font-bold text-base tracking-tight text-solar-navy whitespace-nowrap shrink-0"
           >
-            <Sun className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
+            <span className="w-6 h-6 rounded-md bg-solar-navy flex items-center justify-center shrink-0">
+              <Sun className="w-3.5 h-3.5 text-solar-gold" aria-hidden="true" />
+            </span>
             <span>VITAMIN D AI</span>
           </a>
         </div>
@@ -360,7 +362,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveSection('home')}
-              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-solar-ink bg-solar-canvas hover:bg-solar-divider rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Inicio</span>
@@ -369,7 +371,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleNewConversation}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-solar-navy bg-solar-teal hover:bg-solar-teal-hover rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nueva</span>
@@ -380,7 +382,7 @@ export default function App() {
       {/* Mobile Drawer Backdrop */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden"
+          className="fixed inset-0 bg-solar-navy/40 z-40 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -388,13 +390,13 @@ export default function App() {
 
       {/* Left Navigation Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-solar-surface border-r border-solar-border flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 shrink-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Navegación principal"
       >
         {/* Sidebar Header with VITAMIN D AI wordmark */}
-        <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+        <div className="h-16 px-5 border-b border-solar-border flex items-center justify-between gap-3 shrink-0">
           <a
             href="#home"
             onClick={(e) => {
@@ -402,10 +404,10 @@ export default function App() {
               setActiveSection('home');
               setMobileMenuOpen(false);
             }}
-            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-blue-800 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-solar-navy whitespace-nowrap shrink-0"
           >
-            <span className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
-              <Sun className="w-4 h-4" aria-hidden="true" />
+            <span className="w-8 h-8 rounded-lg bg-solar-navy flex items-center justify-center shrink-0">
+              <Sun className="w-4 h-4 text-solar-gold" aria-hidden="true" />
             </span>
             <span>VITAMIN D AI</span>
           </a>
@@ -414,18 +416,18 @@ export default function App() {
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Cerrar menú"
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:bg-slate-100"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-solar-ink-muted hover:bg-solar-canvas"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Primary Action: New Conversation */}
-        <div className="p-4 border-b border-slate-100">
+        <div className="p-4 border-b border-solar-divider">
           <button
             type="button"
             onClick={handleNewConversation}
-            className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" />
             <span>Nueva conversación</span>
@@ -446,15 +448,15 @@ export default function App() {
                   setMobileMenuOpen(false);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                className={`w-full flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
                   isActive
-                    ? 'bg-sky-50 text-blue-800 border border-sky-200/80'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 border border-transparent'
+                    ? 'bg-solar-teal-soft text-solar-navy font-semibold border border-solar-teal/35'
+                    : 'text-solar-ink hover:bg-solar-canvas hover:text-solar-navy border border-transparent'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-blue-700' : 'text-slate-500'
+                    isActive ? 'text-solar-teal-text' : 'text-solar-ink-muted'
                   }`}
                   aria-hidden="true"
                 />
@@ -463,8 +465,8 @@ export default function App() {
             );
           })}
 
-          <div className="pt-3 mt-3 border-t border-slate-100">
-            <p className="px-3.5 pb-1.5 text-[11px] font-semibold text-slate-500">
+          <div className="pt-3 mt-3 border-t border-solar-divider">
+            <p className="px-3.5 pb-1.5 text-[11px] font-semibold text-solar-ink-muted">
               Módulos en desarrollo
             </p>
             <div className="space-y-1">
@@ -480,16 +482,16 @@ export default function App() {
                       setMobileMenuOpen(false);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+                    className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
                       isActive
-                        ? 'bg-sky-50 text-blue-800 border border-sky-200/80'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent'
+                        ? 'bg-solar-teal-soft text-solar-navy font-semibold border border-solar-teal/35'
+                        : 'text-solar-ink-muted hover:bg-solar-canvas hover:text-solar-navy border border-transparent'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-blue-700' : 'text-slate-400'
+                          isActive ? 'text-solar-teal-text' : 'text-solar-ink-muted'
                         }`}
                         aria-hidden="true"
                       />
@@ -504,11 +506,11 @@ export default function App() {
         </nav>
 
         {/* Sidebar Educational Disclaimer */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50/80">
-          <p className="text-xs font-semibold text-slate-800 mb-1">
+        <div className="p-4 border-t border-solar-border bg-solar-canvas/80">
+          <p className="text-xs font-semibold text-solar-navy mb-1">
             Aviso educativo
           </p>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-solar-ink-muted leading-relaxed">
             VITAMIN D AI es una herramienta educativa basada en literatura
             científica. No diagnostica enfermedades, no prescribe tratamientos y
             no sustituye la evaluación médica presencial.
@@ -520,22 +522,22 @@ export default function App() {
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Desktop Header (shown on inner modules; HomeDashboardView provides its own academic header) */}
         {activeSection !== 'home' && (
-          <header className="hidden lg:flex h-16 px-8 bg-white border-b border-slate-200 items-center justify-between gap-8 shrink-0">
+          <header className="hidden lg:flex h-16 px-8 bg-solar-surface border-b border-solar-border items-center justify-between gap-8 shrink-0">
             <div className="flex items-center gap-3 min-w-0 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveSection('home')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-solar-navy bg-solar-canvas hover:bg-solar-divider border border-solar-border rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Inicio</span>
               </button>
-              <h1 className="text-base font-semibold text-slate-900 whitespace-nowrap shrink-0">
+              <h1 className="text-base font-semibold text-solar-navy whitespace-nowrap shrink-0">
                 {activeNav.label}
               </h1>
             </div>
 
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-xs text-solar-ink-muted truncate">
               Herramienta educativa científica · No sustituye la evaluación médica
             </p>
 
@@ -543,7 +545,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleNewConversation}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-solar-navy bg-solar-teal-soft border border-solar-teal/35 hover:bg-solar-teal hover:border-solar-teal rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nueva conversación</span>
@@ -553,7 +555,7 @@ export default function App() {
         )}
 
         {/* Mobile/Tablet Educational Notice Strip */}
-        <div className="lg:hidden px-4 py-2 bg-sky-50/80 border-b border-sky-200/70 text-[11px] text-sky-950 text-center shrink-0">
+        <div className="lg:hidden px-4 py-2 bg-solar-cyan-soft border-b border-solar-cyan/30 text-[11px] text-solar-navy text-center shrink-0">
           Herramienta educativa científica · No sustituye la evaluación médica.
         </div>
 

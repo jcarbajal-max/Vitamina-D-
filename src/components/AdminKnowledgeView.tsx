@@ -624,26 +624,26 @@ export function AdminKnowledgeView() {
   // Unauthenticated gate view
   if (!adminToken) {
     return (
-      <div className="h-full overflow-y-auto bg-slate-50 px-4 sm:px-6 lg:px-8 py-8 flex items-center justify-center">
-        <div className="w-full max-w-md bg-white rounded-xl border border-slate-200 p-6 sm:p-7 space-y-5">
+      <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-8 flex items-center justify-center">
+        <div className="w-full max-w-md bg-solar-surface rounded-xl border border-solar-border shadow-xs p-6 sm:p-7 space-y-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-blue-700 shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-solar-navy flex items-center justify-center text-solar-gold shrink-0">
               <KeyRound className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-medium text-sky-700">
+              <p className="text-xs font-semibold text-solar-teal-text">
                 Acceso administrativo protegido
               </p>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-bold text-solar-navy">
                 ADMINISTRAR CONOCIMIENTOS
               </h2>
             </div>
           </div>
 
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-solar-ink leading-relaxed">
             Esta sección permite cargar, actualizar y eliminar documentos científicos de vitamina D en{' '}
-            <strong>Cloudflare D1</strong> y{' '}
-            <strong>Vectorize</strong> (<code className="text-xs bg-slate-100 px-1 py-0.5 rounded">@cf/baai/bge-m3</code>).
+            <strong className="text-solar-navy">Cloudflare D1</strong> y{' '}
+            <strong className="text-solar-navy">Vectorize</strong> (<code className="text-xs bg-solar-canvas px-1 py-0.5 rounded">@cf/baai/bge-m3</code>).
             El texto de los PDF se extrae directamente en tu navegador con PDF.js.
           </p>
 
@@ -651,7 +651,7 @@ export function AdminKnowledgeView() {
             <div>
               <label
                 htmlFor="admin-upload-token"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-medium text-solar-navy mb-1.5"
               >
                 Token administrativo (ADMIN_UPLOAD_TOKEN)
               </label>
@@ -663,13 +663,13 @@ export function AdminKnowledgeView() {
                   onChange={(e) => setTokenInput(e.target.value)}
                   autoComplete="off"
                   placeholder="Ingresa el secreto configurado en Wrangler"
-                  className="w-full rounded-lg border border-slate-300 bg-white pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface pl-3.5 pr-10 py-2.5 text-sm text-solar-navy placeholder:text-solar-ink-muted focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
                 <button
                   type="button"
                   onClick={() => setShowToken((prev) => !prev)}
                   aria-label={showToken ? 'Ocultar token' : 'Mostrar token'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-solar-ink-muted hover:text-solar-navy"
                 >
                   {showToken ? (
                     <EyeOff className="w-4 h-4" />
@@ -693,7 +693,7 @@ export function AdminKnowledgeView() {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60 transition-colors"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-solar-teal px-4 py-2.5 text-sm font-semibold text-solar-navy hover:bg-solar-teal-hover disabled:opacity-60 transition-colors"
             >
               {authLoading ? (
                 <>
@@ -714,18 +714,18 @@ export function AdminKnowledgeView() {
   }
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 sm:px-6 lg:px-8 py-6">
+    <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Top Header + Session Control */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-sky-700 mb-1">
+            <p className="text-xs font-semibold text-solar-teal-text mb-1">
               Sistema RAG Científico · Workers AI (@cf/baai/bge-m3 · 1024 dim)
             </p>
-            <h2 className="text-xl font-semibold text-slate-900 tracking-tight">
+            <h2 className="text-xl font-bold text-solar-navy tracking-tight">
               Administración de conocimientos sobre vitamina D
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-solar-ink">
               Carga guías clínicas, revisiones sistemáticas, ECA y documentos en PDF, TXT o Markdown para alimentar las respuestas fundamentadas del chat.
             </p>
           </div>
@@ -733,7 +733,7 @@ export function AdminKnowledgeView() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-solar-navy hover:bg-solar-canvas transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Cerrar sesión</span>
@@ -742,27 +742,27 @@ export function AdminKnowledgeView() {
 
         {/* Statistics Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">Documentos indexados</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+          <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-4">
+            <p className="text-xs text-solar-ink-muted">Documentos indexados</p>
+            <p className="mt-1 text-2xl font-semibold text-solar-navy tabular-nums">
               {stats?.totalDocuments ?? 0}
             </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">Fragmentos en Vectorize</p>
-            <p className="mt-1 text-2xl font-semibold text-blue-700 tabular-nums">
+          <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-4">
+            <p className="text-xs text-solar-ink-muted">Fragmentos en Vectorize</p>
+            <p className="mt-1 text-2xl font-semibold text-solar-teal-text tabular-nums">
               {stats?.totalChunks ?? 0}
             </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">Páginas indexadas</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+          <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-4">
+            <p className="text-xs text-solar-ink-muted">Páginas indexadas</p>
+            <p className="mt-1 text-2xl font-semibold text-solar-navy tabular-nums">
               {stats?.totalPagesIndexed ?? 0}
             </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">Categorías activas</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+          <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-4">
+            <p className="text-xs text-solar-ink-muted">Categorías activas</p>
+            <p className="mt-1 text-2xl font-semibold text-solar-navy tabular-nums">
               {stats?.byCategory.length ?? 0}
             </p>
           </div>
@@ -784,14 +784,14 @@ export function AdminKnowledgeView() {
         {/* Upload / Update Form */}
         <section
           aria-labelledby="upload-form-heading"
-          className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5"
+          className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-5"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="flex items-center justify-between gap-4 border-b border-solar-divider pb-4">
             <div className="flex items-center gap-2.5">
-              <Database className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+              <Database className="w-5 h-5 text-solar-teal-text shrink-0" aria-hidden="true" />
               <h3
                 id="upload-form-heading"
-                className="text-base font-semibold text-slate-900"
+                className="text-base font-semibold text-solar-navy"
               >
                 {editingDoc
                   ? `Editando documento: ${editingDoc.title}`
@@ -802,7 +802,7 @@ export function AdminKnowledgeView() {
               <button
                 type="button"
                 onClick={handleCancelEdit}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 text-xs font-medium text-solar-ink hover:text-solar-navy px-2.5 py-1.5 rounded-lg border border-solar-border hover:bg-solar-canvas"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Cancelar edición</span>
@@ -813,7 +813,7 @@ export function AdminKnowledgeView() {
           <form onSubmit={handleSubmitDocument} className="space-y-5">
             {/* File Dropzone */}
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label className="block text-xs font-medium text-solar-navy mb-1.5">
                 {editingDoc
                   ? 'Reemplazar archivo (opcional: deja vacío para actualizar solo los metadatos)'
                   : 'Archivo científico (.pdf, .txt, .md — máx. 20 MB)'}
@@ -828,8 +828,8 @@ export function AdminKnowledgeView() {
                 onDrop={handleDrop}
                 className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors ${
                   isDragging
-                    ? 'border-blue-600 bg-sky-50'
-                    : 'border-slate-300 bg-slate-50/70 hover:border-sky-400'
+                    ? 'border-solar-teal bg-solar-teal-soft'
+                    : 'border-solar-border bg-solar-canvas/70 hover:border-solar-cyan'
                 }`}
               >
                 <input
@@ -842,52 +842,52 @@ export function AdminKnowledgeView() {
                 />
 
                 <div className="flex flex-col items-center gap-2">
-                  <Upload className="w-6 h-6 text-blue-700" aria-hidden="true" />
-                  <div className="text-sm text-slate-700">
+                  <Upload className="w-6 h-6 text-solar-teal-text" aria-hidden="true" />
+                  <div className="text-sm text-solar-ink">
                     <label
                       htmlFor="rag-file-input"
-                      className="font-semibold text-blue-700 hover:text-blue-800 cursor-pointer underline underline-offset-2"
+                      className="font-semibold text-solar-teal-text hover:text-solar-navy cursor-pointer underline underline-offset-2"
                     >
                       Selecciona un archivo
                     </label>{' '}
                     o arrástralo aquí
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-solar-ink-muted">
                     PDF con texto seleccionable (extracción página por página vía PDF.js en tu navegador), TXT o Markdown.
                   </p>
                 </div>
 
                 {processingStep === 'extracting' && (
-                  <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg px-3 py-1.5">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-solar-navy bg-solar-cyan-soft border border-solar-cyan/40 rounded-lg px-3 py-1.5">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-solar-teal-text" />
                     <span>{extractProgress || 'Extrayendo texto...'}</span>
                   </div>
                 )}
 
                 {selectedFile && extraction && (
-                  <div className="mt-4 text-left bg-white rounded-lg border border-slate-200 p-3.5 space-y-2">
+                  <div className="mt-4 text-left bg-solar-surface rounded-lg border border-solar-border p-3.5 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <FileText className="w-4 h-4 text-blue-700 shrink-0" />
-                        <span className="text-xs font-semibold text-slate-900 truncate">
+                        <FileText className="w-4 h-4 text-solar-teal-text shrink-0" />
+                        <span className="text-xs font-semibold text-solar-navy truncate">
                           {selectedFile.name}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowPreview((p) => !p)}
-                        className="text-xs font-medium text-sky-700 hover:text-sky-900"
+                        className="text-xs font-semibold text-solar-teal-text hover:text-solar-navy"
                       >
                         {showPreview ? 'Ocultar vista previa' : 'Ver vista previa extraída'}
                       </button>
                     </div>
-                    <p className="text-xs text-slate-600">
-                      Formato: <strong>{extraction.sourceFormat.toUpperCase()}</strong> ·{' '}
-                      Páginas con texto: <strong>{extraction.pages.length}</strong> de {extraction.pageCount} ·{' '}
-                      Caracteres extraídos: <strong>{extraction.totalChars.toLocaleString('es-ES')}</strong>
+                    <p className="text-xs text-solar-ink">
+                      Formato: <strong className="text-solar-navy">{extraction.sourceFormat.toUpperCase()}</strong> ·{' '}
+                      Páginas con texto: <strong className="text-solar-navy">{extraction.pages.length}</strong> de {extraction.pageCount} ·{' '}
+                      Caracteres extraídos: <strong className="text-solar-navy">{extraction.totalChars.toLocaleString('es-ES')}</strong>
                     </p>
                     {showPreview && (
-                      <pre className="mt-2 max-h-40 overflow-y-auto rounded bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-700 whitespace-pre-wrap font-mono">
+                      <pre className="mt-2 max-h-40 overflow-y-auto rounded bg-solar-canvas border border-solar-border p-2.5 text-[11px] text-solar-ink whitespace-pre-wrap font-mono">
                         {extraction.previewText}
                       </pre>
                     )}
@@ -901,7 +901,7 @@ export function AdminKnowledgeView() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="doc-title"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   Título completo del documento *
                 </label>
@@ -912,14 +912,14 @@ export function AdminKnowledgeView() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="Ej. Vitamin D for the Prevention of Disease: An Endocrine Society Clinical Practice Guideline"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="doc-authors"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   Autores / Grupo de trabajo *
                 </label>
@@ -930,14 +930,14 @@ export function AdminKnowledgeView() {
                   value={form.authors}
                   onChange={(e) => setForm({ ...form, authors: e.target.value })}
                   placeholder="Ej. Demay MB, Pittas AG, Bikle DD, et al."
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="doc-journal"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   Revista o institución *
                 </label>
@@ -950,14 +950,14 @@ export function AdminKnowledgeView() {
                     setForm({ ...form, journalOrInstitution: e.target.value })
                   }
                   placeholder="Ej. Journal of Clinical Endocrinology & Metabolism"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="doc-category"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   Categoría científica *
                 </label>
@@ -967,7 +967,7 @@ export function AdminKnowledgeView() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value as DocumentCategory })
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 >
                   {DOCUMENT_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -980,7 +980,7 @@ export function AdminKnowledgeView() {
               <div>
                 <label
                   htmlFor="doc-type"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   Tipo de publicación (Jerarquía de evidencia) *
                 </label>
@@ -993,7 +993,7 @@ export function AdminKnowledgeView() {
                       publicationType: e.target.value as PublicationTypeId,
                     })
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 >
                   {PUBLICATION_TYPES.map((type) => (
                     <option key={type.id} value={type.id}>
@@ -1007,7 +1007,7 @@ export function AdminKnowledgeView() {
                 <div>
                   <label
                     htmlFor="doc-year"
-                    className="block text-xs font-medium text-slate-700 mb-1"
+                    className="block text-xs font-medium text-solar-navy mb-1"
                   >
                     Año
                   </label>
@@ -1021,14 +1021,14 @@ export function AdminKnowledgeView() {
                       setForm({ ...form, publicationYear: e.target.value })
                     }
                     placeholder="2024"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                    className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="doc-lang"
-                    className="block text-xs font-medium text-slate-700 mb-1"
+                    className="block text-xs font-medium text-solar-navy mb-1"
                   >
                     Idioma
                   </label>
@@ -1036,7 +1036,7 @@ export function AdminKnowledgeView() {
                     id="doc-lang"
                     value={form.language}
                     onChange={(e) => setForm({ ...form, language: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                    className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                   >
                     <option value="es">Español (es)</option>
                     <option value="en">Inglés (en)</option>
@@ -1052,7 +1052,7 @@ export function AdminKnowledgeView() {
                 <div>
                   <label
                     htmlFor="doc-doi"
-                    className="block text-xs font-medium text-slate-700 mb-1"
+                    className="block text-xs font-medium text-solar-navy mb-1"
                   >
                     DOI
                   </label>
@@ -1062,14 +1062,14 @@ export function AdminKnowledgeView() {
                     value={form.doi}
                     onChange={(e) => setForm({ ...form, doi: e.target.value })}
                     placeholder="10.1210/clinem/dgae290"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                    className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="doc-pmid"
-                    className="block text-xs font-medium text-slate-700 mb-1"
+                    className="block text-xs font-medium text-solar-navy mb-1"
                   >
                     PMID
                   </label>
@@ -1079,7 +1079,7 @@ export function AdminKnowledgeView() {
                     value={form.pmid}
                     onChange={(e) => setForm({ ...form, pmid: e.target.value })}
                     placeholder="38828931"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                    className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                   />
                 </div>
               </div>
@@ -1087,7 +1087,7 @@ export function AdminKnowledgeView() {
               <div className="md:col-span-2">
                 <label
                   htmlFor="doc-url"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-medium text-solar-navy mb-1"
                 >
                   URL de referencia científica (opcional)
                 </label>
@@ -1097,7 +1097,7 @@ export function AdminKnowledgeView() {
                   value={form.referenceUrl}
                   onChange={(e) => setForm({ ...form, referenceUrl: e.target.value })}
                   placeholder="https://pubmed.ncbi.nlm.nih.gov/..."
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
               </div>
 
@@ -1109,10 +1109,10 @@ export function AdminKnowledgeView() {
                     onChange={(e) =>
                       setForm({ ...form, isHistorical: e.target.checked })
                     }
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-sky-600"
+                    className="mt-0.5 h-4 w-4 rounded border-solar-border accent-[#00AFA0] focus:ring-solar-cyan"
                   />
-                  <span className="text-xs text-slate-700 leading-relaxed">
-                    <strong>Documento o guía histórica</strong> (ej. Endocrine Society 2011; se conservará para contextualización y comparación, pero se priorizarán guías vigentes en la recuperación RAG).
+                  <span className="text-xs text-solar-ink leading-relaxed">
+                    <strong className="text-solar-navy">Documento o guía histórica</strong> (ej. Endocrine Society 2011; se conservará para contextualización y comparación, pero se priorizarán guías vigentes en la recuperación RAG).
                   </span>
                 </label>
               </div>
@@ -1122,9 +1122,9 @@ export function AdminKnowledgeView() {
             {processingStep === 'indexing' && (
               <div
                 role="status"
-                className="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-900 flex items-center gap-2.5"
+                className="rounded-lg border border-solar-cyan/40 bg-solar-cyan-soft px-4 py-3 text-xs text-solar-navy flex items-center gap-2.5"
               >
-                <Loader2 className="w-4 h-4 text-blue-700 animate-spin shrink-0" />
+                <Loader2 className="w-4 h-4 text-solar-teal-text animate-spin shrink-0" />
                 <span>
                   {indexingProgress || (
                     <>
@@ -1161,7 +1161,7 @@ export function AdminKnowledgeView() {
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  className="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="px-4 py-2.5 rounded-lg border border-solar-border bg-solar-surface text-sm font-medium text-solar-navy hover:bg-solar-canvas"
                 >
                   Cancelar
                 </button>
@@ -1169,7 +1169,7 @@ export function AdminKnowledgeView() {
               <button
                 type="submit"
                 disabled={processingStep === 'extracting' || processingStep === 'indexing'}
-                className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-60 transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-solar-teal px-5 py-2.5 text-sm font-semibold text-solar-navy hover:bg-solar-teal-hover disabled:opacity-60 transition-colors"
               >
                 {processingStep === 'indexing' ? (
                   <>
@@ -1196,17 +1196,17 @@ export function AdminKnowledgeView() {
         {/* Indexed Documents List */}
         <section
           aria-labelledby="indexed-docs-heading"
-          className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4"
+          className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h3
                 id="indexed-docs-heading"
-                className="text-base font-semibold text-slate-900"
+                className="text-base font-semibold text-solar-navy"
               >
                 Documentos indexados en D1 y Vectorize
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-solar-ink-muted">
                 Busca por título, autores, revista, DOI o PMID, actualiza metadatos o reindexa documentos.
               </p>
             </div>
@@ -1217,7 +1217,7 @@ export function AdminKnowledgeView() {
                 adminToken && void fetchStatsAndDocs(adminToken, searchQuery, categoryFilter)
               }
               disabled={listLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-solar-border text-xs font-medium text-solar-navy hover:bg-solar-canvas self-start md:self-auto"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${listLoading ? 'animate-spin' : ''}`}
@@ -1228,14 +1228,14 @@ export function AdminKnowledgeView() {
 
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-solar-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por título, autor, DOI, PMID..."
                 aria-label="Buscar documentos indexados"
-                className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-lg border border-solar-border bg-solar-surface pl-9 pr-3.5 py-2 text-sm text-solar-navy placeholder:text-solar-ink-muted focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
               />
             </div>
 
@@ -1243,7 +1243,7 @@ export function AdminKnowledgeView() {
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filtrar por categoría científica"
-              className="md:w-72 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+              className="md:w-72 rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
             >
               <option value="todas">Todas las categorías</option>
               {DOCUMENT_CATEGORIES.map((cat) => (
@@ -1265,13 +1265,13 @@ export function AdminKnowledgeView() {
           )}
 
           {listLoading && documents.length === 0 ? (
-            <div className="py-10 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-blue-700" />
+            <div className="py-10 text-center text-sm text-solar-ink-muted flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-solar-teal-text" />
               <span>Consultando documentos en Cloudflare D1...</span>
             </div>
           ) : documents.length === 0 ? (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-8 text-center">
-              <p className="text-sm text-slate-600">
+            <div className="rounded-lg border border-solar-border bg-solar-canvas p-8 text-center">
+              <p className="text-sm text-solar-ink">
                 No hay documentos indexados que coincidan con el filtro actual.
               </p>
             </div>
@@ -1284,14 +1284,14 @@ export function AdminKnowledgeView() {
                 return (
                   <article
                     key={doc.id}
-                    className="rounded-xl border border-slate-200 bg-white p-4 space-y-3 hover:border-sky-300 transition-colors"
+                    className="rounded-xl border border-solar-border bg-solar-surface p-4 space-y-3 hover:border-solar-cyan transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="min-w-0 space-y-1">
-                        <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                        <h4 className="text-sm font-semibold text-solar-navy leading-snug">
                           {doc.title}
                         </h4>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-solar-ink-muted">
                           {doc.authors} · {doc.journal_or_institution}
                           {doc.publication_year ? ` (${doc.publication_year})` : ''}
                         </p>
@@ -1302,8 +1302,8 @@ export function AdminKnowledgeView() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                      <span className="font-medium text-sky-800">{doc.category}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-solar-ink-muted">
+                      <span className="font-semibold text-solar-teal-text">{doc.category}</span>
                       <span>·</span>
                       <span>{getPublicationLabel(doc.publication_type)}</span>
                       <span>·</span>
@@ -1333,8 +1333,8 @@ export function AdminKnowledgeView() {
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-[11px] text-slate-400 font-mono">
+                    <div className="pt-2 border-t border-solar-divider flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-[11px] text-solar-ink-muted font-mono">
                         ID: {doc.id}
                       </div>
 
@@ -1342,7 +1342,7 @@ export function AdminKnowledgeView() {
                         <button
                           type="button"
                           onClick={() => handleStartEdit(doc)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-blue-700 hover:bg-sky-50"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-solar-border bg-solar-surface text-xs font-semibold text-solar-teal-text hover:bg-solar-teal-soft"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           <span>Editar / Reindexar</span>
@@ -1364,7 +1364,7 @@ export function AdminKnowledgeView() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs text-slate-700 hover:bg-slate-50"
+                              className="px-2 py-0.5 rounded border border-solar-border bg-solar-surface text-xs text-solar-navy hover:bg-solar-canvas"
                             >
                               Cancelar
                             </button>
@@ -1373,7 +1373,7 @@ export function AdminKnowledgeView() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(doc.id)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-red-700 hover:bg-red-50"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-red-700 hover:bg-red-50"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Eliminar</span>

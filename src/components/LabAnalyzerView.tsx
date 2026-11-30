@@ -148,30 +148,30 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
     : 0;
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 sm:px-6 lg:px-8 py-6">
+    <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header section */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+        <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-sky-700 mb-1">
+              <p className="text-xs font-semibold text-solar-teal-text mb-1">
                 Conversión y Criterios Comparados · 25(OH)D Sérica
               </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-solar-navy tracking-tight">
                 Analizador educativo de laboratorio
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600 max-w-2xl leading-relaxed">
+              <p className="mt-1.5 text-sm text-solar-ink max-w-2xl leading-relaxed">
                 Convierte resultados entre <span className="font-mono">ng/mL</span> y{' '}
                 <span className="font-mono">nmol/L</span>, contrasta los criterios de{' '}
-                <strong>NASEM (IOM 2011)</strong> con la evolución de{' '}
-                <strong>Endocrine Society (2011 vs. 2024)</strong> y genera una
+                <strong className="text-solar-navy">NASEM (IOM 2011)</strong> con la evolución de{' '}
+                <strong className="text-solar-navy">Endocrine Society (2011 vs. 2024)</strong> y genera una
                 explicación científica personalizada sin emitir diagnósticos ni prescripciones.
               </p>
             </div>
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors shrink-0 self-start"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-solar-navy bg-solar-canvas border border-solar-border hover:bg-solar-divider rounded-lg transition-colors shrink-0 self-start"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Limpiar datos</span>
@@ -183,9 +183,9 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
           {/* Form Column */}
           <form
             onSubmit={handleInterpretWithAI}
-            className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5"
+            className="lg:col-span-5 bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-5"
           >
-            <h3 className="text-base font-semibold text-slate-900">
+            <h3 className="text-base font-semibold text-solar-navy">
               Datos del resultado y contexto
             </h3>
 
@@ -193,7 +193,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
             <div>
               <label
                 htmlFor="lab-value"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-solar-navy mb-1.5"
               >
                 Resultado de 25-hidroxivitamina D [25(OH)D]
               </label>
@@ -208,10 +208,10 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                   value={form.value}
                   onChange={(e) => setForm({ ...form, value: e.target.value })}
                   placeholder="Ej. 18.5"
-                  className="flex-1 min-w-0 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tabular-nums text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="flex-1 min-w-0 rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2.5 text-sm font-mono tabular-nums text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
                 <div
-                  className="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 shrink-0"
+                  className="inline-flex rounded-lg border border-solar-border bg-solar-canvas p-0.5 shrink-0"
                   role="group"
                   aria-label="Unidad de laboratorio"
                 >
@@ -220,10 +220,10 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                       key={unitOption}
                       type="button"
                       onClick={() => handleUnitChange(unitOption)}
-                      className={`px-3 py-2 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap ${
+                      className={`px-3 py-2 text-xs font-mono font-semibold rounded-md transition-colors whitespace-nowrap ${
                         form.unit === unitOption
-                          ? 'bg-white text-blue-700 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-solar-navy text-white shadow-xs'
+                          : 'text-solar-ink-muted hover:text-solar-navy'
                       }`}
                     >
                       {unitOption}
@@ -238,7 +238,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
               <div>
                 <label
                   htmlFor="lab-age"
-                  className="block text-sm font-medium text-slate-800 mb-1.5"
+                  className="block text-sm font-medium text-solar-navy mb-1.5"
                 >
                   Edad (años)
                 </label>
@@ -250,14 +250,14 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                   value={form.age}
                   onChange={(e) => setForm({ ...form, age: e.target.value })}
                   placeholder="Ej. 34"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tabular-nums text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2.5 text-sm font-mono tabular-nums text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="lab-sex"
-                  className="block text-sm font-medium text-slate-800 mb-1.5"
+                  className="block text-sm font-medium text-solar-navy mb-1.5"
                 >
                   Sexo biológico
                 </label>
@@ -267,7 +267,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                   onChange={(e) =>
                     setForm({ ...form, sex: e.target.value as BiologicalSex })
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                  className="w-full rounded-lg border border-solar-border bg-solar-surface px-3 py-2.5 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
                 >
                   <option value="femenino">Femenino</option>
                   <option value="masculino">Masculino</option>
@@ -280,7 +280,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
             <div>
               <label
                 htmlFor="lab-pregnancy"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-solar-navy mb-1.5"
               >
                 Embarazo o lactancia
               </label>
@@ -293,7 +293,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                     pregnancyState: e.target.value as PregnancyLactationState,
                   })
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-lg border border-solar-border bg-solar-surface px-3 py-2.5 text-sm text-solar-navy focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
               >
                 <option value="ninguno">No aplica</option>
                 <option value="embarazo">Embarazo actual</option>
@@ -303,7 +303,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
 
             {/* Symptoms */}
             <div>
-              <span className="block text-sm font-medium text-slate-800 mb-2">
+              <span className="block text-sm font-medium text-solar-navy mb-2">
                 Síntomas reportados
               </span>
               <div className="space-y-2">
@@ -314,15 +314,15 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                       key={symptom.id}
                       className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition-colors ${
                         checked
-                          ? 'border-sky-400 bg-sky-50/70 text-slate-900'
-                          : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                          ? 'border-solar-teal bg-solar-teal-soft text-solar-navy'
+                          : 'border-solar-border bg-solar-surface hover:bg-solar-canvas text-solar-ink'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleSymptom(symptom.id)}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-sky-600"
+                        className="mt-0.5 h-4 w-4 rounded border-solar-border accent-[#00AFA0] focus:ring-solar-cyan"
                       />
                       <span className="leading-snug">{symptom.label}</span>
                     </label>
@@ -333,7 +333,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
 
             {/* Antecedents */}
             <div>
-              <span className="block text-sm font-medium text-slate-800 mb-2">
+              <span className="block text-sm font-medium text-solar-navy mb-2">
                 Antecedentes médicos o farmacológicos relevantes
               </span>
               <div className="space-y-2">
@@ -344,15 +344,15 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                       key={ant.id}
                       className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition-colors ${
                         checked
-                          ? 'border-sky-400 bg-sky-50/70 text-slate-900'
-                          : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                          ? 'border-solar-teal bg-solar-teal-soft text-solar-navy'
+                          : 'border-solar-border bg-solar-surface hover:bg-solar-canvas text-solar-ink'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleAntecedent(ant.id)}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-sky-600"
+                        className="mt-0.5 h-4 w-4 rounded border-solar-border accent-[#00AFA0] focus:ring-solar-cyan"
                       />
                       <span className="leading-snug">{ant.label}</span>
                     </label>
@@ -365,7 +365,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
             <div>
               <label
                 htmlFor="lab-notes"
-                className="block text-sm font-medium text-slate-800 mb-1.5"
+                className="block text-sm font-medium text-solar-navy mb-1.5"
               >
                 Notas adicionales (opcional)
               </label>
@@ -375,14 +375,14 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 placeholder="Ej. suplementación reciente, estación del año, otros valores de calcio o PTH..."
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full rounded-lg border border-solar-border bg-solar-surface px-3.5 py-2 text-sm text-solar-navy placeholder:text-solar-ink-muted focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
               />
             </div>
 
             <button
               type="submit"
               disabled={!deterministic || isAnalyzing}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover disabled:bg-solar-divider disabled:text-solar-ink-muted transition-colors"
             >
               <FlaskConical className="w-4 h-4" />
               <span>
@@ -398,55 +398,55 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
             {deterministic ? (
               <>
                 {/* Unit Conversion + Linear Reference Scale */}
-                <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-slate-100">
+                <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-solar-divider">
                     <div>
-                      <p className="text-xs font-medium text-slate-500 mb-1">
+                      <p className="text-xs font-medium text-solar-ink-muted mb-1">
                         Concentración equivalente en ng/mL
                       </p>
                       <div className="flex items-baseline">
-                        <span className="text-3xl font-mono font-semibold tabular-nums text-slate-900">
+                        <span className="text-3xl font-mono font-semibold tabular-nums text-solar-navy">
                           {deterministic.ngMl.toFixed(1)}
                         </span>
-                        <span className="text-xs font-mono uppercase text-slate-500 ml-1.5">
+                        <span className="text-xs font-mono uppercase text-solar-ink-muted ml-1.5">
                           ng/mL
                         </span>
                       </div>
                     </div>
 
-                    <div className="text-slate-300 hidden sm:block" aria-hidden="true">
+                    <div className="text-solar-border hidden sm:block" aria-hidden="true">
                       <ArrowRight className="w-5 h-5" />
                     </div>
 
                     <div>
-                      <p className="text-xs font-medium text-slate-500 mb-1">
+                      <p className="text-xs font-medium text-solar-ink-muted mb-1">
                         Conversión exacta (× 2.496)
                       </p>
                       <div className="flex items-baseline">
-                        <span className="text-3xl font-mono font-semibold tabular-nums text-blue-700">
+                        <span className="text-3xl font-mono font-semibold tabular-nums text-solar-teal-text">
                           {deterministic.nmolL.toFixed(1)}
                         </span>
-                        <span className="text-xs font-mono uppercase text-slate-500 ml-1.5">
+                        <span className="text-xs font-mono uppercase text-solar-ink-muted ml-1.5">
                           nmol/L
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <p className="mt-3 text-xs text-slate-500 font-mono tabular-nums">
+                  <p className="mt-3 text-xs text-solar-ink-muted font-mono tabular-nums">
                     Factor molecular exacto: 1 ng/mL = 2.496 nmol/L (aproximación clínica habitual × 2.5:{' '}
                     {deterministic.clinicalApproxNmolL.toFixed(1)} nmol/L).
                   </p>
 
-                  {/* Linear reference scale */}
+                  {/* Linear reference scale (clinical threshold semantics preserved) */}
                   <div className="mt-5">
-                    <div className="flex items-center justify-between text-xs text-slate-600 mb-2">
+                    <div className="flex items-center justify-between text-xs text-solar-ink mb-2">
                       <span>Escala de referencia poblacional (ng/mL)</span>
-                      <span className="font-mono tabular-nums">
+                      <span className="font-mono tabular-nums font-medium text-solar-navy">
                         {deterministic.ngMl.toFixed(1)} ng/mL
                       </span>
                     </div>
-                    <div className="relative h-3.5 rounded-full overflow-hidden flex border border-slate-200">
+                    <div className="relative h-3.5 rounded-full overflow-hidden flex border border-solar-border">
                       <div
                         className="bg-rose-200 h-full"
                         style={{ width: '10%' }}
@@ -458,7 +458,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                         title="12 - 20 ng/mL"
                       />
                       <div
-                        className="bg-sky-200 h-full"
+                        className="bg-solar-cyan/45 h-full"
                         style={{ width: '25%' }}
                         title="20 - 50 ng/mL"
                       />
@@ -473,11 +473,11 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                         title="> 100 ng/mL"
                       />
                       <div
-                        className="absolute top-0 bottom-0 w-1 bg-slate-950"
+                        className="absolute top-0 bottom-0 w-1 bg-solar-navy"
                         style={{ left: `calc(${markerPercent}% - 2px)` }}
                       />
                     </div>
-                    <div className="mt-1.5 flex justify-between text-[11px] font-mono tabular-nums text-slate-500">
+                    <div className="mt-1.5 flex justify-between text-[11px] font-mono tabular-nums text-solar-ink-muted">
                       <span>0</span>
                       <span>12</span>
                       <span>20</span>
@@ -489,52 +489,52 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                 </div>
 
                 {/* Comparative Scientific Criteria */}
-                <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
-                  <h3 className="text-base font-semibold text-slate-900">
+                <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6 space-y-4">
+                  <h3 className="text-base font-semibold text-solar-navy">
                     Comparación entre criterios científicos
                   </h3>
 
                   <div className="space-y-3">
                     {/* NASEM */}
-                    <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+                    <div className="rounded-lg border border-solar-border bg-solar-canvas/70 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <span className="text-sm font-semibold text-slate-900">
+                        <span className="text-sm font-semibold text-solar-navy">
                           {deterministic.nasemCategory.label}
                         </span>
-                        <span className="text-xs font-mono tabular-nums text-slate-600">
+                        <span className="text-xs font-mono tabular-nums text-solar-ink-muted">
                           {deterministic.nasemCategory.rangeLabel}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                         {deterministic.nasemCategory.summary}
                       </p>
                     </div>
 
                     {/* Endocrine Society 2011 */}
-                    <div className="rounded-lg border border-slate-200 bg-white p-4">
+                    <div className="rounded-lg border border-solar-border bg-solar-surface p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <span className="text-sm font-semibold text-slate-900">
+                        <span className="text-sm font-semibold text-solar-navy">
                           Endocrine Society (2011): {deterministic.endocrine2011Category.label}
                         </span>
-                        <span className="text-xs font-mono tabular-nums text-slate-600">
+                        <span className="text-xs font-mono tabular-nums text-solar-ink-muted">
                           {deterministic.endocrine2011Category.rangeLabel}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                         {deterministic.endocrine2011Category.summary}
                       </p>
                     </div>
 
                     {/* Endocrine Society 2024 */}
-                    <div className="rounded-lg border border-sky-200 bg-sky-50/60 p-4">
-                      <div className="text-sm font-semibold text-sky-950 mb-1">
+                    <div className="rounded-lg border border-solar-cyan/40 bg-solar-cyan-soft p-4">
+                      <div className="text-sm font-semibold text-solar-navy mb-1">
                         {deterministic.endocrine2024Note.paradigm}
                       </div>
-                      <p className="text-xs sm:text-sm text-sky-900/90 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-solar-ink leading-relaxed">
                         {deterministic.endocrine2024Note.summary}
                       </p>
                       {deterministic.endocrine2024Note.empiricalGroupMatch && (
-                        <p className="mt-2 pt-2 border-t border-sky-200/80 text-xs sm:text-sm text-sky-950 leading-relaxed">
+                        <p className="mt-2 pt-2 border-t border-solar-cyan/30 text-xs sm:text-sm text-solar-navy leading-relaxed">
                           {deterministic.endocrine2024Note.empiricalGroupMatch}
                         </p>
                       )}
@@ -542,7 +542,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                   </div>
                 </div>
 
-                {/* Deterministic Medical Attention Flags */}
+                {/* Deterministic Medical Attention Flags (clinical alert semantics preserved) */}
                 {deterministic.medicalAttentionReasons.length > 0 && (
                   <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-5">
                     <div className="flex items-start gap-3">
@@ -563,13 +563,13 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
 
                 {/* VITAMIN D AI Interpretation Panel */}
                 {(isAnalyzing || aiReport || aiError) && (
-                  <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
+                  <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-solar-divider">
                       <div>
-                        <p className="text-xs font-medium text-blue-700">
+                        <p className="text-xs font-semibold text-solar-teal-text">
                           VITAMIN D AI · Explicación Educativa
                         </p>
-                        <h3 className="text-base font-semibold text-slate-900">
+                        <h3 className="text-base font-semibold text-solar-navy">
                           Síntesis científica del resultado
                         </h3>
                       </div>
@@ -578,7 +578,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                         <button
                           type="button"
                           onClick={handleTransferToChat}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-solar-navy bg-solar-teal-soft border border-solar-teal/35 rounded-lg hover:bg-solar-teal transition-colors"
                         >
                           <MessageSquarePlus className="w-3.5 h-3.5" />
                           <span>Continuar en el Chat científico</span>
@@ -593,8 +593,8 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                     )}
 
                     {isAnalyzing && !aiReport && (
-                      <div className="flex items-center gap-3 py-4 text-sm text-slate-600">
-                        <div className="w-4 h-4 border-2 border-sky-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                      <div className="flex items-center gap-3 py-4 text-sm text-solar-ink">
+                        <div className="w-4 h-4 border-2 border-solar-teal border-t-transparent rounded-full animate-spin shrink-0" />
                         <span>
                           Analizando biomarcador, criterios NASEM/Endocrine Society y contexto...
                         </span>
@@ -604,8 +604,8 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                     {aiReport && <ScientificMarkdown content={aiReport} />}
 
                     {aiSources.length > 0 && (
-                      <div className="mt-5 pt-4 border-t border-slate-100">
-                        <p className="text-xs font-semibold text-slate-700 mb-2">
+                      <div className="mt-5 pt-4 border-t border-solar-divider">
+                        <p className="text-xs font-semibold text-solar-navy mb-2">
                           Fuentes verificadas
                         </p>
                         <ul className="space-y-1.5">
@@ -615,7 +615,7 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                                 href={src.uri}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-xs text-sky-700 hover:underline break-all"
+                                className="inline-flex items-center gap-1.5 text-xs text-solar-teal-text hover:text-solar-navy hover:underline break-all"
                               >
                                 <ExternalLink className="w-3 h-3 shrink-0" />
                                 <span>{src.title}</span>
@@ -629,8 +629,8 @@ export function LabAnalyzerView({ onContinueInChat }: LabAnalyzerViewProps) {
                 )}
               </>
             ) : (
-              <div className="bg-white rounded-xl border border-slate-200 p-8 text-center">
-                <p className="text-sm text-slate-600">
+              <div className="bg-solar-surface rounded-xl border border-solar-border shadow-xs p-8 text-center">
+                <p className="text-sm text-solar-ink">
                   Ingresa un valor numérico válido de <span className="font-mono">25(OH)D</span> entre{' '}
                   <span className="font-mono">0</span> y <span className="font-mono">1000</span> para ver
                   la conversión exacta de unidades y el análisis comparativo de guías.

@@ -149,19 +149,19 @@ export function HomeDashboardView({
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50">
+    <div className="h-full overflow-y-auto bg-solar-canvas">
       {/* Encabezado breve de identidad y búsqueda */}
-      <header className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-4">
+      <header className="bg-solar-surface border-b border-solar-border px-4 sm:px-6 lg:px-8 py-4">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-blue-800 shrink-0">
-              <Sun className="w-5 h-5 text-sky-600" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-xl bg-solar-navy flex items-center justify-center shrink-0 shadow-xs">
+              <Sun className="w-5 h-5 text-solar-gold" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <div className="text-base sm:text-lg font-bold tracking-tight text-blue-950">
+              <div className="text-base sm:text-lg font-bold tracking-tight text-solar-navy">
                 VITAMIN D AI
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-solar-ink-muted">
                 Plataforma académica de investigación y aprendizaje científico
               </p>
             </div>
@@ -170,7 +170,7 @@ export function HomeDashboardView({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <form onSubmit={handleSearchSubmit} className="relative flex-1 sm:w-80">
               <Search
-                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-solar-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -179,14 +179,14 @@ export function HomeDashboardView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar módulo..."
                 aria-label="Buscar módulo de la plataforma"
-                className="w-full min-h-[42px] rounded-lg border border-slate-300 bg-slate-50/80 pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/20"
+                className="w-full min-h-[42px] rounded-lg border border-solar-border bg-solar-canvas/70 pl-9 pr-9 py-2 text-sm text-solar-navy placeholder:text-solar-ink-muted focus:bg-solar-surface focus:border-solar-teal focus:outline-none focus:ring-2 focus:ring-solar-cyan/25"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-solar-ink-muted hover:text-solar-navy rounded"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -196,7 +196,7 @@ export function HomeDashboardView({
             <button
               type="button"
               onClick={() => onNavigate('chat')}
-              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-blue-700 text-white text-xs sm:text-sm font-medium hover:bg-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-solar-teal text-solar-navy text-xs sm:text-sm font-semibold hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap shrink-0"
             >
               <MessageSquare className="w-4 h-4 shrink-0" />
               <span>Chat científico</span>
@@ -212,29 +212,29 @@ export function HomeDashboardView({
             <div>
               <h1
                 id="dashboard-modules-title"
-                className="text-xl sm:text-2xl font-bold text-blue-950 tracking-tight"
+                className="text-xl sm:text-2xl font-bold text-solar-navy tracking-tight"
               >
                 Módulos principales
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
+              <p className="mt-1 text-xs sm:text-sm text-solar-ink">
                 Selecciona una herramienta o módulo académico de la plataforma.
               </p>
             </div>
-            <p className="text-xs text-slate-500 tabular-nums">
+            <p className="text-xs text-solar-ink-muted tabular-nums">
               6 disponibles · 2 en desarrollo
             </p>
           </div>
 
           {visibleModules.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 text-center space-y-3 shadow-xs">
-              <p className="text-sm text-slate-600">
+            <div className="bg-solar-surface rounded-xl border border-solar-border p-6 sm:p-8 text-center space-y-3 shadow-xs">
+              <p className="text-sm text-solar-ink">
                 No se encontraron módulos para &ldquo;{searchQuery.trim()}&rdquo;.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-solar-border bg-solar-surface text-xs font-medium text-solar-navy hover:bg-solar-canvas transition-colors"
                 >
                   Mostrar todos los módulos
                 </button>
@@ -246,7 +246,7 @@ export function HomeDashboardView({
                       'Consulta desde buscador de Inicio'
                     )
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-medium hover:bg-blue-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-solar-teal text-solar-navy text-xs font-semibold hover:bg-solar-teal-hover transition-colors"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Consultar en Chat científico</span>
@@ -272,15 +272,15 @@ export function HomeDashboardView({
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                    className="group text-left rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-sky-300 hover:shadow-sm transition-all flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                    className="group text-left rounded-xl border border-solar-border bg-solar-surface p-5 shadow-xs hover:border-solar-cyan hover:shadow-sm transition-all flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
                   >
                     <div className="space-y-3.5">
                       <div className="flex items-center justify-between gap-3">
                         <div
                           className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                             isDev
-                              ? 'bg-slate-50 border-slate-200 text-slate-600 group-hover:border-sky-200 group-hover:text-blue-700'
-                              : 'bg-sky-50 border-sky-200 text-blue-700 group-hover:bg-blue-700 group-hover:text-white group-hover:border-blue-700'
+                              ? 'bg-solar-canvas border-solar-border text-solar-ink-muted group-hover:border-solar-cyan/50 group-hover:text-solar-navy'
+                              : 'bg-solar-cyan-soft border-solar-cyan/35 text-solar-cyan-text group-hover:bg-solar-navy group-hover:text-solar-gold group-hover:border-solar-navy'
                           }`}
                         >
                           <Icon className="w-5 h-5" aria-hidden="true" />
@@ -288,7 +288,7 @@ export function HomeDashboardView({
 
                         <span
                           className={`inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap ${
-                            isDev ? 'text-amber-700' : 'text-sky-700'
+                            isDev ? 'text-amber-700' : 'text-solar-teal-text'
                           }`}
                         >
                           {isDev ? (
@@ -304,19 +304,19 @@ export function HomeDashboardView({
                       </div>
 
                       <div className="space-y-1.5">
-                        <h2 className="text-base font-semibold text-blue-950 leading-snug group-hover:text-blue-700 transition-colors">
+                        <h2 className="text-base font-semibold text-solar-navy leading-snug group-hover:text-solar-teal-text transition-colors">
                           {mod.title}
                         </h2>
-                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                        <p className="text-xs sm:text-[13px] text-solar-ink leading-relaxed">
                           {mod.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-blue-700">
+                    <div className="pt-3 border-t border-solar-divider flex items-center justify-between text-xs font-semibold text-solar-navy group-hover:text-solar-teal-text transition-colors">
                       <span>{mod.actionLabel}</span>
                       <ArrowRight
-                        className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                        className="w-3.5 h-3.5 text-solar-teal-text transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </div>
