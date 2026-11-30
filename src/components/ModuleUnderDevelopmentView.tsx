@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { AppSection } from '../types/vitaminD';
+import { ScientificSolarBackground } from './ScientificSolarBackground';
 
 export type UpcomingModuleId = 'academy' | 'rheumatology';
 
@@ -72,12 +73,13 @@ export function ModuleUnderDevelopmentView({
   const Icon = spec.icon;
 
   return (
-    <div className="h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div className="relative h-full overflow-y-auto bg-solar-canvas px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <ScientificSolarBackground variant="subtle" />
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-4xl mx-auto space-y-6"
+        className="relative z-10 max-w-4xl mx-auto space-y-6"
       >
         {/* Top back bar */}
         <div className="flex items-center justify-between gap-4">

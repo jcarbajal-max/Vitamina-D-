@@ -10,11 +10,12 @@ import {
   BookOpen,
   Database,
   FlaskConical,
-  GraduationCap,
   HeartHandshake,
   Home,
   Menu,
   MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
   Plus,
   ShieldCheck,
   Sun,
@@ -82,15 +83,10 @@ const NAV_ITEMS: Array<{
 ];
 
 const UPCOMING_NAV_ITEMS: Array<{
-  id: 'academy' | 'rheumatology';
+  id: 'rheumatology';
   label: string;
-  icon: typeof GraduationCap;
+  icon: typeof HeartHandshake;
 }> = [
-  {
-    id: 'academy',
-    label: 'Academia científica',
-    icon: GraduationCap,
-  },
   {
     id: 'rheumatology',
     label: 'Reumatología e inmunología',
@@ -155,6 +151,8 @@ function createId(): string {
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [sidebarCompact, setSidebarCompact] = useState(false);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -390,13 +388,23 @@ export default function App() {
 
       {/* Left Navigation Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-solar-surface border-r border-solar-border flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-solar-surface border-r border-solar-border flex flex-col transition-all duration-200 shrink-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        } ${
+          sidebarVisible
+            ? `lg:static lg:translate-x-0 ${sidebarCompact ? 'lg:w-20' : 'lg:w-72'}`
+            : 'lg:hidden'
         }`}
         aria-label="Navegación principal"
       >
-        {/* Sidebar Header with VITAMIN D AI wordmark */}
-        <div className="h-16 px-5 border-b border-solar-border flex items-center justify-between gap-3 shrink-0">
+        {/* Sidebar Header with VITAMIN D AI wordmark & collapse control */}
+        <div
+          className={`h-16 border-b border-solar-border flex items-center shrink-0 ${
+            sidebarCompact
+              ? 'px-4 lg:px-2 lg:justify-center justify-between gap-2'
+              : 'px-5 justify-between gap-3'
+          }`}
+        >
           <a
             href="#home"
             onClick={(e) => {
@@ -404,7 +412,10 @@ export default function App() {
               setActiveSection('home');
               setMobileMenuOpen(false);
             }}
-            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-solar-navy whitespace-nowrap shrink-0"
+            title="VITAMIN D AI — Inicio"
+            className={`inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-solar-navy whitespace-nowrap shrink-0 ${
+              sidebarCompact ? 'lg:hidden' : ''
+            }`}
           >
             <span className="w-8 h-8 rounded-lg bg-solar-navy flex items-center justify-center shrink-0">
               <Sun className="w-4 h-4 text-solar-gold" aria-hidden="true" />
@@ -412,25 +423,59 @@ export default function App() {
             <span>VITAMIN D AI</span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Cerrar menú"
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-solar-ink-muted hover:bg-solar-canvas"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSidebarCompact((prev) => !prev)}
+              aria-label={
+                sidebarCompact
+                  ? 'Expandir barra lateral'
+                  : 'Compactar barra lateral'
+              }
+              title={
+                sidebarCompact
+                  ? 'Expandir barra lateral'
+                  : 'Compactar barra lateral'
+              }
+              className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg text-solar-ink-muted hover:text-solar-navy hover:bg-solar-canvas transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
+            >
+              {sidebarCompact ? (
+                <PanelLeftOpen className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Cerrar menú"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-solar-ink-muted hover:bg-solar-canvas"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Primary Action: New Conversation */}
-        <div className="p-4 border-b border-solar-divider">
+        <div
+          className={`border-b border-solar-divider ${
+            sidebarCompact ? 'p-4 lg:p-3' : 'p-4'
+          }`}
+        >
           <button
             type="button"
             onClick={handleNewConversation}
-            className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap"
+            title="Nueva conversación"
+            aria-label="Nueva conversación"
+            className={`w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-solar-teal text-solar-navy text-sm font-semibold hover:bg-solar-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan whitespace-nowrap ${
+              sidebarCompact ? 'px-4 py-2.5 lg:px-0' : 'px-4 py-2.5'
+            }`}
           >
             <Plus className="w-4 h-4 shrink-0" />
-            <span>Nueva conversación</span>
+            <span className={sidebarCompact ? 'lg:hidden' : ''}>
+              Nueva conversación
+            </span>
           </button>
         </div>
 
@@ -448,7 +493,13 @@ export default function App() {
                   setMobileMenuOpen(false);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
+                title={item.label}
+                aria-label={item.label}
+                className={`w-full flex items-center min-h-[44px] py-2.5 rounded-lg text-sm font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
+                  sidebarCompact
+                    ? 'gap-3 px-3.5 lg:justify-center lg:px-0'
+                    : 'gap-3 px-3.5'
+                } ${
                   isActive
                     ? 'bg-solar-teal-soft text-solar-navy font-semibold border border-solar-teal/35'
                     : 'text-solar-ink hover:bg-solar-canvas hover:text-solar-navy border border-transparent'
@@ -460,13 +511,19 @@ export default function App() {
                   }`}
                   aria-hidden="true"
                 />
-                <span className="truncate">{item.label}</span>
+                <span className={`truncate ${sidebarCompact ? 'lg:hidden' : ''}`}>
+                  {item.label}
+                </span>
               </button>
             );
           })}
 
           <div className="pt-3 mt-3 border-t border-solar-divider">
-            <p className="px-3.5 pb-1.5 text-[11px] font-semibold text-solar-ink-muted">
+            <p
+              className={`px-3.5 pb-1.5 text-[11px] font-semibold text-solar-ink-muted ${
+                sidebarCompact ? 'lg:hidden' : ''
+              }`}
+            >
               Módulos en desarrollo
             </p>
             <div className="space-y-1">
@@ -482,7 +539,13 @@ export default function App() {
                       setMobileMenuOpen(false);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
+                    title={`${item.label} (En desarrollo)`}
+                    aria-label={`${item.label} — En desarrollo`}
+                    className={`w-full flex items-center min-h-[40px] py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
+                      sidebarCompact
+                        ? 'justify-between gap-2 px-3.5 lg:justify-center lg:px-0'
+                        : 'justify-between gap-2 px-3.5'
+                    } ${
                       isActive
                         ? 'bg-solar-teal-soft text-solar-navy font-semibold border border-solar-teal/35'
                         : 'text-solar-ink-muted hover:bg-solar-canvas hover:text-solar-navy border border-transparent'
@@ -495,9 +558,19 @@ export default function App() {
                         }`}
                         aria-hidden="true"
                       />
-                      <span className="truncate">{item.label}</span>
+                      <span
+                        className={`truncate ${sidebarCompact ? 'lg:hidden' : ''}`}
+                      >
+                        {item.label}
+                      </span>
                     </span>
-                    <span className="text-[10px] text-amber-700 shrink-0">En desarrollo</span>
+                    <span
+                      className={`text-[10px] text-amber-700 shrink-0 ${
+                        sidebarCompact ? 'lg:hidden' : ''
+                      }`}
+                    >
+                      En desarrollo
+                    </span>
                   </button>
                 );
               })}
@@ -506,7 +579,11 @@ export default function App() {
         </nav>
 
         {/* Sidebar Educational Disclaimer */}
-        <div className="p-4 border-t border-solar-border bg-solar-canvas/80">
+        <div
+          className={`p-4 border-t border-solar-border bg-solar-canvas/80 ${
+            sidebarCompact ? 'lg:hidden' : ''
+          }`}
+        >
           <p className="text-xs font-semibold text-solar-navy mb-1">
             Aviso educativo
           </p>
@@ -524,6 +601,24 @@ export default function App() {
         {activeSection !== 'home' && (
           <header className="hidden lg:flex h-16 px-8 bg-solar-surface border-b border-solar-border items-center justify-between gap-8 shrink-0">
             <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSidebarVisible((prev) => !prev)}
+                aria-label={
+                  sidebarVisible
+                    ? 'Ocultar barra lateral'
+                    : 'Mostrar barra lateral'
+                }
+                aria-expanded={sidebarVisible}
+                title={
+                  sidebarVisible
+                    ? 'Ocultar barra lateral'
+                    : 'Mostrar barra lateral'
+                }
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-solar-border bg-solar-canvas hover:bg-solar-teal-soft hover:border-solar-teal/40 text-solar-navy transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan"
+              >
+                <Menu className="w-4 h-4" aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={() => setActiveSection('home')}
@@ -563,6 +658,8 @@ export default function App() {
         <main className="flex-1 min-h-0 overflow-hidden">
           {activeSection === 'home' && (
             <HomeDashboardView
+              isSidebarVisible={sidebarVisible}
+              onToggleSidebar={() => setSidebarVisible((prev) => !prev)}
               onNavigate={(section) => {
                 setActiveSection(section);
                 setMobileMenuOpen(false);
@@ -612,9 +709,9 @@ export default function App() {
             />
           )}
 
-          {(activeSection === 'academy' || activeSection === 'rheumatology') && (
+          {activeSection === 'rheumatology' && (
             <ModuleUnderDevelopmentView
-              moduleId={activeSection}
+              moduleId="rheumatology"
               onNavigate={(section) => {
                 setActiveSection(section);
                 setMobileMenuOpen(false);
