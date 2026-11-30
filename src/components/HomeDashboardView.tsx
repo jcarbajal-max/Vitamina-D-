@@ -19,6 +19,7 @@ import showcaseLabImg from '../assets/images/showcase_lab_analyzer_1796071302372
 import showcaseRiskImg from '../assets/images/showcase_risk_factors_1796071303193.jpg';
 import showcaseLibraryImg from '../assets/images/showcase_library_research_1796071303340.jpg';
 import showcaseAdminImg from '../assets/images/showcase_admin_repository_1796071303621.jpg';
+import showcaseAcademyImg from '../assets/images/showcase_academy_lms_1796072740665.jpg';
 import showcaseRheumImg from '../assets/images/showcase_rheumatology_vdr_1796072319191.jpg';
 
 interface HomeDashboardViewProps {
@@ -91,6 +92,15 @@ const SHOWCASE_MODULES: ShowcaseModuleCard[] = [
     imageSrc: showcaseAdminImg,
     imageAlt:
       'Ilustración 3D de repositorio digital de documentos científicos y nodos vectoriales',
+  },
+  {
+    id: 'academy',
+    title: 'Academia científica',
+    status: 'active',
+    statusLabel: 'Disponible',
+    imageSrc: showcaseAcademyImg,
+    imageAlt:
+      'Ilustración médica 3D de formación académica sobre vitamina D, estructura molecular y literatura científica',
   },
   {
     id: 'rheumatology',
@@ -282,7 +292,7 @@ export function HomeDashboardView({
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <span className="text-xs font-medium text-slate-100 tabular-nums px-3 py-2 rounded-lg bg-white/10 border border-white/15 whitespace-nowrap">
-                6 disponibles · 1 en desarrollo
+                7 disponibles · 1 en desarrollo
               </span>
             </div>
           </div>

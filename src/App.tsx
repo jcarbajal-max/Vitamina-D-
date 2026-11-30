@@ -10,6 +10,7 @@ import {
   BookOpen,
   Database,
   FlaskConical,
+  GraduationCap,
   HeartHandshake,
   Home,
   Menu,
@@ -30,6 +31,7 @@ import { RiskAssessmentView } from './components/RiskAssessmentView';
 import { LibraryView } from './components/LibraryView';
 import { AdminKnowledgeView } from './components/AdminKnowledgeView';
 import { MetabolismView } from './components/MetabolismView';
+import { AcademyView } from './components/AcademyView';
 import { ModuleUnderDevelopmentView } from './components/ModuleUnderDevelopmentView';
 
 const NAV_ITEMS: Array<{
@@ -55,6 +57,12 @@ const NAV_ITEMS: Array<{
     label: 'Metabolismo de vitamina D',
     shortLabel: 'Metabolismo',
     icon: Activity,
+  },
+  {
+    id: 'academy',
+    label: 'Academia científica',
+    shortLabel: 'Academia científica',
+    icon: GraduationCap,
   },
   {
     id: 'lab',
@@ -699,6 +707,18 @@ export default function App() {
 
           {activeSection === 'metabolism' && (
             <MetabolismView
+              onNavigate={(section) => {
+                setActiveSection(section);
+                setMobileMenuOpen(false);
+              }}
+              onAskInChat={(prompt, contextTag) =>
+                handleSendMessage(prompt, contextTag)
+              }
+            />
+          )}
+
+          {activeSection === 'academy' && (
+            <AcademyView
               onNavigate={(section) => {
                 setActiveSection(section);
                 setMobileMenuOpen(false);
