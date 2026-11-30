@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   CheckCircle2,
-  Clock,
   Menu,
   MessageSquare,
   Search,
@@ -105,8 +104,8 @@ const SHOWCASE_MODULES: ShowcaseModuleCard[] = [
   {
     id: 'rheumatology',
     title: 'Reumatología e inmunología',
-    status: 'development',
-    statusLabel: 'En desarrollo',
+    status: 'active',
+    statusLabel: 'Disponible',
     imageSrc: showcaseRheumImg,
     imageAlt:
       'Ilustración médica 3D de células inmunitarias y señalización molecular mediante receptor nuclear VDR',
@@ -292,7 +291,7 @@ export function HomeDashboardView({
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <span className="text-xs font-medium text-slate-100 tabular-nums px-3 py-2 rounded-lg bg-white/10 border border-white/15 whitespace-nowrap">
-                7 disponibles · 1 en desarrollo
+                8 módulos disponibles
               </span>
             </div>
           </div>
@@ -342,8 +341,6 @@ export function HomeDashboardView({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {visibleModules.map((mod, idx) => {
-                const isDev = mod.status === 'development';
-
                 return (
                   <motion.button
                     key={mod.id}
@@ -376,21 +373,11 @@ export function HomeDashboardView({
                     {/* Contenido exclusivo de tarjeta showcase: estado arriba, título y enlace abajo */}
                     <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">
                       <div className="flex items-center justify-end">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md border whitespace-nowrap ${
-                            isDev
-                              ? 'bg-[#102A43]/85 border-solar-gold/50 text-solar-gold'
-                              : 'bg-[#081C2E]/85 border-solar-cyan/45 text-[#88EDF7]'
-                          }`}
-                        >
-                          {isDev ? (
-                            <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <CheckCircle2
-                              className="w-3.5 h-3.5 shrink-0 text-solar-teal"
-                              aria-hidden="true"
-                            />
-                          )}
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md border whitespace-nowrap bg-[#081C2E]/85 border-solar-cyan/45 text-[#88EDF7]">
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 shrink-0 text-solar-teal"
+                            aria-hidden="true"
+                          />
                           <span>{mod.statusLabel}</span>
                         </span>
                       </div>

@@ -32,7 +32,7 @@ import { LibraryView } from './components/LibraryView';
 import { AdminKnowledgeView } from './components/AdminKnowledgeView';
 import { MetabolismView } from './components/MetabolismView';
 import { AcademyView } from './components/AcademyView';
-import { ModuleUnderDevelopmentView } from './components/ModuleUnderDevelopmentView';
+import { RheumatologyView } from './components/RheumatologyView';
 
 const NAV_ITEMS: Array<{
   id: AppSection;
@@ -65,6 +65,12 @@ const NAV_ITEMS: Array<{
     icon: GraduationCap,
   },
   {
+    id: 'rheumatology',
+    label: 'Reumatología e inmunología',
+    shortLabel: 'Reumatología',
+    icon: HeartHandshake,
+  },
+  {
     id: 'lab',
     label: 'Analizador de laboratorio',
     shortLabel: 'Analizador 25(OH)D',
@@ -87,18 +93,6 @@ const NAV_ITEMS: Array<{
     label: 'ADMINISTRAR CONOCIMIENTOS',
     shortLabel: 'ADMINISTRAR CONOCIMIENTOS',
     icon: Database,
-  },
-];
-
-const UPCOMING_NAV_ITEMS: Array<{
-  id: 'rheumatology';
-  label: string;
-  icon: typeof HeartHandshake;
-}> = [
-  {
-    id: 'rheumatology',
-    label: 'Reumatología e inmunología',
-    icon: HeartHandshake,
   },
 ];
 
@@ -331,9 +325,7 @@ export default function App() {
   );
 
   const activeNav =
-    NAV_ITEMS.find((item) => item.id === activeSection) ??
-    UPCOMING_NAV_ITEMS.find((item) => item.id === activeSection) ??
-    NAV_ITEMS[0];
+    NAV_ITEMS.find((item) => item.id === activeSection) ?? NAV_ITEMS[0];
 
   return (
     <div className="h-screen w-full flex flex-col lg:flex-row bg-solar-canvas text-solar-navy overflow-hidden">
@@ -525,65 +517,6 @@ export default function App() {
               </button>
             );
           })}
-
-          <div className="pt-3 mt-3 border-t border-solar-divider">
-            <p
-              className={`px-3.5 pb-1.5 text-[11px] font-semibold text-solar-ink-muted ${
-                sidebarCompact ? 'lg:hidden' : ''
-              }`}
-            >
-              Módulos en desarrollo
-            </p>
-            <div className="space-y-1">
-              {UPCOMING_NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveSection(item.id);
-                      setMobileMenuOpen(false);
-                    }}
-                    aria-current={isActive ? 'page' : undefined}
-                    title={`${item.label} (En desarrollo)`}
-                    aria-label={`${item.label} — En desarrollo`}
-                    className={`w-full flex items-center min-h-[40px] py-2 rounded-lg text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-cyan ${
-                      sidebarCompact
-                        ? 'justify-between gap-2 px-3.5 lg:justify-center lg:px-0'
-                        : 'justify-between gap-2 px-3.5'
-                    } ${
-                      isActive
-                        ? 'bg-solar-teal-soft text-solar-navy font-semibold border border-solar-teal/35'
-                        : 'text-solar-ink-muted hover:bg-solar-canvas hover:text-solar-navy border border-transparent'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-solar-teal-text' : 'text-solar-ink-muted'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span
-                        className={`truncate ${sidebarCompact ? 'lg:hidden' : ''}`}
-                      >
-                        {item.label}
-                      </span>
-                    </span>
-                    <span
-                      className={`text-[10px] text-amber-700 shrink-0 ${
-                        sidebarCompact ? 'lg:hidden' : ''
-                      }`}
-                    >
-                      En desarrollo
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </nav>
 
         {/* Sidebar Educational Disclaimer */}
@@ -730,14 +663,13 @@ export default function App() {
           )}
 
           {activeSection === 'rheumatology' && (
-            <ModuleUnderDevelopmentView
-              moduleId="rheumatology"
+            <RheumatologyView
               onNavigate={(section) => {
                 setActiveSection(section);
                 setMobileMenuOpen(false);
               }}
-              onAskInChat={(prompt) =>
-                handleSendMessage(prompt, 'Consulta desde módulo académico')
+              onAskInChat={(prompt, contextTag) =>
+                handleSendMessage(prompt, contextTag)
               }
             />
           )}
